@@ -1,0 +1,69 @@
+/**
+ * All of the CSS for your admin-specific functionality should be
+ * included in this file.
+ */
+
+
+
+
+.pwddm-text-center {
+    text-align: center !important;
+}
+
+.pwddm_admin_bar {
+    margin-bottom: 15px;
+}
+
+.column-pwddm_manager_claim,
+.column-pwddm_manager_availability,
+.column-pwddm_manager_account {
+    text-align: center !important;
+}
+
+.pwddm_premium_icon {
+    cursor: pointer;
+    vertical-align: bottom;
+}
+
+.driver_app {
+    margin-top: 25px;
+}
+
+.driver_app img {
+    float: left;
+    margin-right: 10px;
+}
+
+.pwddm-text-center a {
+    transition: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#pwddm_dates_custom_range,
+#pwddm_dates_range_select,
+#pwddm_dates_range_submit {
+    margin-right: 15px;
+    float: left;
+}
+
+#pwddm_dates_range_wrap {
+    margin-bottom: 15px;
+    display: inline-block;
+    width: 100%;
+}
+
+.pwddm_order_image {
+    display: inline-block;
+}
+
+body.rtl .driver_app a {
+    direction: ltr;
+    display: inline-block;
+}
+
+body.rtl .driver_app img {
+    float: right;
+    margin-left: 10px;
+    margin-right: 0px;
+}

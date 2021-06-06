@@ -1,0 +1,1079 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: yyyy-mm-dd hh:mm+0000\n"
+"PO-Revision-Date: 2021-05-16 00:46+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Eazy Po 0.9.5.3\n"
+
+#: delivery-drivers-manager.php:247
+msgid "Premium Feature"
+msgstr ""
+
+#: delivery-drivers-manager.php:248
+msgid "You Discovered a Premium Feature!"
+msgstr ""
+
+#: delivery-drivers-manager.php:250
+msgid "With premium version you will be able to:"
+msgstr ""
+
+#: index.php:21
+msgid ""
+"Delivery drivers manager is a WooCommerce add-on, you must activate a "
+"WooCommerce on your site."
+msgstr ""
+
+#: index.php:25
+msgid ""
+"Delivery drivers manager is a local delivery drivers for woocommerce premium "
+"add-on, you must activate it on your site."
+msgstr ""
+
+#: index.php:101 includes/class-pwddm-order.php:430
+#: includes/class-pwddm-orders.php:414 includes/class-pwddm-reports.php:57
+#: includes/class-pwddm-reports.php:99 includes/class-pwddm-reports.php:129
+#: includes/class-pwddm-reports.php:189
+msgid "Driver assigned"
+msgstr ""
+
+#: index.php:102 includes/class-pwddm-order.php:431
+#: includes/class-pwddm-orders.php:415 includes/class-pwddm-reports.php:58
+#: includes/class-pwddm-reports.php:100 includes/class-pwddm-reports.php:130
+#: includes/class-pwddm-reports.php:190
+msgid "Out for delivery"
+msgstr ""
+
+#: index.php:103 includes/class-pwddm-order.php:432
+#: includes/class-pwddm-orders.php:416 includes/class-pwddm-reports.php:60
+#: includes/class-pwddm-reports.php:102 includes/class-pwddm-reports.php:132
+#: includes/class-pwddm-reports.php:192
+msgid "Failed delivery"
+msgstr ""
+
+#: index.php:115 includes/class-pwddm-order.php:444
+#: includes/class-pwddm-orders.php:430
+msgid "Failed Delivery Attempt"
+msgstr ""
+
+#: index.php:213
+msgid "manager"
+msgstr ""
+
+#: index.php:236
+msgid "Are you sure?"
+msgstr ""
+
+#: index.php:238 includes/class-pwddm-route.php:520
+msgid "hour"
+msgstr ""
+
+#: index.php:239 includes/class-pwddm-route.php:521
+msgid "hours"
+msgstr ""
+
+#: index.php:240 includes/class-pwddm-route.php:522
+msgid "mins"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:120 includes/class-pwddm-order.php:66
+#: includes/class-pwddm-orders.php:355 includes/class-pwddm-password.php:37
+#: includes/class-pwddm-password.php:97 includes/class-pwddm-route.php:205
+msgid ""
+"Security Check Failure - This alert may occur when you are logged in as an "
+"administrator and as a delivery driver on the same browser and the same "
+"device. If you want to work on both panels please try to work with two "
+"different browsers."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:344
+msgid "Drivers manager panel"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:362
+msgid "Developed by"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:362
+msgid "Premium"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:362
+msgid "Documents"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:367
+msgid "Drivers account"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:370
+msgid "Delivery manager"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:465
+msgid "Driver Manager"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:470
+msgid "Select the driver manager."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:491
+msgid "Delivery Drivers Manager"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:494
+msgid "Manager account status"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:497 includes/class-pwddm-driver.php:434
+msgid "Not active"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:499 includes/class-pwddm-driver.php:436
+msgid "Active"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:501
+msgid ""
+"Only managers with active accounts can access the delivery drivers manager."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:505
+msgid "Manager drivers"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:508
+msgid "Admin drivers only"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:509
+msgid "Manager & Admin drivers"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:510
+msgid "Manager drivers only"
+msgstr ""
+
+#: admin/class-pwddm-admin.php:512
+msgid "Allow delivery manager to work with drivers."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:564
+msgid "The link above is the delivery driver's manager url."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:581
+msgid ""
+"Local delivery drivers for WooCommerce is a WooCommerce add-on, you must "
+"activate a WooCommerce on your site."
+msgstr ""
+
+#: admin/class-pwddm-admin.php:634 admin/class-pwddm-admin.php:635
+msgid "Manager settings"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:171 includes/class-pwddm-orders.php:720
+msgid "<<"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:172 includes/class-pwddm-orders.php:721
+msgid ">>"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:187
+msgid "Name"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:188 includes/class-pwddm-order.php:346
+#: includes/class-pwddm-reports.php:128 includes/class-pwddm-reports.php:188
+#: includes/class-pwddm-reports.php:588 includes/class-pwddm-reports.php:671
+msgid "Phone"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:189 includes/class-pwddm-login.php:58
+#: includes/class-pwddm-password.php:158 includes/class-pwddm-reports.php:589
+#: includes/class-pwddm-reports.php:672
+msgid "Email"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:190 includes/class-pwddm-screens.php:91
+msgid "Account"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:191
+msgid "Claim"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:192 includes/class-pwddm-reports.php:591
+msgid "Availability"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:193 includes/class-pwddm-reports.php:593
+msgid "Manager"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:244
+msgid "Drivers not found."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:302 includes/class-pwddm-order.php:566
+msgid "Photo"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:330 includes/class-pwddm-driver.php:332
+#: includes/class-pwddm-driver.php:505 includes/class-pwddm-driver.php:506
+msgid "First name"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:336 includes/class-pwddm-driver.php:338
+#: includes/class-pwddm-driver.php:509 includes/class-pwddm-driver.php:510
+msgid "Last name"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:342 includes/class-pwddm-driver.php:344
+msgid "Company"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:348 includes/class-pwddm-driver.php:350
+msgid "Address line 1"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:354 includes/class-pwddm-driver.php:356
+msgid "Address line 2"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:360 includes/class-pwddm-driver.php:362
+msgid "City"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:366 includes/class-pwddm-driver.php:368
+msgid "Postcode / ZIP"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:382
+msgid "Country / Region"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:384
+msgid "Select Country / Region"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:392 includes/class-pwddm-driver.php:399
+msgid "State / County"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:394
+msgid "Select State / County"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:403 includes/class-pwddm-driver.php:405
+#: includes/class-pwddm-driver.php:513 includes/class-pwddm-driver.php:514
+msgid "Phone number"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:409 includes/class-pwddm-driver.php:517
+msgid "Email address"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:411 includes/class-pwddm-driver.php:518
+msgid "Enter email"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:416 includes/class-pwddm-driver.php:521
+#: includes/class-pwddm-driver.php:522 includes/class-pwddm-login.php:59
+msgid "Password"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:418
+msgid "Set New Password"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:421
+msgid "Enter password"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:424
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:431
+msgid "Driver account status"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:438
+msgid "Only drivers with active accounts can access the drivers' panel."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:443
+msgid "Driver availability"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:446
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:448
+msgid "Available"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:450
+msgid "The delivery driver availability for work today."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:455
+msgid "Driver can claim orders"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:460
+msgid "No"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:461
+msgid "Yes"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:463
+msgid "Give the driver permission to claim orders."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:470 includes/class-pwddm-manager.php:132
+#: includes/class-pwddm-order.php:513
+msgid "Update"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:474 includes/class-pwddm-driver.php:545
+#: includes/class-pwddm-login.php:65 includes/class-pwddm-manager.php:136
+#: includes/class-pwddm-password.php:164
+msgid "Loading"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:479 includes/class-pwddm-driver.php:638
+msgid "The driver does not belong to you."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:529
+msgid "Country"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:531
+msgid "Select country"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:541
+msgid "Submit"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:570 includes/class-pwddm-driver.php:706
+#: includes/class-pwddm-login.php:91 includes/class-pwddm-manager.php:164
+msgid ""
+"Security Check Failure - This alert may occur when you are logged in as an "
+"administrator and as a manager on the same browser and the same device. If "
+"you want to work on both panels please try to work with two different "
+"browsers."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:576 includes/class-pwddm-driver.php:711
+#: includes/class-pwddm-manager.php:170
+msgid "You are not a manager."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:600
+msgid "Driver number is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:605 includes/class-pwddm-driver.php:737
+#: includes/class-pwddm-login.php:103
+msgid "The email field is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:609 includes/class-pwddm-driver.php:745
+#: includes/class-pwddm-login.php:111
+msgid "The email is invalid."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:615
+msgid "Email exist for another user."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:618 includes/class-pwddm-driver.php:754
+msgid "First name is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:621 includes/class-pwddm-driver.php:757
+msgid "Last name is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:624 includes/class-pwddm-driver.php:760
+msgid "Phone is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:627
+msgid "Address 1 is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:630
+msgid "City is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:633 includes/class-pwddm-driver.php:763
+msgid "Country is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:672
+msgid "The driver successfully updated."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:741 includes/class-pwddm-login.php:107
+msgid "The password field is empty."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:751 includes/class-pwddm-driver.php:793
+msgid "User is already exist in the system."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:788
+msgid "New driver successfully created "
+msgstr ""
+
+#: includes/class-pwddm-driver.php:788
+msgid "View driver"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:790
+msgid "An error occurred creating new driver."
+msgstr ""
+
+#: includes/class-pwddm-login.php:53 includes/class-pwddm-login.php:61
+#: includes/class-pwddm-password.php:202
+msgid "Login"
+msgstr ""
+
+#: includes/class-pwddm-login.php:54
+msgid "Enter your details below to continue."
+msgstr ""
+
+#: includes/class-pwddm-login.php:67
+msgid "Forgot password?"
+msgstr ""
+
+#: includes/class-pwddm-login.php:118 includes/class-pwddm-login.php:123
+msgid "Either the email or password you entered is invalid."
+msgstr ""
+
+#: includes/class-pwddm-login.php:126
+msgid "You are not a registered delivery manager."
+msgstr ""
+
+#: includes/class-pwddm-login.php:130
+msgid "Your account is not active, please contact your administrator."
+msgstr ""
+
+#: includes/class-pwddm-manager.php:73
+msgid "Select a manager"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:107
+msgid "Driver Commissions"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:110
+msgid "Select"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:111
+msgid "Fixed Price"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:112
+msgid "Delivery total percentage"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:113
+msgid "Order total percentage"
+msgstr ""
+
+#: includes/class-pwddm-manager.php:115
+msgid "Set commissions for your drivers only."
+msgstr ""
+
+#: includes/class-pwddm-manager.php:179
+msgid "The settings successfully updated."
+msgstr ""
+
+#: includes/class-pwddm-order.php:38
+msgid "Order status has been changed by the manager."
+msgstr ""
+
+#: includes/class-pwddm-order.php:47
+msgid "Order successfully updated."
+msgstr ""
+
+#: includes/class-pwddm-order.php:74 includes/class-pwddm-order.php:76
+#: includes/class-pwddm-order.php:78 includes/class-pwddm-order.php:80
+#: includes/class-pwddm-order.php:82 includes/class-pwddm-orders.php:365
+#: includes/class-pwddm-orders.php:367 includes/class-pwddm-orders.php:369
+#: includes/class-pwddm-orders.php:371 includes/class-pwddm-orders.php:373
+msgid "Order status has been changed by manager."
+msgstr ""
+
+#: includes/class-pwddm-order.php:235
+msgid "Info"
+msgstr ""
+
+#: includes/class-pwddm-order.php:238 includes/class-pwddm-orders.php:750
+msgid "Date"
+msgstr ""
+
+#: includes/class-pwddm-order.php:241 includes/class-pwddm-orders.php:753
+msgid "Status"
+msgstr ""
+
+#: includes/class-pwddm-order.php:246
+msgid "Failed date"
+msgstr ""
+
+#: includes/class-pwddm-order.php:252
+msgid "Delivered date"
+msgstr ""
+
+#: includes/class-pwddm-order.php:259
+msgid "Payment method"
+msgstr ""
+
+#: includes/class-pwddm-order.php:265 includes/class-pwddm-order.php:607
+#: includes/class-pwddm-order.php:719 includes/class-pwddm-reports.php:61
+#: includes/class-pwddm-reports.php:103 includes/class-pwddm-reports.php:133
+#: includes/class-pwddm-reports.php:193
+msgid "Total"
+msgstr ""
+
+#: includes/class-pwddm-order.php:283
+msgid "Order - Info"
+msgstr ""
+
+#: includes/class-pwddm-order.php:303
+msgid "Shipping Address"
+msgstr ""
+
+#: includes/class-pwddm-order.php:319
+msgid "Order - Shipping Address"
+msgstr ""
+
+#: includes/class-pwddm-order.php:340 includes/class-pwddm-orders.php:751
+msgid "Customer"
+msgstr ""
+
+#: includes/class-pwddm-order.php:363
+msgid "Order - Customer"
+msgstr ""
+
+#: includes/class-pwddm-order.php:393
+msgid "Billing Address"
+msgstr ""
+
+#: includes/class-pwddm-order.php:409
+msgid "Order - Billing Address"
+msgstr ""
+
+#: includes/class-pwddm-order.php:469
+msgid "Choose action"
+msgstr ""
+
+#: includes/class-pwddm-order.php:470 includes/class-pwddm-order.php:471
+#: includes/class-pwddm-order.php:472 includes/class-pwddm-order.php:473
+#: includes/class-pwddm-order.php:474 includes/class-pwddm-orders.php:481
+#: includes/class-pwddm-orders.php:482 includes/class-pwddm-orders.php:483
+#: includes/class-pwddm-orders.php:484 includes/class-pwddm-orders.php:485
+msgid "Change status to"
+msgstr ""
+
+#: includes/class-pwddm-order.php:470 includes/class-pwddm-orders.php:417
+#: includes/class-pwddm-orders.php:481
+msgid "Processing"
+msgstr ""
+
+#: includes/class-pwddm-order.php:474 includes/class-pwddm-orders.php:485
+#: includes/class-pwddm-orders.php:528
+msgid "Delivered"
+msgstr ""
+
+#: includes/class-pwddm-order.php:482 includes/pwddm-metaboxes.php:29
+msgid "Assign a driver"
+msgstr ""
+
+#: includes/class-pwddm-order.php:483 includes/class-pwddm-orders.php:486
+msgid "Unassign driver"
+msgstr ""
+
+#: includes/class-pwddm-order.php:500 includes/class-pwddm-orders.php:500
+#: includes/pwddm-metaboxes.php:45
+msgid "drivers"
+msgstr ""
+
+#: includes/class-pwddm-order.php:527 includes/class-pwddm-order.php:534
+#: includes/class-pwddm-orders.php:754 includes/class-pwddm-reports.php:185
+#: includes/class-pwddm-reports.php:506 includes/class-pwddm-reports.php:517
+#: includes/class-pwddm-reports.php:668
+msgid "Driver"
+msgstr ""
+
+#: includes/class-pwddm-order.php:543
+msgid "Driver note"
+msgstr ""
+
+#: includes/class-pwddm-order.php:555
+msgid "Signature"
+msgstr ""
+
+#: includes/class-pwddm-order.php:600
+msgid "Products"
+msgstr ""
+
+#: includes/class-pwddm-order.php:605
+msgid "Item"
+msgstr ""
+
+#: includes/class-pwddm-order.php:682
+msgid "Discount"
+msgstr ""
+
+#: includes/class-pwddm-order.php:696
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-pwddm-order.php:696
+msgid "via"
+msgstr ""
+
+#: includes/class-pwddm-order.php:723
+msgid "Refund"
+msgstr ""
+
+#: includes/class-pwddm-order.php:724
+msgid "Net Total"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:455 includes/class-pwddm-orders.php:563
+msgid "Filter"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:458 includes/class-pwddm-orders.php:480
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:471
+msgid "Bulk assign drivers to orders."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:472
+msgid "Bulk update order statuses."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:504
+msgid "Assign to"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:513
+msgid "Apply"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:523
+msgid "All Statuses"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:534
+msgid "All Dates"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:535 includes/class-pwddm-reports.php:422
+msgid "Today"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:536 includes/class-pwddm-reports.php:423
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:537 includes/class-pwddm-reports.php:424
+msgid "This month"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:538 includes/class-pwddm-reports.php:425
+msgid "Last month"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:544
+msgid "Filter By"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:547
+msgid "With drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:550
+msgid "Without drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:552 includes/class-pwddm-reports.php:127
+#: includes/class-pwddm-reports.php:201 includes/class-pwddm-reports.php:443
+#: includes/class-pwddm-reports.php:517 includes/class-pwddm-reports.php:587
+#: includes/class-pwddm-reports.php:683 includes/class-pwddm-screens.php:68
+#: includes/class-pwddm-screens.php:208
+msgid "Drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:749
+msgid "Order"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:752
+msgid "Shipping address"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:868
+msgid "There are no orders."
+msgstr ""
+
+#: includes/class-pwddm-password.php:44
+msgid "Email field is empty."
+msgstr ""
+
+#: includes/class-pwddm-password.php:48
+msgid "The email you entered is invalid."
+msgstr ""
+
+#: includes/class-pwddm-password.php:54
+msgid "The email you entered was not found."
+msgstr ""
+
+#: includes/class-pwddm-password.php:58
+msgid "You are not a registered delivery driver."
+msgstr ""
+
+#: includes/class-pwddm-password.php:64
+msgid "Someone requested that the password be reset for the following account:"
+msgstr ""
+
+#: includes/class-pwddm-password.php:66
+#, php-format
+msgid "Email: %s"
+msgstr ""
+
+#: includes/class-pwddm-password.php:67
+msgid "If this was a mistake, just ignore this email and nothing will happen."
+msgstr ""
+
+#: includes/class-pwddm-password.php:68
+msgid "To reset your password, visit the following address:"
+msgstr ""
+
+#: includes/class-pwddm-password.php:72
+msgid "Password reset"
+msgstr ""
+
+#: includes/class-pwddm-password.php:74
+msgid "An error occurred while sending mail."
+msgstr ""
+
+#: includes/class-pwddm-password.php:108
+msgid "The new password field is empty."
+msgstr ""
+
+#: includes/class-pwddm-password.php:112
+msgid "The confirm password field is empty."
+msgstr ""
+
+#: includes/class-pwddm-password.php:116
+msgid "New password and confirm password do not match."
+msgstr ""
+
+#: includes/class-pwddm-password.php:126
+msgid ""
+"This key is invalid or has already been used. Please reset your password "
+"again if needed."
+msgstr ""
+
+#: includes/class-pwddm-password.php:154
+msgid "Forgot your password?"
+msgstr ""
+
+#: includes/class-pwddm-password.php:155
+msgid "Enter your email, and we'll email you a link to change your password."
+msgstr ""
+
+#: includes/class-pwddm-password.php:160 includes/class-pwddm-password.php:282
+#: includes/class-pwddm-password.php:286 includes/class-pwddm-reports.php:435
+msgid "Send"
+msgstr ""
+
+#: includes/class-pwddm-password.php:167
+msgid "Back to login"
+msgstr ""
+
+#: includes/class-pwddm-password.php:199
+msgid "Your password has been changed successfully."
+msgstr ""
+
+#: includes/class-pwddm-password.php:200
+msgid "Please click on the login button to login with your new password"
+msgstr ""
+
+#: includes/class-pwddm-password.php:231
+msgid "Reset password"
+msgstr ""
+
+#: includes/class-pwddm-password.php:232
+msgid ""
+"A password reset link was sent. Click the link in the email to create a new "
+"password. If you do not receive an email within 5 minutes, please click on "
+"the resend email button below."
+msgstr ""
+
+#: includes/class-pwddm-password.php:234
+msgid "Resend email"
+msgstr ""
+
+#: includes/class-pwddm-password.php:237 includes/class-pwddm-password.php:290
+msgid "Back to forgot password"
+msgstr ""
+
+#: includes/class-pwddm-password.php:275
+msgid "Create a new password."
+msgstr ""
+
+#: includes/class-pwddm-password.php:277
+msgid "New password"
+msgstr ""
+
+#: includes/class-pwddm-password.php:278
+msgid "Confirm password"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:51
+msgid "Orders without drivers"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:56 includes/class-pwddm-reports.php:96
+msgid "Ready for claim"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:59 includes/class-pwddm-reports.php:101
+#: includes/class-pwddm-reports.php:131 includes/class-pwddm-reports.php:191
+msgid "Delivered today"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:74 includes/class-pwddm-reports.php:154
+#: includes/class-pwddm-reports.php:466
+msgid "No orders"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:122
+msgid "Drivers orders"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:412
+msgid "Drivers commissions"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:417
+msgid "Dates"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:426
+msgid "Custom"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:430
+msgid "From"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:431
+msgid "To"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:444 includes/class-pwddm-reports.php:507
+#: includes/class-pwddm-reports.php:518 includes/class-pwddm-screens.php:82
+#: includes/class-pwddm-screens.php:314
+msgid "Orders"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:445
+msgid "Orders Total"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:446
+msgid "Shipping Total"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:447 includes/class-pwddm-reports.php:510
+#: includes/class-pwddm-reports.php:521
+msgid "Commission"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:508 includes/class-pwddm-reports.php:519
+msgid "Orders Price"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:509 includes/class-pwddm-reports.php:520
+msgid "Shipping Price"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:574
+msgid "Active drivers"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:578 includes/class-pwddm-screens.php:73
+msgid "Add new driver"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:580 includes/class-pwddm-screens.php:76
+msgid "All drivers"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:590 includes/class-pwddm-reports.php:673
+msgid "Address"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:592
+msgid "Claim orders"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:602
+msgid "No drivers"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:687
+msgid "Availables"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:687
+msgid "Unavailables"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:688
+msgid "Can claim"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:688
+msgid "Can't claim"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:700
+#, php-format
+msgid ""
+"The link above is the delivery driver's Mobile-Friendly panel URL. %1$s The "
+"delivery drivers can access it from their mobile phones. %2$s"
+msgstr ""
+
+#: includes/class-pwddm-reports.php:701
+#, php-format
+msgid ""
+"Notice: If you want to be logged in as an manager and to check the drivers' "
+"panel on the same device, %1$s %2$syou must work with two different browsers "
+"otherwise you will log out from the manager panel and the drivers' panel "
+"won't function correctly.%3$s"
+msgstr ""
+
+#: includes/class-pwddm-route.php:47
+msgid ""
+"The route has been optimized by distance, if you want to make changes you "
+"can drag and drop orders manually."
+msgstr ""
+
+#: includes/class-pwddm-route.php:48
+msgid "Optimize route, please wait..."
+msgstr ""
+
+#: includes/class-pwddm-route.php:50
+msgid ""
+"The route is ready for optimization, you can make changes by drag and drop "
+"orders manually."
+msgstr ""
+
+#: includes/class-pwddm-route.php:51
+msgid "Please wait..."
+msgstr ""
+
+#: includes/class-pwddm-route.php:57 includes/class-pwddm-route.php:58
+msgid "Plan your route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:57
+msgid "Finish planning route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:321
+msgid "View Route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:496
+msgid "There are no routes for drivers."
+msgstr ""
+
+#: includes/class-pwddm-screens.php:56 includes/class-pwddm-screens.php:226
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:59 includes/class-pwddm-screens.php:242
+msgid "Reports"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:63
+msgid "Routes"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:85
+msgid "All orders"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:95 includes/class-pwddm-screens.php:290
+msgid "Settings"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:98
+msgid "Log out"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:140
+msgid "WELCOME"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:141
+msgid "To the delivery manager"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:149
+msgid "Get started"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:175
+msgid "New Driver"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:258
+msgid "Drivers routes"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:264
+msgid "View drivers' routes on a map."
+msgstr ""
+
+#: includes/class-pwddm-screens.php:265
+msgid "View routes' duration and distance."
+msgstr ""
+
+#: includes/class-pwddm-screens.php:336
+msgid "Order #"
+msgstr ""
