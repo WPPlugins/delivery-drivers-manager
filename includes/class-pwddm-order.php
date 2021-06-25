@@ -139,8 +139,11 @@ class PWDDM_Order
         $billing_address_1 = $order->get_billing_address_1();
         $billing_address_2 = $order->get_billing_address_2();
         $billing_city = $order->get_billing_city();
-        $billing_state = $order->get_billing_state();
-        $billing_country = WC()->countries->countries[$order->get_billing_country()];
+        $billing_country = $order->get_billing_country();
+        $billing_state = LDDFW_Order::lddfw_states( $billing_country, $order->get_billing_state() );
+        if ( '' !== $billing_country ) {
+            $billing_country = WC()->countries->countries[$billing_country];
+        }
         $billing_postcode = $order->get_billing_postcode();
         $billing_phone = $order->get_billing_phone();
         $shipping_first_name = $order->get_shipping_first_name();
@@ -149,9 +152,12 @@ class PWDDM_Order
         $shipping_address_1 = $order->get_shipping_address_1();
         $shipping_address_2 = $order->get_shipping_address_2();
         $shipping_city = $order->get_shipping_city();
-        $shipping_state = $order->get_shipping_state();
         $shipping_postcode = $order->get_shipping_postcode();
-        $shipping_country = WC()->countries->countries[$order->get_shipping_country()];
+        $shipping_country = $order->get_shipping_country();
+        $shipping_state = LDDFW_Order::lddfw_states( $shipping_country, $order->get_shipping_state() );
+        if ( '' !== $shipping_country ) {
+            $shipping_country = WC()->countries->countries[$shipping_country];
+        }
         $customer_note = $order->get_customer_note();
         $payment_method = $order->get_payment_method();
         // Format billing address.

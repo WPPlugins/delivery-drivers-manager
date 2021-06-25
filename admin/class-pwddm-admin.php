@@ -557,16 +557,8 @@ class PWDDM_Admin
 							<option value="0"><?php 
             echo  esc_html( __( 'Admin drivers only', 'pwddm' ) ) ;
             ?></option>
-							<option <?php 
-            echo  selected( esc_attr( $pwddm_manager_drivers ), '1' ) ;
-            ?> value="1"><?php 
-            echo  esc_html( __( 'Manager & Admin drivers', 'pwddm' ) ) ;
-            ?></option>
-							<option <?php 
-            echo  selected( esc_attr( $pwddm_manager_drivers ), '2' ) ;
-            ?> value="2"><?php 
-            echo  esc_html( __( 'Manager drivers only', 'pwddm' ) ) ;
-            ?></option>
+							<?php 
+            ?>
 						</select>
 						<p class="pwddm_description"><?php 
             echo  esc_html( __( 'Allow delivery manager to work with drivers.', 'pwddm' ) ) ;

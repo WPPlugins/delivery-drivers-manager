@@ -132,7 +132,7 @@
 
     function scrolltoelement(element) {
         jQuery('html, body').animate({
-                scrollTop: element.offset().top
+                scrollTop: element.offset().top - 300
             },
             1000
         );

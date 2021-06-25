@@ -1,4 +1,4 @@
-=== Delievry drivers manager ===
+=== Delivery Drivers Manager ===
 Contributors: powerfulwp
 Donate link: https://powerfulwp.com
 Tags: delivery, delivery manager, courier, drivers, woocommerce, shipping
@@ -13,14 +13,9 @@ Let your staff or third-party logistics companies manage your delivery drivers w
 
 == Description ==
 
-## Let your staff or third-party logistics companies manage your delivery drivers with a front-hand mobile-friendly dashboard.
-
-
 ## This plugin must have the following plugins activated on your WordPress:
 * [Local Delivery Drivers for WooCommerce](https://wordpress.org/plugins/local-delivery-drivers-for-woocommerce/)
 * WooCommerce
-
-
 
 ## Manage Delivery Drivers
 Allow your delivery drivers manager to manage the delivery process.
@@ -59,6 +54,8 @@ Filters - The delivery drivers manager can filter orders with several options.
 ## Delivery Drivers Manager Reports
 The delivery drivers manager can see the drivers commissions report, set his own drivers, commissions, rates, and more.
 
+[SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
+[Design vector created by freepik - www.freepik.com](https://www.freepik.com/vectors/design)
 
 == Installation ==
 1. Make a backup of your website and database
@@ -89,6 +86,13 @@ The delivery drivers manager can see the drivers commissions report, set his own
 
 = 1.0.1 =
 * Add: Status processing status.
+
+= 1.0.3 =
+* Fix: wordpress coding standard.
+* Add: Initial to wordpress repository.
+
+= 1.0.4 =
+* Tweak: Premium - manager can create their own delivery drivers.
 
 == Upgrade Notice ==
 

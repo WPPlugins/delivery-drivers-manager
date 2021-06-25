@@ -362,7 +362,6 @@ class PWDDM_Reports
 	<div id="lddfw_dates_range_wrap" class="row">
 	<div class="col-12">
 
-
 	<form class="row g-3" method="POST" action="' . pwddm_manager_page_url( 'pwddm_screen=reports' ) . '">
 	<div class="col-auto">
 	  <label for="staticEmail2" >' . esc_html( __( 'Dates', 'pwddm' ) ) . '</label>
@@ -509,9 +508,6 @@ class PWDDM_Reports
 		">' . esc_html( __( 'Active drivers', 'pwddm' ) ) . '</h5>
 		</div>
 		<div class="col-12 col-md-6">';
-        if ( '1' === $pwddm_manager_drivers || '2' === $pwddm_manager_drivers ) {
-            $html .= '<a style="float:right; margin-left:10px;"  href="' . pwddm_manager_page_url( 'pwddm_screen=newdriver' ) . '" class="btn btn-primary" >' . esc_html( __( 'Add new driver', 'pwddm' ) ) . '</a>';
-        }
         $html .= '<a style="float:right" class="btn btn-secondary" href="' . pwddm_manager_page_url( 'pwddm_screen=drivers' ) . '">' . esc_html( __( 'All drivers', 'pwddm' ) ) . '</a>
 		</div>
 		</div>

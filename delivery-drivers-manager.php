@@ -16,7 +16,7 @@
  * Plugin Name:       Delivery Drivers Manager
  * Plugin URI:        https://powerfulwp.com/delivery-drivers-manager/
  * Description:       Let your stuff manage delivery drivers<span>, assign drivers to orders, routes, reports, commission, and more!
- * Version:           1.0.3
+ * Version:           1.0.4
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -93,7 +93,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'PWDDM_VERSION', '1.0.3' );
+    define( 'PWDDM_VERSION', '1.0.4' );
     /**
      * Define delivery driver page id.
      */
@@ -106,7 +106,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      * The code that runs during plugin activation.
      * This action is documented in includes/class-pwddm-activator.php
      */
-    function pwddm_activate()
+    function pwddm_activate( $network_wide )
     {
         include_once plugin_dir_path( __FILE__ ) . 'includes/class-pwddm-activator.php';
         $activator = new PWDDM_Activator();
@@ -189,7 +189,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
     {
         $result = $value;
         if ( pwddm_is_free() ) {
-            $result = '<svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" lddfw_premium_iconsvg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr( 'Premium Feature', 'lddfw' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>';
+            $result = '<svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" pwddm_premium_icon svg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr( 'Premium Feature', 'lddfw' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>';
         }
         return $result;
     }
@@ -355,6 +355,44 @@ if ( !function_exists( 'pwddm_activate' ) ) {
     function pwddm_fs_uninstall_cleanup()
     {
     }
+    
+    function pwddm_fs_is_parent_active_and_loaded()
+    {
+        // Check if the parent's init SDK method exists.
+        return function_exists( 'lddfw_fs' );
+    }
+    
+    function pwddm_fs_is_parent_active()
+    {
+        $active_plugins = get_option( 'active_plugins', array() );
+        
+        if ( is_multisite() ) {
+            $network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
+            $active_plugins = array_merge( $active_plugins, array_keys( $network_active_plugins ) );
+        }
+        
+        foreach ( $active_plugins as $basename ) {
+            if ( 0 === strpos( $basename, 'local-delivery-drivers-for-woocommerce/' ) || 0 === strpos( $basename, 'local-delivery-drivers-for-woocommerce-premium/' ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    function pwddm_fs_init()
+    {
+        
+        if ( pwddm_fs_is_parent_active_and_loaded() ) {
+            // Init Freemius.
+            pwddm_fs();
+            // Signal that the add-on's SDK was initiated.
+            do_action( 'pwddm_fs_loaded' );
+            pwddm_run();
+        } else {
+            // Parent is inactive, add your error handling here.
+        }
+    
+    }
 
 }
 
@@ -366,44 +404,6 @@ register_deactivation_hook( __FILE__, 'pwddm_deactivate' );
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-pwddm.php';
 add_filter( 'query_vars', 'pwddm_register_query_vars' );
-function pwddm_fs_is_parent_active_and_loaded()
-{
-    // Check if the parent's init SDK method exists.
-    return function_exists( 'lddfw_fs' );
-}
-
-function pwddm_fs_is_parent_active()
-{
-    $active_plugins = get_option( 'active_plugins', array() );
-    
-    if ( is_multisite() ) {
-        $network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
-        $active_plugins = array_merge( $active_plugins, array_keys( $network_active_plugins ) );
-    }
-    
-    foreach ( $active_plugins as $basename ) {
-        if ( 0 === strpos( $basename, 'local-delivery-drivers-for-woocommerce/' ) || 0 === strpos( $basename, 'local-delivery-drivers-for-woocommerce-premium/' ) ) {
-            return true;
-        }
-    }
-    return false;
-}
-
-function pwddm_fs_init()
-{
-    
-    if ( pwddm_fs_is_parent_active_and_loaded() ) {
-        // Init Freemius.
-        pwddm_fs();
-        // Signal that the add-on's SDK was initiated.
-        do_action( 'pwddm_fs_loaded' );
-        pwddm_run();
-    } else {
-        // Parent is inactive, add your error handling here.
-    }
-
-}
-
 
 if ( pwddm_fs_is_parent_active_and_loaded() ) {
     // If parent already included, init add-on.

@@ -75,9 +75,6 @@ class PWDDM_Screens
 			  ' . esc_html( __( 'Drivers', 'pwddm' ) ) . '
 			</a>
 			<div class="dropdown-menu" aria-labelledby="navbarDropdown">';
-        if ( '1' === $pwddm_manager_drivers || '2' === $pwddm_manager_drivers ) {
-            $html .= ' <a class="dropdown-item" href="' . pwddm_manager_page_url( 'pwddm_screen=newdriver' ) . '">' . esc_html( __( 'Add new driver', 'pwddm' ) ) . '</a>';
-        }
         $html .= '<a class="dropdown-item" href="' . pwddm_manager_page_url( 'pwddm_screen=drivers' ) . '">' . esc_html( __( 'All drivers', 'pwddm' ) ) . '</a>
 			</div>
 		  </li>

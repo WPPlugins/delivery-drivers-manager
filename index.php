@@ -124,9 +124,6 @@ if ( !is_user_logged_in() ) {
         if ( 'reports' === $pwddm_screen ) {
             $pwddm_content = $pwddm_screens->pwddm_reports_screen( $pwddm_manager_id );
         }
-        if ( 'newdriver' === $pwddm_screen ) {
-            $pwddm_content = $pwddm_screens->pwddm_new_driver_screen( $pwddm_manager_id );
-        }
         if ( 'driver' === $pwddm_screen && '' !== $pwddm_driverid ) {
             $pwddm_content = $pwddm_screens->pwddm_driver_screen( $pwddm_manager_id, $pwddm_driverid );
         }
