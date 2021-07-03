@@ -94,6 +94,9 @@ The delivery drivers manager can see the drivers commissions report, set his own
 = 1.0.4 =
 * Tweak: Premium - manager can create their own delivery drivers.
 
+= 1.0.5 =
+* Fix: Orders Filter.
+
 == Upgrade Notice ==
 
 

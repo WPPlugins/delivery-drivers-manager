@@ -320,7 +320,7 @@ class PWDDM_Screens
     {
         global  $pwddm_order_id ;
         $order_class = new PWDDM_Order();
-        $order = new WC_Order( $pwddm_order_id );
+        $order = wc_get_order( $pwddm_order_id );
         $title = __( 'Order #', 'pwddm' ) . ' ' . $pwddm_order_id;
         $html = $this->pwddm_header( $title, '' );
         $html .= $order_class->pwddm_order_page( $order, $manager_id );

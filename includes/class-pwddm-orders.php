@@ -325,7 +325,7 @@ class PWDDM_Orders
                     $driver = new LDDFW_Driver();
                     foreach ( $_POST['pwddm_order_id'] as $order_id ) {
                         $order_id = sanitize_text_field( wp_unslash( $order_id ) );
-                        $order = new WC_Order( $order_id );
+                        $order = wc_get_order( $order_id );
                         // Update order Status.
                         
                         if ( 'mark_driver_assigned' === $pwddm_action ) {
@@ -625,7 +625,7 @@ class PWDDM_Orders
         
         if ( $wc_query->have_posts() ) {
             // Pagination.
-            $base = pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . $pwddm_orders_status . '&pwddm_orders_status=' . $pwddm_orders_status . '&pwddm_from_date=' . $pwddm_from_date . '&pwddm_to_date=' . $pwddm_to_date ) . '&pwddm_page=%#%';
+            $base = pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . $pwddm_orders_filter . '&pwddm_orders_status=' . $pwddm_orders_status . '&pwddm_from_date=' . $pwddm_from_date . '&pwddm_to_date=' . $pwddm_to_date ) . '&pwddm_page=%#%';
             $pagination = paginate_links( array(
                 'base'         => $base,
                 'total'        => $wc_query->max_num_pages,
@@ -677,7 +677,7 @@ class PWDDM_Orders
             while ( $wc_query->have_posts() ) {
                 $wc_query->the_post();
                 $order_id = get_the_ID();
-                $order = new WC_Order( $order_id );
+                $order = wc_get_order( $order_id );
                 $order_date = $order->get_date_created()->format( lddfw_date_format( 'date' ) );
                 $order_status = $order->get_status();
                 $order_status_name = wc_get_order_status_name( $order_status );

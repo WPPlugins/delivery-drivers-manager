@@ -36,7 +36,7 @@ class PWDDM_Order
     )
     {
         $result = 0;
-        $order = new WC_Order( $pwddm_orderid );
+        $order = wc_get_order( $pwddm_orderid );
         $store = new LDDFW_Store();
         // Update order status.
         if ( '' !== $pwddm_orders_status ) {
@@ -75,7 +75,7 @@ class PWDDM_Order
                 $pwddm_action = ( isset( $_POST['pwddm_action'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_action'] ) ) : '' );
                 
                 if ( '' != $pwddm_action ) {
-                    $order = new WC_Order( $order_id );
+                    $order = wc_get_order( $order_id );
                     // Update order Status.
                     
                     if ( 'mark_driver_assigned' === $pwddm_action ) {
