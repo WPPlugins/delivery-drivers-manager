@@ -659,7 +659,7 @@ class PWDDM_Orders
 					<tr>
 						<th scope="row">
 							<div class="form-check custom-checkbox">
-								<input name="pwddm_order_id[]" value="" id="pwddm_multi_checkbox" type="checkbox" data="order_checkbox" class="form-check-input" >
+								<input value="" id="pwddm_multi_checkbox" type="checkbox" data="order_checkbox" class="form-check-input" >
 								<label class="custom-control-label" for="pwddm_multi_checkbox"></label>
 							</div>
 						</th>

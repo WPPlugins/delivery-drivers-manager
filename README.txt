@@ -97,6 +97,9 @@ The delivery drivers manager can see the drivers commissions report, set his own
 = 1.0.5 =
 * Fix: Orders Filter.
 
+= 1.0.6 =
+* Fix: Bulk orders update.
+
 == Upgrade Notice ==
 
 
