@@ -16,7 +16,7 @@
  * Plugin Name:       Delivery Drivers Manager
  * Plugin URI:        https://powerfulwp.com/delivery-drivers-manager/
  * Description:       Let your stuff manage delivery drivers<span>, assign drivers to orders, routes, reports, commission, and more!
- * Version:           1.0.7
+ * Version:           1.0.8
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -72,7 +72,8 @@ if ( !function_exists( 'pwddm_fs' ) ) {
                 'name'       => 'Local Delivery Drivers for WooCommerce',
             ),
                 'menu'             => array(
-                'first-path' => 'admin.php?page=lddfw-settings&tab=pwddm',
+                'slug'       => 'pwddm-dashboard',
+                'first-path' => 'admin.php?page=pwddm-settings',
                 'support'    => false,
             ),
                 'is_live'          => true,
@@ -93,7 +94,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'PWDDM_VERSION', '1.0.7' );
+    define( 'PWDDM_VERSION', '1.0.8' );
     /**
      * Define delivery driver page id.
      */
@@ -354,6 +355,31 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      */
     function pwddm_fs_uninstall_cleanup()
     {
+    }
+    
+    /**
+     * Premium feature.
+     *
+     * @param string $value text.
+     * @return html
+     */
+    function pwddm_admin_premium_feature( $value )
+    {
+        $result = $value;
+        if ( pwddm_is_free() ) {
+            $result = '<div class="pwddm_premium_feature">
+							<a class="pwddm_star_button" href="#"><svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" pwddm_premium_icon svg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr__( 'Premium Feature', 'pwddm' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg></a>
+							  <div class="pwddm_premium_feature_note" style="display:none">
+							  <a href="#" class="pwddm_premium_close">
+							  <svg aria-hidden="true"  width=10 focusable="false" data-prefix="fas" data-icon="times" class="svg-inline--fa fa-times fa-w-11" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path fill="currentColor" d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg></a>
+							  <h2>' . esc_html( __( 'Premium Feature', 'pwddm' ) ) . '</h2>
+							  <p>' . esc_html( __( 'You Discovered a Premium Feature!', 'pwddm' ) ) . '</p>
+							  <p>' . esc_html( __( 'Upgrading to Premium will unlock it.', 'pwddm' ) ) . '</p>
+							  <a target="_blank" href="https://powerfulwp.com/delivery-drivers-manager#pricing" class="pwddm_premium_buynow">' . esc_html( __( 'UNLOCK PREMIUM', 'pwddm' ) ) . '</a>
+							  </div>
+						  </div>';
+        }
+        return $result;
     }
     
     function pwddm_fs_is_parent_active_and_loaded()

@@ -60,26 +60,41 @@ class PWDDM_Orders
     public function pwddm_drivers_orders_dashboard_report_query()
     {
         global  $wpdb, $pwddm_manager_id ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value driver_id , post_status, u.display_name driver_name , count(*) as orders 
+        $pwddm_manager_drivers = get_user_meta( $pwddm_manager_id, 'pwddm_manager_drivers', true );
+        $query = $wpdb->get_results( $wpdb->prepare( 'select o.driver_id , post_status , count(*) as orders 
 				from ' . $wpdb->prefix . 'posts p
-				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
-				inner join ' . $wpdb->base_prefix . 'users u on u.id = pm.meta_value
-				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
-				where post_type=\'shop_order\' and
+				inner join ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
+				left join ' . $wpdb->prefix . 'usermeta um ON um.user_id = o.driver_id and um.meta_key = \'pwddm_manager\'
+				where post_type=\'shop_order\' and o.driver_id > 0 and
 				(
 					post_status in (%s,%s,%s) or
-					( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
+					( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
 				)
-				group by pm.meta_value, post_status
-				order by pm.meta_value ', array(
+				and
+				(
+					 ( (%s = \'0\' or %s = \'\') and ( um.meta_value = \'\' or um.meta_value is null ) )
+					 or
+					 ( %s = \'2\' and um.meta_value = %s )
+					 or
+					 ( %s = \'1\' and ( um.meta_value = %s or (um.meta_value = \'\' or um.meta_value is null) ) )
+				)
+				group by o.driver_id, post_status
+				order by o.driver_id ', array(
             get_option( 'lddfw_driver_assigned_status', '' ),
             get_option( 'lddfw_out_for_delivery_status', '' ),
             get_option( 'lddfw_failed_attempt_status', '' ),
             get_option( 'lddfw_delivered_status', '' ),
             date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' )
+            date_i18n( 'Y-m-d' ),
+            $pwddm_manager_drivers,
+            $pwddm_manager_drivers,
+            $pwddm_manager_drivers,
+            $pwddm_manager_id,
+            $pwddm_manager_drivers,
+            $pwddm_manager_id
         ) ) );
         // db call ok; no-cache ok.
+        //echo $wpdb->last_query;
         return $query;
     }
     
@@ -373,6 +388,7 @@ class PWDDM_Orders
         // Handle orders form post.
         $this->pwddm_orders_form_post( $manager_id );
         global  $pwddm_page ;
+        $pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
         // Get url params.
         $pwddm_orders_filter = ( isset( $_GET['pwddm_orders_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['pwddm_orders_filter'] ) ) : '' );
         $pwddm_from_date = ( isset( $_GET['pwddm_from_date'] ) ? sanitize_text_field( wp_unslash( $_GET['pwddm_from_date'] ) ) : '' );
@@ -516,7 +532,7 @@ class PWDDM_Orders
         
         $html .= '</div>';
         // Orders query.
-        $orders_per_page = 20;
+        $orders_per_page = 50;
         $counter = ( $pwddm_page > 1 ? $orders_per_page * $pwddm_page - $orders_per_page + 1 : 1 );
         // Status.
         
@@ -663,7 +679,7 @@ class PWDDM_Orders
 								<label class="custom-control-label" for="pwddm_multi_checkbox"></label>
 							</div>
 						</th>
-						<th scope="col">#</th>
+					 
 						<th scope="col">' . esc_html( __( 'Order', 'pwddm' ) ) . '</th>
 						<th scope="col">' . esc_html( __( 'Date', 'pwddm' ) ) . '</th>
 						<th scope="col">' . esc_html( __( 'Customer', 'pwddm' ) ) . '</th>
@@ -734,12 +750,13 @@ class PWDDM_Orders
                 $order_driverid = $order->get_meta( 'lddfw_driverid' );
                 $driver = get_userdata( $order_driverid );
                 $driver_name = ( !empty($driver) ? $driver->display_name : '' );
-                $route = get_post_meta( $order_id, 'pwddm_order_route', true );
-                $distance = '';
-                if ( is_array( $route ) ) {
-                    $distance = $route['distance_text'];
+                $driver_manager_id = '';
+                if ( '' != $order_driverid && '-1' != $order_driverid ) {
+                    $driver_manager_id = get_user_meta( $order_driverid, 'pwddm_manager', true );
                 }
-                $html .= '
+                
+                if ( '' === $order_driverid || '-1' === $order_driverid || (('0' === $pwddm_manager_drivers || '' === $pwddm_manager_drivers) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id ))) ) {
+                    $html .= '
 				<tr>
 				<th scope="row">
 					<div class="custom-control custom-checkbox">
@@ -747,7 +764,6 @@ class PWDDM_Orders
 						<label class="custom-control-label" for="pwddm_order_id_' . $counter . '"></label>
 					</div>
 				</th>
-				<td scope="row">' . $counter . '</td>
 				<td><a href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order_id ) . '</a></td>
 				<td>' . esc_html( $order_date ) . '</td>
 				<td>' . $billing_first_name . ' ' . $billing_last_name . '</td>
@@ -755,7 +771,9 @@ class PWDDM_Orders
 				<td>' . esc_html( $order_status_name ) . '</td>
 				<td>' . $driver_name . '</td>
 			  </tr>';
-                $counter++;
+                    $counter++;
+                }
+            
             }
             // end while
             $html .= '</table></div></form>';

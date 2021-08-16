@@ -155,6 +155,7 @@ class PWDDM_Reports
                 $driver_id = $row->driver_id;
                 
                 if ( $last_driver !== $driver_id ) {
+                    $driver = get_user_by( 'ID', $driver_id );
                     $driver_seller = get_user_meta( $driver_id, 'pwddm_manager', true );
                     // Need to fix - need to be in the if  = $driver->assign_driver_permission__premium_only( $pwddm_manager_id, $driver_seller )
                     
@@ -175,9 +176,9 @@ class PWDDM_Reports
                         $html .= '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >
-						' . $row->driver_name . '
+						' . $driver->display_name . '
 					</td>
-				 	<td class="text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td> 
+				 	<td class="text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Driver assigned', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_driver_assigned_status' ) ) ) . '">' . $driver_assigned_orders . '</a>' ) . '</td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Out for delivery', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_out_for_delivery_status' ) ) ) . '">' . $out_for_delivery_orders . '</a>' ) . '</td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Delivered today', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&pwddm_dates_range=' . date_i18n( 'Y-m-d' ) . ',' . date_i18n( 'Y-m-d' ) ) . '">' . $delivered_orders . '</a>' ) . '</td>
@@ -217,7 +218,7 @@ class PWDDM_Reports
         switch ( $pwddm_manager_drivers ) {
             case '2':
                 $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
-						COALESCE(SUM( pm5.meta_value ),0) as refund  
+						COALESCE(SUM( pm5.meta_value ),0) as refund
 						from ' . $wpdb->prefix . 'posts p
 						inner join ' . $wpdb->prefix . 'postmeta driver on p.id=driver.post_id and driver.meta_key = \'lddfw_driverid\'
 						inner join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
@@ -238,7 +239,7 @@ class PWDDM_Reports
             case '0':
             case '':
                 $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
-						COALESCE(SUM( pm5.meta_value ),0) as refund  
+						COALESCE(SUM( pm5.meta_value ),0) as refund
 						from ' . $wpdb->prefix . 'posts p
 						inner join ' . $wpdb->prefix . 'postmeta driver on p.id=driver.post_id and driver.meta_key = \'lddfw_driverid\'
 						inner join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
@@ -253,7 +254,7 @@ class PWDDM_Reports
                 break;
             default:
                 $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
-					COALESCE(SUM( pm5.meta_value ),0) as refund  
+					COALESCE(SUM( pm5.meta_value ),0) as refund
 					from ' . $wpdb->prefix . 'posts p
 					inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
 					inner join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
@@ -374,7 +375,7 @@ class PWDDM_Reports
 			<option ' . selected( $pwddm_dates_range, 'thismonth', false ) . '  fromdate="' . date_i18n( 'Y-m-d', strtotime( 'first day of this month' ) ) . '" todate="' . date_i18n( 'Y-m-d', strtotime( 'last day of this month' ) ) . '"  value="thismonth">' . esc_html( __( 'This month', 'pwddm' ) ) . '</option>
 			<option ' . selected( $pwddm_dates_range, 'lastmonth', false ) . '  fromdate="' . date_i18n( 'Y-m-d', strtotime( 'first day of last month' ) ) . '" todate="' . date_i18n( 'Y-m-d', strtotime( 'last day of last month' ) ) . '"  value="lastmonth">' . esc_html( __( 'Last month', 'pwddm' ) ) . '</option>
 			<option ' . selected( $pwddm_dates_range, 'custom', false ) . '  value="custom">' . esc_html( __( 'Custom', 'pwddm' ) ) . '</option>
-		</select> 
+		</select>
 	</div>
 	</div>
 
@@ -384,13 +385,13 @@ class PWDDM_Reports
 	&nbsp;<label>' . esc_html( __( 'To', 'pwddm' ) ) . '</label>&nbsp; <input type = "text" value="' . $pwddm_dates_range_to . '" class="pwddm-datepicker form-control "  name="pwddm_dates_range_to" id = "pwddm_dates_range_to" >
 	</div>
 	</div>
-	
+
 	<div class="col-auto">
 	<input class="btn btn-primary mb-2" type="submit" name="pwddm_submit" id="pwddm_dates_range_submit" class="button button-primary" value="' . esc_html( __( 'Send', 'pwddm' ) ) . '">
 	</div>
   </form>
 
-		
+
 		</div>
 		</div>
 	<div class="table-responsive">
@@ -617,6 +618,279 @@ class PWDDM_Reports
 				</div>
 				';
         return $html;
+    }
+    
+    /**
+     * Admin dashboard screen.
+     *
+     * @return html
+     */
+    public function admin_screen_dashboard()
+    {
+        echo  '<div class="wrap">
+		<h1 class="wp-heading-inline">' . esc_html( __( 'Dashboard', 'pwddm' ) ) . '</h1>
+		  ' . pwddm_Admin::pwddm_admin_plugin_bar() . '
+		  <hr class="wp-header-end">' ;
+        echo  $this->admin_manager_orders_dashboard_report() ;
+        echo  $this->admin_managers_dashboard_report() ;
+        echo  '
+		</div>' ;
+    }
+    
+    /**
+     * manager status orders.
+     *
+     * @param  mixed $manager_id .
+     * @param  mixed $status .
+     * @param  mixed $array .
+     * @return statement
+     */
+    public function manager_status_orders( $manager_id, $status, $array )
+    {
+        $orders = 0;
+        foreach ( $array as $row ) {
+            
+            if ( '' === $manager_id ) {
+                
+                if ( $row->post_status === $status ) {
+                    $orders = $row->orders;
+                    break;
+                }
+            
+            } else {
+                
+                if ( $row->post_status === $status && $manager_id === $row->manager_id ) {
+                    $orders = $row->orders;
+                    break;
+                }
+            
+            }
+        
+        }
+        return $orders;
+    }
+    
+    /**
+     * Drivers orders dashboard report.
+     *
+     * @since 1.1.0
+     */
+    public function admin_manager_orders_dashboard_report()
+    {
+        global  $wpdb ;
+        $report_array = $wpdb->get_results( $wpdb->prepare( 'SELECT
+				u.id manager_id, post_status, u.display_name manager_name , count(p.ID) as orders
+				FROM ' . $wpdb->prefix . 'posts p
+				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
+				INNER JOIN ' . $wpdb->prefix . 'usermeta um ON um.user_id = o.driver_id and um.meta_key = \'pwddm_manager\'
+				INNER JOIN ' . $wpdb->base_prefix . 'users u ON u.id = um.meta_value
+				WHERE o.driver_id > 0 and
+				p.post_type = \'shop_order\' AND
+				(
+					post_status in (%s,%s,%s) OR
+					( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
+				)
+				group by u.id, post_status
+				order by u.id', array(
+            get_option( 'lddfw_driver_assigned_status', '' ),
+            get_option( 'lddfw_out_for_delivery_status', '' ),
+            get_option( 'lddfw_failed_attempt_status', '' ),
+            get_option( 'lddfw_delivered_status', '' ),
+            date_i18n( 'Y-m-d' ),
+            date_i18n( 'Y-m-d' )
+        ) ) );
+        // db call ok; no
+        echo  '<h2>' . esc_html( __( 'Manager drivers orders', 'pwddm' ) ) . '</h2>
+		<table class="wp-list-table widefat fixed striped table-view-list posts">
+		<thead>
+			<tr>
+				<th class="manage-column column-primary ">' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center ">' . esc_html( __( 'Phone', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Total', 'pwddm' ) ) . '</td>
+			</tr>
+		</thead>
+		<tbody>' ;
+        $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
+        $lddfw_out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
+        $lddfw_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
+        $lddfw_delivered_status = get_option( 'lddfw_delivered_status', '' );
+        $last_manager = '';
+        $out_for_delivery_orders_total = 0;
+        $driver_assigned_orders_total = 0;
+        $failed_attempt_orders_total = 0;
+        $delivered_orders_total = 0;
+        $total = 0;
+        $manager_counter = 0;
+        $sub_total = 0;
+        
+        if ( empty($report_array) ) {
+            echo  '
+		<tr>
+			<td colspan="7" class="pwddm-text-center">' . esc_html( __( 'No orders', 'pwddm' ) ) . '</td>
+		</tr>' ;
+        } else {
+            foreach ( $report_array as $row ) {
+                $manager_id = $row->manager_id;
+                
+                if ( $last_manager !== $manager_id ) {
+                    ++$manager_counter;
+                    $out_for_delivery_orders = '';
+                    $driver_assigned_orders = '';
+                    $failed_attempt_orders = '';
+                    $delivered_orders = '';
+                    $manager_name = $row->manager_name;
+                    $phone = '';
+                    $last_manager = $manager_id;
+                    echo  '
+					<tr>
+						<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Manager', 'pwddm' ) ) . '" >
+							' . $manager_name . '
+						</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $driver_assigned_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $out_for_delivery_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $delivered_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $failed_attempt_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Total', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $sub_total ) . '</td>
+					</tr>' ;
+                }
+            
+            }
+        }
+        
+        echo  '</tbody>' ;
+        if ( !empty($report_array) ) {
+            echo  '	<tfoot>
+					<td class="title column-title has-row-actions column-primary">' . $manager_counter . ' ' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
+					<td class="pwddm-text-center"> </td>
+					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $driver_assigned_orders_total ) . '</td>
+					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $out_for_delivery_orders_total ) . '</td>
+					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $delivered_orders_total ) . '</td>
+					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $failed_attempt_orders_total ) . '</td>
+					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $total ) . '</td>
+				</tfoot>' ;
+        }
+        echo  '</table>' ;
+    }
+    
+    /**
+     * Drivers dashboard report.
+     *
+     * @since 1.1.0
+     */
+    public function admin_managers_dashboard_report()
+    {
+        $manager = new PWDDM_Manger();
+        $managers = $manager->pwddm_get_managers();
+        echo  '
+		<h2 style="margin-bottom: 0px;margin-top: 28px;">' . esc_html( __( 'Active managers', 'pwddm' ) ) . '
+		<a href="user-new.php" class="page-title-action" >' . esc_html( __( 'Add new manager', 'pwddm' ) ) . '</a>
+		</h2>
+		<ul class="subsubsub">
+			<li class="all"><a href="users.php?role=Delivery_manager">' . esc_html( __( 'All managers', 'pwddm' ) ) . '</a></li>
+		</ul>
+		<table class="wp-list-table widefat fixed striped table-view-list posts">
+		<thead>
+			<tr>
+				<th class="manage-column column-primary ">' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
+				<th>' . esc_html( __( 'Phone', 'pwddm' ) ) . '</td>
+				<th>' . esc_html( __( 'Email', 'pwddm' ) ) . '</td>
+				<th>' . esc_html( __( 'Address', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Manage drivers', 'pwddm' ) ) . '</td>
+			</tr>
+		</thead>
+		<tbody>' ;
+        $total_managers = 0;
+        
+        if ( empty($managers) ) {
+            echo  '
+			<tr>
+				<td colspan="6" class="lddfw-text-center">' . esc_html( __( 'No managers', 'pwddm' ) ) . '</td>
+			</tr>' ;
+        } else {
+            foreach ( $managers as $user ) {
+                /**
+                 * Manager data.
+                 */
+                $user_id = $user->ID;
+                $lddfw_manager_account = get_user_meta( $user_id, 'pwddm_manager_account', true );
+                $pwddm_manager_drivers = get_user_meta( $user_id, 'pwddm_manager_drivers', true );
+                
+                if ( '1' === $lddfw_manager_account ) {
+                    $email = $user->user_email;
+                    $full_name = $user->display_name;
+                    $phone = get_user_meta( $user_id, 'billing_phone', true );
+                    $billing_address_1 = get_user_meta( $user_id, 'billing_address_1', true );
+                    $billing_address_2 = get_user_meta( $user_id, 'billing_address_2', true );
+                    $billing_city = get_user_meta( $user_id, 'billing_city', true );
+                    $billing_company = get_user_meta( $user_id, 'billing_company', true );
+                    /**
+                     * Manager billing address.
+                     */
+                    $billing_address = '';
+                    if ( '' !== $billing_company ) {
+                        $billing_address = $billing_address . $billing_company . ', ';
+                    }
+                    if ( '' !== $billing_address_1 ) {
+                        $billing_address = $billing_address . $billing_address_1;
+                    }
+                    if ( '' !== $billing_address_2 ) {
+                        $billing_address = $billing_address . ', ' . $billing_address_2;
+                    }
+                    if ( '' !== $billing_city ) {
+                        $billing_address = $billing_address . ', ' . $billing_city;
+                    }
+                    $total_managers++;
+                    // Manager account type.
+                    
+                    if ( '1' === $pwddm_manager_drivers ) {
+                        $pwddm_manager_drivers_label = esc_html( __( 'Manager & Admin drivers', 'pwddm' ) );
+                    } elseif ( '2' === $pwddm_manager_drivers ) {
+                        $pwddm_manager_drivers_label = esc_html( __( 'Manager drivers only', 'pwddm' ) );
+                    } else {
+                        $pwddm_manager_drivers_label = esc_html( __( 'Admin drivers only', 'pwddm' ) );
+                    }
+                    
+                    echo  '
+						<tr>
+							<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Manager', 'pwddm' ) ) . '" >
+								<a href="' . get_edit_user_link( $user_id ) . '">' . esc_html( $full_name ) . '</a>
+							</td>
+							<td data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . esc_attr( $phone ) . '">' . esc_html( $phone ) . '</a></td>
+							<td data-colname="' . esc_html( __( 'Email', 'pwddm' ) ) . '" ><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a></td>
+							<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . $billing_address . '</td>
+							<td data-colname="' . esc_html( __( 'Drivers', 'pwddm' ) ) . '" class="pwddm-text-center">' . $pwddm_manager_drivers_label . '</td>
+						</tr>' ;
+                }
+            
+            }
+        }
+        
+        echo  '</tbody>
+					<tfoot>
+						<td class="title column-title has-row-actions column-primary">' . $total_managers . ' ' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
+						<td></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tfoot>
+				</table>' ;
+        echo  '<div class="manager_app">
+					<img width=100 alt="' . esc_attr( 'Managers app', 'pwddm' ) . '" title="' . esc_attr( 'Managers app', 'pwddm' ) . '" src="' . esc_attr( plugins_url() . '/' . PWDDM_FOLDER . '/public/images/pwddm.png?ver=' . PWDDM_VERSION ) . '">
+					<p>
+						<b><a target="_blank" href="' . pwddm_manager_page_url( '' ) . '">' . pwddm_manager_page_url( '' ) . '</a></b><br>' . esc_html( __( 'The link above is the delivery driver\'s manager url.', 'pwddm' ) ) . '<br>' . sprintf(
+            esc_html( __( 'Notice: If you want to be logged in as an administrator and to check the managers\' panel on the same device, %1$s %2$syou must work with two different browsers otherwise you will log out from the admin panel and the managers\' panel won\'t function correctly.%3$s', 'pwddm' ) ),
+            '<br>',
+            '<b>',
+            '</b>'
+        ) . '
+		 			</p>
+				</div>
+				' ;
     }
 
 }

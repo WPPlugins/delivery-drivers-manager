@@ -226,13 +226,20 @@ class PWDDM_Order
         $user = get_userdata( $pwddm_driverid );
         $pwddm_driver_name = ( !empty($user) ? $user->display_name : '' );
         $pwddm_driver_note = get_post_meta( $pwddm_order_id, 'lddfw_driver_note', true );
-        $html .= '
+        $driver_manager_id = '';
+        if ( '' != $pwddm_driverid && '-1' != $pwddm_driverid ) {
+            $driver_manager_id = get_user_meta( $pwddm_driverid, 'pwddm_manager', true );
+        }
+        $pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
+        
+        if ( '' === $pwddm_driverid || '-1' === $pwddm_driverid || (('0' === $pwddm_manager_drivers || '' === $pwddm_manager_drivers) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id ))) ) {
+            $html .= '
 	<div class="container" id="pwddm_order">
 		<div class="row">
 		<div class="col-12"><div class="pwddm_alert_wrap"></div></div>
 		<div class="col-12 col-md-8 order-2 order-md-1">';
-        // Orders info.
-        $html .= ' <div class="pwddm_box">
+            // Orders info.
+            $html .= ' <div class="pwddm_box">
 					<h3 class="pwddm_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="info-circle" class="svg-inline--fa fa-info-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 110c23.196 0 42 18.804 42 42s-18.804 42-42 42-42-18.804-42-42 18.804-42 42-42zm56 254c0 6.627-5.373 12-12 12h-88c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h12v-64h-12c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h64c6.627 0 12 5.373 12 12v100h12c6.627 0 12 5.373 12 12v24z"></path></svg> 
 					' . esc_html( __( 'Info', 'pwddm' ) ) . '</h3>
 					<div class="row">
@@ -242,102 +249,102 @@ class PWDDM_Order
 					<div class="col-12">
 						<p id="pwddm_order_status">' . esc_html( __( 'Status', 'pwddm' ) ) . ': ' . $order_status_name . '</p>
 					</div>';
-        if ( get_option( 'pwddm_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
-            $html .= '<div class=\'col-12\'>
+            if ( get_option( 'pwddm_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
+                $html .= '<div class=\'col-12\'>
 						<p id=\'pwddm_order_status_date\'>' . esc_html( __( 'Failed date', 'pwddm' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $failed_date ) ) . '</p>
 			 		  </div>';
-        }
-        if ( get_option( 'pwddm_delivered_status', '' ) === 'wc-' . $order_status && '' !== $delivered_date ) {
-            $html .= '<div class="col-12">
+            }
+            if ( get_option( 'pwddm_delivered_status', '' ) === 'wc-' . $order_status && '' !== $delivered_date ) {
+                $html .= '<div class="col-12">
 						<p id="pwddm_order_status_date">' . esc_html( __( 'Delivered date', 'pwddm' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $delivered_date ) ) . '</p>
 			 </div>';
-        }
-        if ( '' !== $payment_method ) {
-            $html .= '<div class="col-12">
+            }
+            if ( '' !== $payment_method ) {
+                $html .= '<div class="col-12">
 						<p id="pwddm_order_payment_method">' . esc_html( __( 'Payment method', 'pwddm' ) ) . ': ' . $payment_method . '</p>
 					</div>';
-        }
-        $html .= '<div class="col-12">
+            }
+            $html .= '<div class="col-12">
 						<p id="pwddm_order_total">' . esc_html( __( 'Total', 'pwddm' ) ) . ': ' . wc_price( $total, array(
-            'currency' => $order->get_currency(),
-        ) ) . '</p>
+                'currency' => $order->get_currency(),
+            ) ) . '</p>
 					</div>';
-        $html .= '</div>
+            $html .= '</div>
 			</div>';
-        // Shipping address.
-        $html .= '<div id="pwddm_shipping_address" class="pwddm_box">
+            // Shipping address.
+            $html .= '<div id="pwddm_shipping_address" class="pwddm_box">
 					<h3 class="pwddm_title">
 					<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg> ' . esc_html( __( 'Shipping Address', 'pwddm' ) ) . '</h3>' . $shipping_full_name . ' ' . $shipping_address;
-        $html .= '</div>';
-        // Customer.
-        
-        if ( '' !== $billing_first_name ) {
-            $html .= '<div class=" pwddm_box">
+            $html .= '</div>';
+            // Customer.
+            
+            if ( '' !== $billing_first_name ) {
+                $html .= '<div class=" pwddm_box">
 						<div class="row" id="pwddm_customer">
 							<div class="col-12">
 								<h3 class="pwddm_title">
 								<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg> ' . esc_html( __( 'Customer', 'pwddm' ) ) . '</h3>' . $billing_first_name . ' ' . $billing_last_name . '
 							</div>';
-            if ( '' !== $billing_phone ) {
-                $html .= '	<div class="col-12 mt-1">
+                if ( '' !== $billing_phone ) {
+                    $html .= '	<div class="col-12 mt-1">
 								<span class="pwddm_label">' . esc_html( __( 'Phone', 'pwddm' ) ) . ': ' . $billing_phone . '</span>
 							</div>';
-            }
-            $html .= '</div>
+                }
+                $html .= '</div>
 					</div>';
-        }
-        
-        // Note.
-        if ( '' !== $customer_note ) {
-            $html .= '<div class="alert alert-info"><span>
+            }
+            
+            // Note.
+            if ( '' !== $customer_note ) {
+                $html .= '<div class="alert alert-info"><span>
 			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg> Note</span><p>' . $customer_note . '</p></div>';
-        }
-        // Items.
-        $product_html = $this->pwddm_order_items( $order );
-        $html .= $product_html;
-        // Billing address.
-        
-        if ( '' !== $billing_first_name ) {
-            $html .= '<div class="pwddm_box">
+            }
+            // Items.
+            $product_html = $this->pwddm_order_items( $order );
+            $html .= $product_html;
+            // Billing address.
+            
+            if ( '' !== $billing_first_name ) {
+                $html .= '<div class="pwddm_box">
 					<h3 class="pwddm_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="address-card" class="svg-inline--fa fa-address-card fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg> ' . esc_html( __( 'Billing Address', 'pwddm' ) ) . '</h3>
 					' . $billing_full_name . $billing_address;
-            $html .= '</div>';
-        }
-        
-        $drivers = PWDDM_Driver::pwddm_get_drivers( $manager_id, '' );
-        /**
-         * Set current status names
-         */
-        $pwddm_driver_assigned_status_name = esc_html( __( 'Driver assigned', 'pwddm' ) );
-        $pwddm_out_for_delivery_status_name = esc_html( __( 'Out for delivery', 'pwddm' ) );
-        $pwddm_failed_attempt_status_name = esc_html( __( 'Failed delivery', 'pwddm' ) );
-        
-        if ( function_exists( 'wc_get_order_statuses' ) ) {
-            $result = wc_get_order_statuses();
-            if ( !empty($result) ) {
-                foreach ( $result as $key => $status ) {
-                    switch ( $key ) {
-                        case get_option( 'lddfw_out_for_delivery_status' ):
-                            if ( $status !== $pwddm_out_for_delivery_status_name ) {
-                                $pwddm_out_for_delivery_status_name = $status;
-                            }
-                            break;
-                        case get_option( 'lddfw_failed_attempt_status' ):
-                            if ( esc_html( __( 'Failed Delivery Attempt', 'pwddm' ) ) !== $status ) {
-                                $pwddm_failed_attempt_status_name = $status;
-                            }
-                            break;
-                        case get_option( 'lddfw_driver_assigned_status' ):
-                            if ( $status !== $pwddm_driver_assigned_status_name ) {
-                                $pwddm_driver_assigned_status_name = $status;
-                            }
-                            break;
+                $html .= '</div>';
+            }
+            
+            $drivers = PWDDM_Driver::pwddm_get_drivers( $manager_id, '' );
+            /**
+             * Set current status names
+             */
+            $pwddm_driver_assigned_status_name = esc_html( __( 'Driver assigned', 'pwddm' ) );
+            $pwddm_out_for_delivery_status_name = esc_html( __( 'Out for delivery', 'pwddm' ) );
+            $pwddm_failed_attempt_status_name = esc_html( __( 'Failed delivery', 'pwddm' ) );
+            
+            if ( function_exists( 'wc_get_order_statuses' ) ) {
+                $result = wc_get_order_statuses();
+                if ( !empty($result) ) {
+                    foreach ( $result as $key => $status ) {
+                        switch ( $key ) {
+                            case get_option( 'lddfw_out_for_delivery_status' ):
+                                if ( $status !== $pwddm_out_for_delivery_status_name ) {
+                                    $pwddm_out_for_delivery_status_name = $status;
+                                }
+                                break;
+                            case get_option( 'lddfw_failed_attempt_status' ):
+                                if ( esc_html( __( 'Failed Delivery Attempt', 'pwddm' ) ) !== $status ) {
+                                    $pwddm_failed_attempt_status_name = $status;
+                                }
+                                break;
+                            case get_option( 'lddfw_driver_assigned_status' ):
+                                if ( $status !== $pwddm_driver_assigned_status_name ) {
+                                    $pwddm_driver_assigned_status_name = $status;
+                                }
+                                break;
+                        }
                     }
                 }
             }
-        }
-        
-        $html .= '</div>
+            
+            $html .= '</div>
 		<div class="col-12 col-md-4 order-1">
 		<div class="pwddm_box"> 
 
@@ -355,39 +362,39 @@ class PWDDM_Order
 				<option value="mark_failed">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . $pwddm_failed_attempt_status_name . '</option>
 				<option value="mark_delivered">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( __( 'Delivered', 'pwddm' ) ) . '</option>
 			 ';
-        $html .= '
+            $html .= '
 			</select>
 		</div>';
-        $html .= '<div class="col-12 mb-2">
+            $html .= '<div class="col-12 mb-2">
 				<select name="pwddm_assign_drivers" id="pwddm_assign_drivers" class="form-select">
 				<option value="">' . __( 'Assign a driver', 'pwddm' ) . '</option>
 				<option value="-1">' . __( 'Unassign driver', 'pwddm' ) . '</option>
 				';
-        $last_availability = '';
-        foreach ( $drivers as $driver ) {
-            $driver_name = $driver->display_name;
-            $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
-            $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
-            $availability = ( '1' === $availability ? 'Available' : 'Unavailable' );
-            $selected = '';
-            if ( intval( $pwddm_driverid ) === $driver->ID ) {
-                $selected = 'selected';
-            }
-            
-            if ( $last_availability !== $availability ) {
-                if ( '' !== $last_availability ) {
-                    $html .= '</optgroup>';
+            $last_availability = '';
+            foreach ( $drivers as $driver ) {
+                $driver_name = $driver->display_name;
+                $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
+                $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
+                $availability = ( '1' === $availability ? 'Available' : 'Unavailable' );
+                $selected = '';
+                if ( intval( $pwddm_driverid ) === $driver->ID ) {
+                    $selected = 'selected';
                 }
-                $html .= '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">';
-                $last_availability = $availability;
+                
+                if ( $last_availability !== $availability ) {
+                    if ( '' !== $last_availability ) {
+                        $html .= '</optgroup>';
+                    }
+                    $html .= '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">';
+                    $last_availability = $availability;
+                }
+                
+                if ( '1' === $driver_account || '1' != $driver_account && intval( $pwddm_driverid ) === $driver->ID ) {
+                    $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
+                }
             }
-            
-            if ( '1' === $driver_account || '1' != $driver_account && intval( $pwddm_driverid ) === $driver->ID ) {
-                $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
-            }
-        }
-        $html .= '</optgroup>';
-        $html .= '
+            $html .= '</optgroup>';
+            $html .= '
 			</select>
 			</div>
 			<div class="col-12">
@@ -404,30 +411,35 @@ class PWDDM_Order
 			</form>
 		</div>
 		';
-        $html .= '<div class="pwddm_box">
+            $html .= '<div class="pwddm_box">
 		<h3 class="pwddm_title">
 		<svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M313.6 304c-28.7 0-42.5 16-89.6 16-47.1 0-60.8-16-89.6-16C60.2 304 0 364.2 0 438.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-25.6c0-74.2-60.2-134.4-134.4-134.4zM400 464H48v-25.6c0-47.6 38.8-86.4 86.4-86.4 14.6 0 38.3 16 89.6 16 51.7 0 74.9-16 89.6-16 47.6 0 86.4 38.8 86.4 86.4V464zM224 288c79.5 0 144-64.5 144-144S303.5 0 224 0 80 64.5 80 144s64.5 144 144 144zm0-240c52.9 0 96 43.1 96 96s-43.1 96-96 96-96-43.1-96-96 43.1-96 96-96z"></path></svg>
 		 ' . esc_html( __( 'Driver', 'pwddm' ) ) . '</h3>
 		<div class="row">';
-        // Driver name.
-        if ( '' !== $pwddm_driver_name ) {
-            $html .= '<div class="col-12">
+            // Driver name.
+            if ( '' !== $pwddm_driver_name ) {
+                $html .= '<div class="col-12">
 						<p>' . esc_html( __( 'Driver', 'pwddm' ) ) . ': ' . esc_html( $pwddm_driver_name ) . '</p>
 					</div>';
-        }
-        // Driver note.
-        if ( '' !== $pwddm_driver_note ) {
-            $html .= '<div class="col-12">
+            }
+            // Driver note.
+            if ( '' !== $pwddm_driver_note ) {
+                $html .= '<div class="col-12">
 			<p>
 			<span class="pwddm_label">' . esc_html( __( 'Driver note', 'pwddm' ) ) . ': ' . esc_html( $pwddm_driver_note ) . '</span>
 			</p>
 		</div>';
-        }
-        $html .= '</div>
+            }
+            $html .= '</div>
 		</div> 
 		</div>
         	</div>
-       	</div></div> ';
+       	</div>';
+        } else {
+            $html .= '<div class="container"><div class="alert alert-danger">' . esc_html( __( 'You don\'t have access to this order.', 'pwddm' ) ) . '</div></div>';
+        }
+        
+        $html .= '</div> ';
         return $html;
     }
     

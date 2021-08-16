@@ -217,11 +217,12 @@ if ( ! class_exists( 'PWDDM' ) ) {
 			$this->loader->add_action( 'wp_ajax_pwddm_ajax', $plugin_admin, 'pwddm_ajax' );
 			$this->loader->add_action( 'wp_ajax_nopriv_pwddm_ajax', $plugin_admin, 'pwddm_ajax' );
 
+
 			/**
 			 * Settings
 			*/
-			$this->loader->add_filter( 'lddfw_settings_tabs', $plugin_admin, 'pwddm_settings_tabs', 10, 1 );
-			$this->loader->add_action( 'lddfw_settings', $plugin_admin, 'pwddm_settings_init' );
+			$this->loader->add_action( 'admin_init', $plugin_admin, 'pwddm_settings_init' );
+
 
 			/**
 			 * Users
@@ -244,6 +245,11 @@ if ( ! class_exists( 'PWDDM' ) ) {
 			$this->loader->add_filter( 'lddfw_get_driver_seller', $plugin_admin, 'pwddm_get_driver_seller', 10, 1 );
 			$this->loader->add_filter( 'lddfw_assign_driver_permission', $plugin_admin, 'pwddm_assign_driver_permission', 10, 2 );
 			 
+			/**
+			* Add menu
+			*/
+			$this->loader->add_action( 'admin_menu', $plugin_admin, 'pwddm_admin_menu', 99 );
+
 		}
 
 		/**

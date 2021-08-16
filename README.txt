@@ -104,7 +104,19 @@ The delivery drivers manager can see the drivers commissions report, set his own
 * Add: Coordinates support.
 * Add: WordPress 5.8 support.
 
+= 1.0.8 =
+* Add: admin menu.
+* Fix: Restrict other manager orders.
+* Tweak: admin dashboard.
+* Tweak: Premium - Manager initial screen branding.
+
 == Upgrade Notice ==
+* Add: admin menu.
+* Fix: Restrict other manager orders.
+* Tweak: admin dashboard.
+* Tweak: Premium - Manager initial screen branding.
+
+
 
 
 
