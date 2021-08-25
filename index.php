@@ -28,6 +28,7 @@ $pwddm_manager = new PWDDM_Manger();
 $pwddm_screens = new PWDDM_Screens();
 $pwddm_content = '';
 $pwddm_manager_id = '';
+$pwddm_user_is_manager = 0;
 /**
  * Log out manager.
 */
@@ -50,7 +51,6 @@ if ( !is_user_logged_in() ) {
     if ( !in_array( pwddm_manager_role(), (array) $pwddm_user->roles, true ) || '1' !== $pwddm_manager_account ) {
         PWDDM_Login::pwddm_logout();
         // User is not a manager.
-        $pwddm_user_is_manager = 0;
         $pwddm_content = $pwddm_screens->pwddm_home();
     } else {
         /**
@@ -254,7 +254,7 @@ echo  $pwddm_screen ;
 ?>" >
 	<?php 
 
-if ( 'routes' === $pwddm_screen ) {
+if ( 'routes' === $pwddm_screen && 1 === $pwddm_user_is_manager ) {
     echo  $pwddm_screens->pwddm_routes_screen( $pwddm_manager_id ) ;
 } else {
     echo  $pwddm_content ;

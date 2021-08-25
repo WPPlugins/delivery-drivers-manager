@@ -110,11 +110,12 @@ The delivery drivers manager can see the drivers commissions report, set his own
 * Tweak: admin dashboard.
 * Tweak: Premium - Manager initial screen branding.
 
+= 1.0.9 =
+* Fix: Initial manager screen.
+
 == Upgrade Notice ==
-* Add: admin menu.
-* Fix: Restrict other manager orders.
-* Tweak: admin dashboard.
-* Tweak: Premium - Manager initial screen branding.
+= 1.0.9 =
+* Fix: Initial manager screen.
 
 
 
