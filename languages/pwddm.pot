@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: yyyy-mm-dd hh:mm+0000\n"
-"PO-Revision-Date: 2021-08-15 10:30+0200\n"
+"PO-Revision-Date: 2021-09-21 00:42+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -18,24 +18,24 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "X-Generator: Eazy Po 0.9.5.3\n"
 
-#: delivery-drivers-manager.php:248 delivery-drivers-manager.php:409
-#: delivery-drivers-manager.php:413
+#: delivery-drivers-manager.php:250 delivery-drivers-manager.php:410
+#: delivery-drivers-manager.php:414
 msgid "Premium Feature"
 msgstr ""
 
-#: delivery-drivers-manager.php:249 delivery-drivers-manager.php:414
+#: delivery-drivers-manager.php:251 delivery-drivers-manager.php:415
 msgid "You Discovered a Premium Feature!"
 msgstr ""
 
-#: delivery-drivers-manager.php:251
+#: delivery-drivers-manager.php:253
 msgid "With premium version you will be able to:"
 msgstr ""
 
-#: delivery-drivers-manager.php:415
+#: delivery-drivers-manager.php:416
 msgid "Upgrading to Premium will unlock it."
 msgstr ""
 
-#: delivery-drivers-manager.php:416
+#: delivery-drivers-manager.php:417
 msgid "UNLOCK PREMIUM"
 msgstr ""
 
@@ -51,32 +51,36 @@ msgid ""
 "add-on, you must activate it on your site."
 msgstr ""
 
-#: index.php:88 includes/class-pwddm-order.php:458
-#: includes/class-pwddm-orders.php:427 includes/class-pwddm-reports.php:57
-#: includes/class-pwddm-reports.php:99 includes/class-pwddm-reports.php:129
-#: includes/class-pwddm-reports.php:189 includes/class-pwddm-reports.php:806
-#: includes/class-pwddm-reports.php:875
+#: index.php:88 includes/class-pwddm-order.php:455
+#: includes/class-pwddm-orders.php:268 includes/class-pwddm-orders.php:1006
+#: includes/class-pwddm-reports.php:57 includes/class-pwddm-reports.php:99
+#: includes/class-pwddm-reports.php:129 includes/class-pwddm-reports.php:189
+#: includes/class-pwddm-reports.php:803 includes/class-pwddm-reports.php:871
+#: includes/class-pwddm-route.php:902
 msgid "Driver assigned"
 msgstr ""
 
-#: index.php:89 includes/class-pwddm-order.php:459
-#: includes/class-pwddm-orders.php:428 includes/class-pwddm-reports.php:58
-#: includes/class-pwddm-reports.php:100 includes/class-pwddm-reports.php:130
-#: includes/class-pwddm-reports.php:190 includes/class-pwddm-reports.php:807
-#: includes/class-pwddm-reports.php:876
+#: index.php:89 includes/class-pwddm-order.php:456
+#: includes/class-pwddm-orders.php:269 includes/class-pwddm-orders.php:1007
+#: includes/class-pwddm-reports.php:58 includes/class-pwddm-reports.php:100
+#: includes/class-pwddm-reports.php:130 includes/class-pwddm-reports.php:190
+#: includes/class-pwddm-reports.php:804 includes/class-pwddm-reports.php:872
+#: includes/class-pwddm-route.php:903
 msgid "Out for delivery"
 msgstr ""
 
-#: index.php:90 includes/class-pwddm-order.php:460
-#: includes/class-pwddm-orders.php:429 includes/class-pwddm-reports.php:60
-#: includes/class-pwddm-reports.php:102 includes/class-pwddm-reports.php:132
-#: includes/class-pwddm-reports.php:192 includes/class-pwddm-reports.php:809
-#: includes/class-pwddm-reports.php:878
+#: index.php:90 includes/class-pwddm-order.php:457
+#: includes/class-pwddm-orders.php:270 includes/class-pwddm-orders.php:1008
+#: includes/class-pwddm-reports.php:60 includes/class-pwddm-reports.php:102
+#: includes/class-pwddm-reports.php:132 includes/class-pwddm-reports.php:192
+#: includes/class-pwddm-reports.php:806 includes/class-pwddm-reports.php:874
+#: includes/class-pwddm-route.php:904
 msgid "Failed delivery"
 msgstr ""
 
-#: index.php:102 includes/class-pwddm-order.php:472
-#: includes/class-pwddm-orders.php:443
+#: index.php:102 includes/class-pwddm-order.php:469
+#: includes/class-pwddm-orders.php:284 includes/class-pwddm-orders.php:1022
+#: includes/class-pwddm-route.php:918
 msgid "Failed Delivery Attempt"
 msgstr ""
 
@@ -88,21 +92,21 @@ msgstr ""
 msgid "Are you sure?"
 msgstr ""
 
-#: index.php:229 includes/class-pwddm-route.php:483
+#: index.php:229 includes/class-pwddm-route.php:1086
 msgid "hour"
 msgstr ""
 
-#: index.php:230 includes/class-pwddm-route.php:484
+#: index.php:230 includes/class-pwddm-route.php:1087
 msgid "hours"
 msgstr ""
 
-#: index.php:231 includes/class-pwddm-route.php:485
+#: index.php:231 includes/class-pwddm-route.php:1088
 msgid "mins"
 msgstr ""
 
 #: admin/class-pwddm-admin.php:132 includes/class-pwddm-order.php:66
-#: includes/class-pwddm-orders.php:368 includes/class-pwddm-password.php:37
-#: includes/class-pwddm-password.php:97 includes/class-pwddm-route.php:205
+#: includes/class-pwddm-orders.php:937 includes/class-pwddm-password.php:37
+#: includes/class-pwddm-password.php:97
 msgid ""
 "Security Check Failure - This alert may occur when you are logged in as an "
 "administrator and as a delivery driver on the same browser and the same "
@@ -110,388 +114,422 @@ msgid ""
 "different browsers."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:369
+#: admin/class-pwddm-admin.php:415
 msgid "Drivers manager panel"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:379
+#: admin/class-pwddm-admin.php:425
 msgid "Premium main features"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:393
+#: admin/class-pwddm-admin.php:437
 msgid "Manager initial screen"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:400
+#: admin/class-pwddm-admin.php:444
 msgid "Logo"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:407
+#: admin/class-pwddm-admin.php:451
 msgid "Title"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:415
+#: admin/class-pwddm-admin.php:459
 msgid "Subtitle"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:423
+#: admin/class-pwddm-admin.php:467
 msgid "Page background"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:431
+#: admin/class-pwddm-admin.php:475
 msgid "Text color"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:438
+#: admin/class-pwddm-admin.php:482
 msgid "Button text color"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:445
+#: admin/class-pwddm-admin.php:489
 msgid "Button background"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:479
+#: admin/class-pwddm-admin.php:511
 msgid "General Settings"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:541
+#: admin/class-pwddm-admin.php:568
 msgid "Developed by"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:541
+#: admin/class-pwddm-admin.php:568
 msgid "Premium"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:541
+#: admin/class-pwddm-admin.php:568
 msgid "Documents"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:546
+#: admin/class-pwddm-admin.php:578
 msgid "Drivers account"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:549
+#: admin/class-pwddm-admin.php:581
 msgid "Delivery manager"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:640
+#: admin/class-pwddm-admin.php:677
 msgid "Driver Manager"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:645
+#: admin/class-pwddm-admin.php:682
 msgid "Select the driver manager."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:666
+#: admin/class-pwddm-admin.php:703
 msgid "Delivery Drivers Manager"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:669
+#: admin/class-pwddm-admin.php:706
 msgid "Manager account status"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:672 includes/class-pwddm-driver.php:434
+#: admin/class-pwddm-admin.php:709 includes/class-pwddm-driver.php:484
 msgid "Not active"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:674 includes/class-pwddm-driver.php:436
+#: admin/class-pwddm-admin.php:711 includes/class-pwddm-driver.php:486
 msgid "Active"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:676
+#: admin/class-pwddm-admin.php:713
 msgid ""
 "Only managers with active accounts can access the delivery drivers manager."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:680
+#: admin/class-pwddm-admin.php:717
 msgid "Manager drivers"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:683 includes/class-pwddm-reports.php:979
+#: admin/class-pwddm-admin.php:720 includes/class-pwddm-reports.php:973
 msgid "Admin drivers only"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:688 includes/class-pwddm-reports.php:975
+#: admin/class-pwddm-admin.php:725 includes/class-pwddm-reports.php:969
 msgid "Manager & Admin drivers"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:689 includes/class-pwddm-reports.php:977
+#: admin/class-pwddm-admin.php:726 includes/class-pwddm-reports.php:971
 msgid "Manager drivers only"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:695
+#: admin/class-pwddm-admin.php:732
 msgid "Allow delivery manager to work with drivers."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:747 includes/class-pwddm-reports.php:1009
+#: admin/class-pwddm-admin.php:784 includes/class-pwddm-reports.php:1003
 msgid "The link above is the delivery driver's manager url."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:764
+#: admin/class-pwddm-admin.php:801
 msgid ""
 "Local delivery drivers for WooCommerce is a WooCommerce add-on, you must "
 "activate a WooCommerce on your site."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:819 admin/class-pwddm-admin.php:820
+#: admin/class-pwddm-admin.php:856 admin/class-pwddm-admin.php:857
 msgid "General settings"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:825 admin/class-pwddm-admin.php:826
+#: admin/class-pwddm-admin.php:862 admin/class-pwddm-admin.php:863
 msgid "Branding"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:900 includes/class-pwddm-screens.php:148
+#: admin/class-pwddm-admin.php:936 includes/class-pwddm-screens.php:148
 msgid "WELCOME"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:917
+#: admin/class-pwddm-admin.php:952
 msgid "To the vendor delivery drivers manager"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:944
+#: admin/class-pwddm-admin.php:979
 msgid "Select a image"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:945
+#: admin/class-pwddm-admin.php:980
 msgid "Delete image"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1022
+#: admin/class-pwddm-admin.php:1057
 msgid "Enable Drivers Manager to work with his own drivers."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1023
+#: admin/class-pwddm-admin.php:1058
 msgid "Enable Drivers Manager to view the drivers routes."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1024
+#: admin/class-pwddm-admin.php:1059
 msgid "Enable Drivers Manager to bulk update orders."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1025
+#: admin/class-pwddm-admin.php:1060
 msgid "Enable full dashboard for Admin and Drivers Manager."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1026
+#: admin/class-pwddm-admin.php:1061
 msgid "Enable full reports for Drivers Manager."
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1040
+#: admin/class-pwddm-admin.php:1075
 msgid "Drivers Manager Settings"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1040
+#: admin/class-pwddm-admin.php:1075
 msgid "Drivers Manager"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1041 includes/class-pwddm-reports.php:729
-#: includes/class-pwddm-screens.php:61 includes/class-pwddm-screens.php:263
+#: admin/class-pwddm-admin.php:1076 includes/class-pwddm-reports.php:726
+#: includes/class-pwddm-screens.php:59 includes/class-pwddm-screens.php:263
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-pwddm-admin.php:1042 includes/class-pwddm-screens.php:103
-#: includes/class-pwddm-screens.php:327
+#: admin/class-pwddm-admin.php:1077 includes/class-pwddm-screens.php:101
+#: includes/class-pwddm-screens.php:326
 msgid "Settings"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:171 includes/class-pwddm-orders.php:733
+#: includes/class-pwddm-driver.php:192 includes/class-pwddm-orders.php:447
+#: includes/class-pwddm-orders.php:1309
 msgid "<<"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:172 includes/class-pwddm-orders.php:734
+#: includes/class-pwddm-driver.php:193 includes/class-pwddm-orders.php:448
+#: includes/class-pwddm-orders.php:1310
 msgid ">>"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:187
+#: includes/class-pwddm-driver.php:208
 msgid "Name"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:188 includes/class-pwddm-order.php:374
+#: includes/class-pwddm-driver.php:209 includes/class-pwddm-order.php:371
 #: includes/class-pwddm-reports.php:128 includes/class-pwddm-reports.php:188
-#: includes/class-pwddm-reports.php:600 includes/class-pwddm-reports.php:683
-#: includes/class-pwddm-reports.php:805 includes/class-pwddm-reports.php:874
-#: includes/class-pwddm-reports.php:922 includes/class-pwddm-reports.php:987
+#: includes/class-pwddm-reports.php:597 includes/class-pwddm-reports.php:680
+#: includes/class-pwddm-reports.php:802 includes/class-pwddm-reports.php:870
+#: includes/class-pwddm-reports.php:916 includes/class-pwddm-reports.php:981
 msgid "Phone"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:189 includes/class-pwddm-login.php:58
-#: includes/class-pwddm-password.php:158 includes/class-pwddm-reports.php:601
-#: includes/class-pwddm-reports.php:684 includes/class-pwddm-reports.php:923
-#: includes/class-pwddm-reports.php:988
+#: includes/class-pwddm-driver.php:210 includes/class-pwddm-login.php:58
+#: includes/class-pwddm-password.php:158 includes/class-pwddm-reports.php:598
+#: includes/class-pwddm-reports.php:681 includes/class-pwddm-reports.php:917
+#: includes/class-pwddm-reports.php:982
 msgid "Email"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:190 includes/class-pwddm-screens.php:99
+#: includes/class-pwddm-driver.php:211 includes/class-pwddm-screens.php:97
 msgid "Account"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:191
+#: includes/class-pwddm-driver.php:212
 msgid "Claim"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:192 includes/class-pwddm-reports.php:603
+#: includes/class-pwddm-driver.php:213 includes/class-pwddm-reports.php:600
 msgid "Availability"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:193 includes/class-pwddm-reports.php:605
-#: includes/class-pwddm-reports.php:871 includes/class-pwddm-reports.php:984
+#: includes/class-pwddm-driver.php:214 includes/class-pwddm-reports.php:602
+#: includes/class-pwddm-reports.php:867 includes/class-pwddm-reports.php:978
 msgid "Manager"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:244
+#: includes/class-pwddm-driver.php:265
 msgid "Drivers not found."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:302 includes/class-pwddm-order.php:596
+#: includes/class-pwddm-driver.php:352 includes/class-pwddm-order.php:593
 msgid "Photo"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:330 includes/class-pwddm-driver.php:332
-#: includes/class-pwddm-driver.php:507 includes/class-pwddm-driver.php:508
+#: includes/class-pwddm-driver.php:380 includes/class-pwddm-driver.php:382
+#: includes/class-pwddm-driver.php:580 includes/class-pwddm-driver.php:581
 msgid "First name"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:336 includes/class-pwddm-driver.php:338
-#: includes/class-pwddm-driver.php:511 includes/class-pwddm-driver.php:512
+#: includes/class-pwddm-driver.php:386 includes/class-pwddm-driver.php:388
+#: includes/class-pwddm-driver.php:584 includes/class-pwddm-driver.php:585
 msgid "Last name"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:342 includes/class-pwddm-driver.php:344
+#: includes/class-pwddm-driver.php:392 includes/class-pwddm-driver.php:394
 msgid "Company"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:348 includes/class-pwddm-driver.php:350
+#: includes/class-pwddm-driver.php:398 includes/class-pwddm-driver.php:400
 msgid "Address line 1"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:354 includes/class-pwddm-driver.php:356
+#: includes/class-pwddm-driver.php:404 includes/class-pwddm-driver.php:406
 msgid "Address line 2"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:360 includes/class-pwddm-driver.php:362
+#: includes/class-pwddm-driver.php:410 includes/class-pwddm-driver.php:412
 msgid "City"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:366 includes/class-pwddm-driver.php:368
+#: includes/class-pwddm-driver.php:416 includes/class-pwddm-driver.php:418
 msgid "Postcode / ZIP"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:382
+#: includes/class-pwddm-driver.php:432
 msgid "Country / Region"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:384
+#: includes/class-pwddm-driver.php:434
 msgid "Select Country / Region"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:392 includes/class-pwddm-driver.php:399
+#: includes/class-pwddm-driver.php:442 includes/class-pwddm-driver.php:449
 msgid "State / County"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:394
+#: includes/class-pwddm-driver.php:444
 msgid "Select State / County"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:403 includes/class-pwddm-driver.php:405
-#: includes/class-pwddm-driver.php:515 includes/class-pwddm-driver.php:516
+#: includes/class-pwddm-driver.php:453 includes/class-pwddm-driver.php:455
+#: includes/class-pwddm-driver.php:588 includes/class-pwddm-driver.php:589
 msgid "Phone number"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:409 includes/class-pwddm-driver.php:519
+#: includes/class-pwddm-driver.php:459 includes/class-pwddm-driver.php:592
 msgid "Email address"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:411 includes/class-pwddm-driver.php:520
+#: includes/class-pwddm-driver.php:461 includes/class-pwddm-driver.php:593
 msgid "Enter email"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:416 includes/class-pwddm-driver.php:523
-#: includes/class-pwddm-driver.php:524 includes/class-pwddm-login.php:59
+#: includes/class-pwddm-driver.php:466 includes/class-pwddm-driver.php:596
+#: includes/class-pwddm-driver.php:597 includes/class-pwddm-login.php:59
 msgid "Password"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:418
+#: includes/class-pwddm-driver.php:468
 msgid "Set New Password"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:421
+#: includes/class-pwddm-driver.php:471
 msgid "Enter password"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:424
+#: includes/class-pwddm-driver.php:474
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:431
+#: includes/class-pwddm-driver.php:481
 msgid "Driver account status"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:438
+#: includes/class-pwddm-driver.php:488
 msgid "Only drivers with active accounts can access the drivers' panel."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:443
+#: includes/class-pwddm-driver.php:493
 msgid "Driver availability"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:446
+#: includes/class-pwddm-driver.php:496 includes/class-pwddm-route.php:1583
 msgid "Unavailable"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:448
+#: includes/class-pwddm-driver.php:498 includes/class-pwddm-route.php:1581
 msgid "Available"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:450
+#: includes/class-pwddm-driver.php:500
 msgid "The delivery driver availability for work today."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:455
+#: includes/class-pwddm-driver.php:505
 msgid "Driver can claim orders"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:460
+#: includes/class-pwddm-driver.php:510
 msgid "No"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:461
+#: includes/class-pwddm-driver.php:511
 msgid "Yes"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:463
+#: includes/class-pwddm-driver.php:513
 msgid "Give the driver permission to claim orders."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:471 includes/class-pwddm-manager.php:133
-#: includes/class-pwddm-order.php:542
-msgid "Update"
+#: includes/class-pwddm-driver.php:520
+msgid "Address Coordinates"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:475 includes/class-pwddm-driver.php:548
-#: includes/class-pwddm-login.php:66 includes/class-pwddm-manager.php:137
-#: includes/class-pwddm-password.php:165
-msgid "Loading"
+#: includes/class-pwddm-driver.php:521
+msgid "Leave blank for auto-filling."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:481 includes/class-pwddm-driver.php:642
-msgid "The driver does not belong to you."
+#: includes/class-pwddm-driver.php:523
+msgid "Latitude"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:525
+msgid "latitude"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:526
+msgid "e.g. 37.819722"
 msgstr ""
 
 #: includes/class-pwddm-driver.php:531
-msgid "Country"
+msgid "Longitude"
 msgstr ""
 
 #: includes/class-pwddm-driver.php:533
+msgid "longitude"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:534
+msgid "e.g. -122.478611"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:544 includes/class-pwddm-manager.php:131
+#: includes/class-pwddm-order.php:539
+msgid "Update"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:548 includes/class-pwddm-driver.php:621
+#: includes/class-pwddm-login.php:66 includes/class-pwddm-manager.php:135
+#: includes/class-pwddm-password.php:165 includes/class-pwddm-route.php:1043
+msgid "Loading"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:554 includes/class-pwddm-driver.php:715
+msgid "The driver does not belong to you."
+msgstr ""
+
+#: includes/class-pwddm-driver.php:604
+msgid "Country"
+msgstr ""
+
+#: includes/class-pwddm-driver.php:606
 msgid "Select country"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:544
+#: includes/class-pwddm-driver.php:617
 msgid "Submit"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:574 includes/class-pwddm-driver.php:710
-#: includes/class-pwddm-login.php:93 includes/class-pwddm-manager.php:166
+#: includes/class-pwddm-driver.php:647 includes/class-pwddm-driver.php:802
+#: includes/class-pwddm-login.php:93 includes/class-pwddm-manager.php:163
 msgid ""
 "Security Check Failure - This alert may occur when you are logged in as an "
 "administrator and as a manager on the same browser and the same device. If "
@@ -499,74 +537,74 @@ msgid ""
 "browsers."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:580 includes/class-pwddm-driver.php:715
-#: includes/class-pwddm-manager.php:172
+#: includes/class-pwddm-driver.php:653 includes/class-pwddm-driver.php:807
+#: includes/class-pwddm-manager.php:169
 msgid "You are not a manager."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:604
+#: includes/class-pwddm-driver.php:677
 msgid "Driver number is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:609 includes/class-pwddm-driver.php:741
+#: includes/class-pwddm-driver.php:682 includes/class-pwddm-driver.php:833
 #: includes/class-pwddm-login.php:105
 msgid "The email field is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:613 includes/class-pwddm-driver.php:749
+#: includes/class-pwddm-driver.php:686 includes/class-pwddm-driver.php:841
 #: includes/class-pwddm-login.php:113
 msgid "The email is invalid."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:619
+#: includes/class-pwddm-driver.php:692
 msgid "Email exist for another user."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:622 includes/class-pwddm-driver.php:758
+#: includes/class-pwddm-driver.php:695 includes/class-pwddm-driver.php:850
 msgid "First name is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:625 includes/class-pwddm-driver.php:761
+#: includes/class-pwddm-driver.php:698 includes/class-pwddm-driver.php:853
 msgid "Last name is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:628 includes/class-pwddm-driver.php:764
+#: includes/class-pwddm-driver.php:701 includes/class-pwddm-driver.php:856
 msgid "Phone is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:631
+#: includes/class-pwddm-driver.php:704
 msgid "Address 1 is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:634
+#: includes/class-pwddm-driver.php:707
 msgid "City is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:637 includes/class-pwddm-driver.php:767
+#: includes/class-pwddm-driver.php:710 includes/class-pwddm-driver.php:859
 msgid "Country is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:676
+#: includes/class-pwddm-driver.php:768
 msgid "The driver successfully updated."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:745 includes/class-pwddm-login.php:109
+#: includes/class-pwddm-driver.php:837 includes/class-pwddm-login.php:109
 msgid "The password field is empty."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:755 includes/class-pwddm-driver.php:797
+#: includes/class-pwddm-driver.php:847 includes/class-pwddm-driver.php:889
 msgid "User is already exist in the system."
 msgstr ""
 
-#: includes/class-pwddm-driver.php:792
+#: includes/class-pwddm-driver.php:884
 msgid "New driver successfully created "
 msgstr ""
 
-#: includes/class-pwddm-driver.php:792
+#: includes/class-pwddm-driver.php:884
 msgid "View driver"
 msgstr ""
 
-#: includes/class-pwddm-driver.php:794
+#: includes/class-pwddm-driver.php:886
 msgid "An error occurred creating new driver."
 msgstr ""
 
@@ -599,31 +637,31 @@ msgstr ""
 msgid "Select a manager"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:107
+#: includes/class-pwddm-manager.php:105
 msgid "Driver Commissions"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:110
+#: includes/class-pwddm-manager.php:108
 msgid "Select"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:111
+#: includes/class-pwddm-manager.php:109
 msgid "Fixed Price"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:112
+#: includes/class-pwddm-manager.php:110
 msgid "Delivery total percentage"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:113
+#: includes/class-pwddm-manager.php:111
 msgid "Order total percentage"
 msgstr ""
 
-#: includes/class-pwddm-manager.php:115
+#: includes/class-pwddm-manager.php:113
 msgid "Set commissions for your drivers only."
 msgstr ""
 
-#: includes/class-pwddm-manager.php:181
+#: includes/class-pwddm-manager.php:178
 msgid "The settings successfully updated."
 msgstr ""
 
@@ -637,232 +675,283 @@ msgstr ""
 
 #: includes/class-pwddm-order.php:74 includes/class-pwddm-order.php:76
 #: includes/class-pwddm-order.php:78 includes/class-pwddm-order.php:80
-#: includes/class-pwddm-order.php:82 includes/class-pwddm-orders.php:378
-#: includes/class-pwddm-orders.php:380 includes/class-pwddm-orders.php:382
-#: includes/class-pwddm-orders.php:384 includes/class-pwddm-orders.php:386
+#: includes/class-pwddm-order.php:82 includes/class-pwddm-orders.php:947
+#: includes/class-pwddm-orders.php:949 includes/class-pwddm-orders.php:951
+#: includes/class-pwddm-orders.php:953 includes/class-pwddm-orders.php:955
 msgid "Order status has been changed by manager."
 msgstr ""
 
-#: includes/class-pwddm-order.php:263
+#: includes/class-pwddm-order.php:260
 msgid "Info"
 msgstr ""
 
-#: includes/class-pwddm-order.php:266 includes/class-pwddm-orders.php:763
+#: includes/class-pwddm-order.php:263 includes/class-pwddm-orders.php:1339
 msgid "Date"
 msgstr ""
 
-#: includes/class-pwddm-order.php:269 includes/class-pwddm-orders.php:766
+#: includes/class-pwddm-order.php:266 includes/class-pwddm-orders.php:1342
 msgid "Status"
 msgstr ""
 
-#: includes/class-pwddm-order.php:274
+#: includes/class-pwddm-order.php:271
 msgid "Failed date"
 msgstr ""
 
-#: includes/class-pwddm-order.php:280
+#: includes/class-pwddm-order.php:277
 msgid "Delivered date"
 msgstr ""
 
-#: includes/class-pwddm-order.php:287
+#: includes/class-pwddm-order.php:284
 msgid "Payment method"
 msgstr ""
 
-#: includes/class-pwddm-order.php:293 includes/class-pwddm-order.php:641
-#: includes/class-pwddm-order.php:753 includes/class-pwddm-reports.php:61
+#: includes/class-pwddm-order.php:290 includes/class-pwddm-order.php:638
+#: includes/class-pwddm-order.php:750 includes/class-pwddm-reports.php:61
 #: includes/class-pwddm-reports.php:103 includes/class-pwddm-reports.php:133
-#: includes/class-pwddm-reports.php:193 includes/class-pwddm-reports.php:810
-#: includes/class-pwddm-reports.php:879
+#: includes/class-pwddm-reports.php:193 includes/class-pwddm-reports.php:807
+#: includes/class-pwddm-reports.php:875
 msgid "Total"
 msgstr ""
 
-#: includes/class-pwddm-order.php:311
+#: includes/class-pwddm-order.php:308
 msgid "Order - Info"
 msgstr ""
 
-#: includes/class-pwddm-order.php:331
+#: includes/class-pwddm-order.php:328
 msgid "Shipping Address"
 msgstr ""
 
-#: includes/class-pwddm-order.php:347
+#: includes/class-pwddm-order.php:344
 msgid "Order - Shipping Address"
 msgstr ""
 
-#: includes/class-pwddm-order.php:368 includes/class-pwddm-orders.php:764
+#: includes/class-pwddm-order.php:365 includes/class-pwddm-orders.php:1340
 msgid "Customer"
 msgstr ""
 
-#: includes/class-pwddm-order.php:391
+#: includes/class-pwddm-order.php:388
 msgid "Order - Customer"
 msgstr ""
 
-#: includes/class-pwddm-order.php:421
+#: includes/class-pwddm-order.php:418
 msgid "Billing Address"
 msgstr ""
 
-#: includes/class-pwddm-order.php:437
+#: includes/class-pwddm-order.php:434
 msgid "Order - Billing Address"
 msgstr ""
 
-#: includes/class-pwddm-order.php:497
+#: includes/class-pwddm-order.php:494
 msgid "Choose action"
 msgstr ""
 
-#: includes/class-pwddm-order.php:498 includes/class-pwddm-order.php:499
-#: includes/class-pwddm-order.php:500 includes/class-pwddm-order.php:501
-#: includes/class-pwddm-order.php:502 includes/class-pwddm-orders.php:494
-#: includes/class-pwddm-orders.php:495 includes/class-pwddm-orders.php:496
-#: includes/class-pwddm-orders.php:497 includes/class-pwddm-orders.php:498
+#: includes/class-pwddm-order.php:495 includes/class-pwddm-order.php:496
+#: includes/class-pwddm-order.php:497 includes/class-pwddm-order.php:498
+#: includes/class-pwddm-order.php:499 includes/class-pwddm-orders.php:1071
+#: includes/class-pwddm-orders.php:1072 includes/class-pwddm-orders.php:1073
+#: includes/class-pwddm-orders.php:1074 includes/class-pwddm-orders.php:1075
+#: includes/class-pwddm-route.php:965 includes/class-pwddm-route.php:966
+#: includes/class-pwddm-route.php:967 includes/class-pwddm-route.php:968
+#: includes/class-pwddm-route.php:969
 msgid "Change status to"
 msgstr ""
 
-#: includes/class-pwddm-order.php:498 includes/class-pwddm-orders.php:430
-#: includes/class-pwddm-orders.php:494
+#: includes/class-pwddm-order.php:495 includes/class-pwddm-orders.php:271
+#: includes/class-pwddm-orders.php:1009 includes/class-pwddm-orders.php:1071
+#: includes/class-pwddm-route.php:905 includes/class-pwddm-route.php:965
 msgid "Processing"
 msgstr ""
 
-#: includes/class-pwddm-order.php:502 includes/class-pwddm-orders.php:498
-#: includes/class-pwddm-orders.php:541
+#: includes/class-pwddm-order.php:499 includes/class-pwddm-orders.php:1075
+#: includes/class-pwddm-orders.php:1118 includes/class-pwddm-route.php:969
+#: includes/class-pwddm-route.php:1006
 msgid "Delivered"
 msgstr ""
 
-#: includes/class-pwddm-order.php:510 includes/pwddm-metaboxes.php:29
+#: includes/class-pwddm-order.php:507 includes/pwddm-metaboxes.php:29
 msgid "Assign a driver"
 msgstr ""
 
-#: includes/class-pwddm-order.php:511 includes/class-pwddm-orders.php:499
+#: includes/class-pwddm-order.php:508 includes/class-pwddm-orders.php:1076
+#: includes/class-pwddm-route.php:971
 msgid "Unassign driver"
 msgstr ""
 
-#: includes/class-pwddm-order.php:528 includes/class-pwddm-orders.php:513
-#: includes/pwddm-metaboxes.php:45
+#: includes/class-pwddm-order.php:525 includes/class-pwddm-orders.php:1090
+#: includes/class-pwddm-route.php:982 includes/pwddm-metaboxes.php:45
 msgid "drivers"
 msgstr ""
 
-#: includes/class-pwddm-order.php:557 includes/class-pwddm-order.php:564
-#: includes/class-pwddm-orders.php:767 includes/class-pwddm-reports.php:185
-#: includes/class-pwddm-reports.php:514 includes/class-pwddm-reports.php:525
-#: includes/class-pwddm-reports.php:680
+#: includes/class-pwddm-order.php:554 includes/class-pwddm-order.php:561
+#: includes/class-pwddm-orders.php:478 includes/class-pwddm-orders.php:1343
+#: includes/class-pwddm-reports.php:185 includes/class-pwddm-reports.php:511
+#: includes/class-pwddm-reports.php:522 includes/class-pwddm-reports.php:677
 msgid "Driver"
 msgstr ""
 
-#: includes/class-pwddm-order.php:573
+#: includes/class-pwddm-order.php:570
 msgid "Driver note"
 msgstr ""
 
-#: includes/class-pwddm-order.php:585
+#: includes/class-pwddm-order.php:582
 msgid "Signature"
 msgstr ""
 
-#: includes/class-pwddm-order.php:610
+#: includes/class-pwddm-order.php:607
 msgid "You don't have access to this order."
 msgstr ""
 
-#: includes/class-pwddm-order.php:634
+#: includes/class-pwddm-order.php:631
 msgid "Products"
 msgstr ""
 
-#: includes/class-pwddm-order.php:639
+#: includes/class-pwddm-order.php:636
 msgid "Item"
 msgstr ""
 
-#: includes/class-pwddm-order.php:716
+#: includes/class-pwddm-order.php:713
 msgid "Discount"
 msgstr ""
 
-#: includes/class-pwddm-order.php:730
+#: includes/class-pwddm-order.php:727
 msgid "Shipping"
 msgstr ""
 
-#: includes/class-pwddm-order.php:730
+#: includes/class-pwddm-order.php:727
 msgid "via"
 msgstr ""
 
-#: includes/class-pwddm-order.php:757
+#: includes/class-pwddm-order.php:754
 msgid "Refund"
 msgstr ""
 
-#: includes/class-pwddm-order.php:758
+#: includes/class-pwddm-order.php:755
 msgid "Net Total"
 msgstr ""
 
-#: includes/class-pwddm-orders.php:468 includes/class-pwddm-orders.php:576
-msgid "Filter"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:471 includes/class-pwddm-orders.php:493
-msgid "Bulk actions"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:484
-msgid "Bulk assign drivers to orders."
-msgstr ""
-
-#: includes/class-pwddm-orders.php:485
-msgid "Bulk update order statuses."
-msgstr ""
-
-#: includes/class-pwddm-orders.php:517
-msgid "Assign to"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:526
-msgid "Apply"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:536
-msgid "All Statuses"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:547
-msgid "All Dates"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:548 includes/class-pwddm-reports.php:423
-msgid "Today"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:549 includes/class-pwddm-reports.php:424
-msgid "Yesterday"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:550 includes/class-pwddm-reports.php:425
-msgid "This month"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:551 includes/class-pwddm-reports.php:426
-msgid "Last month"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:557
-msgid "Filter By"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:560
-msgid "With drivers"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:563
-msgid "Without drivers"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:565 includes/class-pwddm-reports.php:127
-#: includes/class-pwddm-reports.php:201 includes/class-pwddm-reports.php:451
-#: includes/class-pwddm-reports.php:525 includes/class-pwddm-reports.php:599
-#: includes/class-pwddm-reports.php:695 includes/class-pwddm-reports.php:990
-#: includes/class-pwddm-screens.php:73 includes/class-pwddm-screens.php:245
-msgid "Drivers"
-msgstr ""
-
-#: includes/class-pwddm-orders.php:762
+#: includes/class-pwddm-orders.php:477 includes/class-pwddm-orders.php:1338
 msgid "Order"
 msgstr ""
 
-#: includes/class-pwddm-orders.php:765
-msgid "Shipping address"
+#: includes/class-pwddm-orders.php:479
+msgid "Location"
 msgstr ""
 
-#: includes/class-pwddm-orders.php:892
+#: includes/class-pwddm-orders.php:605
+msgid "Pickup:"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:615
+msgid ""
+"\"ROOFTOP\" indicates that the returned result is a precise geocode for "
+"which we have location information accurate down to street address precision."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:621
+msgid ""
+"\"GEOMETRIC_CENTER\" indicates that the returned result is the geometric "
+"center of a result such as a polyline (for example, a street) or polygon "
+"(region)."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:627
+msgid "\"APPROXIMATE\" indicates that the returned result is approximate."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:632
+msgid ""
+"\"RANGE_INTERPOLATED\" indicates that the returned result reflects an "
+"approximation (usually on a road) interpolated between two precise points "
+"(such as intersections). Interpolated results are generally returned when "
+"rooftop geocodes are unavailable for a street address."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:636
+msgid "Address not found."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:647 includes/class-pwddm-orders.php:655
+#: includes/class-pwddm-orders.php:1463
 msgid "There are no orders."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1047 includes/class-pwddm-orders.php:1153
+#: includes/class-pwddm-route.php:951 includes/class-pwddm-route.php:1032
+msgid "Filter"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1050 includes/class-pwddm-orders.php:1070
+#: includes/class-pwddm-route.php:954 includes/class-pwddm-route.php:964
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1061
+msgid "Bulk assign drivers to orders."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1062
+msgid "Bulk update order statuses."
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1094 includes/class-pwddm-route.php:986
+msgid "Assign to"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1103 includes/class-pwddm-route.php:994
+msgid "Apply"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1113
+msgid "All Statuses"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1124 includes/class-pwddm-route.php:1011
+msgid "All Dates"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1125 includes/class-pwddm-reports.php:420
+#: includes/class-pwddm-route.php:1012
+msgid "Today"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1126 includes/class-pwddm-reports.php:421
+#: includes/class-pwddm-route.php:1013
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1127 includes/class-pwddm-reports.php:422
+#: includes/class-pwddm-route.php:1014
+msgid "This month"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1128 includes/class-pwddm-reports.php:423
+#: includes/class-pwddm-route.php:1015
+msgid "Last month"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1134 includes/class-pwddm-route.php:1020
+msgid "Filter By"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1137 includes/class-pwddm-route.php:1021
+msgid "With drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1140 includes/class-pwddm-route.php:1022
+msgid "Without drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1142 includes/class-pwddm-reports.php:127
+#: includes/class-pwddm-reports.php:201 includes/class-pwddm-reports.php:448
+#: includes/class-pwddm-reports.php:522 includes/class-pwddm-reports.php:596
+#: includes/class-pwddm-reports.php:692 includes/class-pwddm-reports.php:984
+#: includes/class-pwddm-route.php:1023 includes/class-pwddm-screens.php:71
+#: includes/class-pwddm-screens.php:245
+msgid "Drivers"
+msgstr ""
+
+#: includes/class-pwddm-orders.php:1341
+msgid "Shipping address"
 msgstr ""
 
 #: includes/class-pwddm-password.php:44
@@ -933,7 +1022,7 @@ msgid "Enter your email, and we'll email you a link to change your password."
 msgstr ""
 
 #: includes/class-pwddm-password.php:161 includes/class-pwddm-password.php:285
-#: includes/class-pwddm-password.php:289 includes/class-pwddm-reports.php:440
+#: includes/class-pwddm-password.php:289 includes/class-pwddm-reports.php:437
 msgid "Send"
 msgstr ""
 
@@ -990,12 +1079,12 @@ msgstr ""
 
 #: includes/class-pwddm-reports.php:59 includes/class-pwddm-reports.php:101
 #: includes/class-pwddm-reports.php:131 includes/class-pwddm-reports.php:191
-#: includes/class-pwddm-reports.php:808 includes/class-pwddm-reports.php:877
+#: includes/class-pwddm-reports.php:805 includes/class-pwddm-reports.php:873
 msgid "Delivered today"
 msgstr ""
 
 #: includes/class-pwddm-reports.php:74 includes/class-pwddm-reports.php:154
-#: includes/class-pwddm-reports.php:474 includes/class-pwddm-reports.php:831
+#: includes/class-pwddm-reports.php:471 includes/class-pwddm-reports.php:828
 msgid "No orders"
 msgstr ""
 
@@ -1003,102 +1092,103 @@ msgstr ""
 msgid "Drivers orders"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:412
+#: includes/class-pwddm-reports.php:409
 msgid "Drivers commissions"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:418
+#: includes/class-pwddm-reports.php:415
 msgid "Dates"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:427
+#: includes/class-pwddm-reports.php:424
 msgid "Custom"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:434
+#: includes/class-pwddm-reports.php:431
 msgid "From"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:435
+#: includes/class-pwddm-reports.php:432
 msgid "To"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:452 includes/class-pwddm-reports.php:515
-#: includes/class-pwddm-reports.php:526 includes/class-pwddm-screens.php:90
-#: includes/class-pwddm-screens.php:351
+#: includes/class-pwddm-reports.php:449 includes/class-pwddm-reports.php:512
+#: includes/class-pwddm-reports.php:523 includes/class-pwddm-route.php:1543
+#: includes/class-pwddm-route.php:1614 includes/class-pwddm-screens.php:88
+#: includes/class-pwddm-screens.php:350
 msgid "Orders"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:453
+#: includes/class-pwddm-reports.php:450
 msgid "Orders Total"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:454
+#: includes/class-pwddm-reports.php:451
 msgid "Shipping Total"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:455 includes/class-pwddm-reports.php:518
-#: includes/class-pwddm-reports.php:529
+#: includes/class-pwddm-reports.php:452 includes/class-pwddm-reports.php:515
+#: includes/class-pwddm-reports.php:526
 msgid "Commission"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:516 includes/class-pwddm-reports.php:527
+#: includes/class-pwddm-reports.php:513 includes/class-pwddm-reports.php:524
 msgid "Orders Price"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:517 includes/class-pwddm-reports.php:528
+#: includes/class-pwddm-reports.php:514 includes/class-pwddm-reports.php:525
 msgid "Shipping Price"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:582
+#: includes/class-pwddm-reports.php:579
 msgid "Active drivers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:588 includes/class-pwddm-screens.php:79
+#: includes/class-pwddm-reports.php:585 includes/class-pwddm-screens.php:77
 msgid "Add new driver"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:592 includes/class-pwddm-screens.php:84
+#: includes/class-pwddm-reports.php:589 includes/class-pwddm-screens.php:82
 msgid "All drivers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:602 includes/class-pwddm-reports.php:685
-#: includes/class-pwddm-reports.php:924 includes/class-pwddm-reports.php:989
+#: includes/class-pwddm-reports.php:599 includes/class-pwddm-reports.php:682
+#: includes/class-pwddm-reports.php:918 includes/class-pwddm-reports.php:983
 msgid "Address"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:604
+#: includes/class-pwddm-reports.php:601
 msgid "Claim orders"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:614
+#: includes/class-pwddm-reports.php:611
 msgid "No drivers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:699
+#: includes/class-pwddm-reports.php:696
 msgid "Availables"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:699
+#: includes/class-pwddm-reports.php:696
 msgid "Unavailables"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:700
+#: includes/class-pwddm-reports.php:697
 msgid "Can claim"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:700
+#: includes/class-pwddm-reports.php:697
 msgid "Can't claim"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:712
+#: includes/class-pwddm-reports.php:709
 #, php-format
 msgid ""
 "The link above is the delivery driver's Mobile-Friendly panel URL. %1$s The "
 "delivery drivers can access it from their mobile phones. %2$s"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:713
+#: includes/class-pwddm-reports.php:710
 #, php-format
 msgid ""
 "Notice: If you want to be logged in as an manager and to check the drivers' "
@@ -1107,36 +1197,36 @@ msgid ""
 "won't function correctly.%3$s"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:800
+#: includes/class-pwddm-reports.php:797
 msgid "Manager drivers orders"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:804 includes/class-pwddm-reports.php:890
-#: includes/class-pwddm-reports.php:921 includes/class-pwddm-reports.php:997
+#: includes/class-pwddm-reports.php:801 includes/class-pwddm-reports.php:884
+#: includes/class-pwddm-reports.php:915 includes/class-pwddm-reports.php:991
 msgid "Managers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:912
+#: includes/class-pwddm-reports.php:906
 msgid "Active managers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:913
+#: includes/class-pwddm-reports.php:907
 msgid "Add new manager"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:916
+#: includes/class-pwddm-reports.php:910
 msgid "All managers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:925
+#: includes/class-pwddm-reports.php:919
 msgid "Manage drivers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:934
+#: includes/class-pwddm-reports.php:928
 msgid "No managers"
 msgstr ""
 
-#: includes/class-pwddm-reports.php:1010
+#: includes/class-pwddm-reports.php:1004
 #, php-format
 msgid ""
 "Notice: If you want to be logged in as an administrator and to check the "
@@ -1145,55 +1235,174 @@ msgid ""
 "managers' panel won't function correctly.%3$s"
 msgstr ""
 
-#: includes/class-pwddm-route.php:47
+#: includes/class-pwddm-route.php:139 includes/class-pwddm-route.php:260
+msgid "An unexpected error has occurred, please try again."
+msgstr ""
+
+#: includes/class-pwddm-route.php:162 includes/class-pwddm-route.php:168
+#: includes/class-pwddm-route.php:1328 includes/class-pwddm-screens.php:372
+msgid "Order #"
+msgstr ""
+
+#: includes/class-pwddm-route.php:162
+msgid "no route could be found between the origin and address."
+msgstr ""
+
+#: includes/class-pwddm-route.php:168
+msgid "origin and/or address could not be geocoded."
+msgstr ""
+
+#: includes/class-pwddm-route.php:305
 msgid ""
 "The route has been optimized by distance, if you want to make changes you "
 "can drag and drop orders manually."
 msgstr ""
 
-#: includes/class-pwddm-route.php:48
+#: includes/class-pwddm-route.php:306
 msgid "Optimize route, please wait..."
 msgstr ""
 
-#: includes/class-pwddm-route.php:50
+#: includes/class-pwddm-route.php:308
 msgid ""
 "The route is ready for optimization, you can make changes by drag and drop "
 "orders manually."
 msgstr ""
 
-#: includes/class-pwddm-route.php:51
+#: includes/class-pwddm-route.php:309
 msgid "Please wait..."
 msgstr ""
 
-#: includes/class-pwddm-route.php:57 includes/class-pwddm-route.php:58
+#: includes/class-pwddm-route.php:315 includes/class-pwddm-route.php:316
 msgid "Plan your route"
 msgstr ""
 
-#: includes/class-pwddm-route.php:57
+#: includes/class-pwddm-route.php:315
 msgid "Finish planning route"
 msgstr ""
 
-#: includes/class-pwddm-route.php:321
+#: includes/class-pwddm-route.php:622
 msgid "View Route"
 msgstr ""
 
-#: includes/class-pwddm-route.php:459
+#: includes/class-pwddm-route.php:933
 msgid "There are no routes for drivers."
 msgstr ""
 
-#: includes/class-pwddm-screens.php:64 includes/class-pwddm-screens.php:279
+#: includes/class-pwddm-route.php:970
+msgid "Remove order location status"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1040
+msgid "Show orders on map"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1045
+msgid "Hide orders on map"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1285
+msgid "Pickup Store:"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1318
+msgid "Order:"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1328
+msgid "selected"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1568 includes/class-pwddm-route.php:1572
+#: includes/class-pwddm-route.php:1576
+msgid "Travel mode"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1597
+msgid "Call driver:"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1597
+msgid "Send WhatsApp to driver"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1601
+msgid "Vehicle"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1604
+msgid "Licence plate"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1611
+msgid "Driver home"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1614
+msgid "Route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1614
+msgid "Direction"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1615
+msgid "Show/Hide route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1827 includes/class-pwddm-route.php:1828
+msgid "Driver doesn't have a route."
+msgstr ""
+
+#: includes/class-pwddm-route.php:1858
+msgid "Origin"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1859
+msgid "Destination"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1867 includes/class-pwddm-route.php:1870
+#: includes/class-pwddm-route.php:1877 includes/class-pwddm-route.php:1878
+msgid "Pickup"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1883
+msgid "last_address_on_route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1883
+msgid "Auto - Farthest / Last address on route."
+msgstr ""
+
+#: includes/class-pwddm-route.php:1888 includes/class-pwddm-route.php:1889
+msgid "Home"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1931
+msgid "Optimize route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1931
+msgid "View route"
+msgstr ""
+
+#: includes/class-pwddm-route.php:1968
+msgid "Driver Home:"
+msgstr ""
+
+#: includes/class-pwddm-screens.php:62 includes/class-pwddm-screens.php:279
 msgid "Reports"
 msgstr ""
 
-#: includes/class-pwddm-screens.php:68
+#: includes/class-pwddm-screens.php:66
 msgid "Routes"
 msgstr ""
 
-#: includes/class-pwddm-screens.php:93
+#: includes/class-pwddm-screens.php:91
 msgid "All orders"
 msgstr ""
 
-#: includes/class-pwddm-screens.php:106
+#: includes/class-pwddm-screens.php:104
 msgid "Log out"
 msgstr ""
 
@@ -1209,18 +1418,10 @@ msgstr ""
 msgid "New Driver"
 msgstr ""
 
-#: includes/class-pwddm-screens.php:295
-msgid "Drivers routes"
-msgstr ""
-
-#: includes/class-pwddm-screens.php:301
+#: includes/class-pwddm-screens.php:299
 msgid "View drivers' routes on a map."
 msgstr ""
 
-#: includes/class-pwddm-screens.php:302
+#: includes/class-pwddm-screens.php:300
 msgid "View routes' duration and distance."
-msgstr ""
-
-#: includes/class-pwddm-screens.php:373
-msgid "Order #"
 msgstr ""

@@ -98,7 +98,7 @@ class PWDDM_Order
                 
                 if ( '-1' === $pwddm_assign_drivers || '' === $pwddm_assign_drivers ) {
                     // Delete drivers.
-                    delete_post_meta( $order_id, 'lddfw_driverid' );
+                    lddfw_delete_post_meta( $order_id, 'lddfw_driverid' );
                 } elseif ( '' !== $pwddm_assign_drivers ) {
                     // Assign a driver to order.
                     $driver->assign_delivery_driver( $order_id, $pwddm_assign_drivers, 'store' );
@@ -220,8 +220,7 @@ class PWDDM_Order
         if ( '' === $origin ) {
             $origin = $store_address;
         }
-        $pwddm_google_api_key = get_option( 'pwddm_google_api_key', '' );
-        $pwddm_dispatch_phone_number = get_option( 'pwddm_dispatch_phone_number', '' );
+        $pwddm_dispatch_phone_number = get_option( 'lddfw_dispatch_phone_number', '' );
         $pwddm_driverid = get_post_meta( $pwddm_order_id, 'lddfw_driverid', true );
         $user = get_userdata( $pwddm_driverid );
         $pwddm_driver_name = ( !empty($user) ? $user->display_name : '' );
@@ -249,12 +248,12 @@ class PWDDM_Order
 					<div class="col-12">
 						<p id="pwddm_order_status">' . esc_html( __( 'Status', 'pwddm' ) ) . ': ' . $order_status_name . '</p>
 					</div>';
-            if ( get_option( 'pwddm_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
+            if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
                 $html .= '<div class=\'col-12\'>
 						<p id=\'pwddm_order_status_date\'>' . esc_html( __( 'Failed date', 'pwddm' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $failed_date ) ) . '</p>
 			 		  </div>';
             }
-            if ( get_option( 'pwddm_delivered_status', '' ) === 'wc-' . $order_status && '' !== $delivered_date ) {
+            if ( get_option( 'lddfw_delivered_status', '' ) === 'wc-' . $order_status && '' !== $delivered_date ) {
                 $html .= '<div class="col-12">
 						<p id="pwddm_order_status_date">' . esc_html( __( 'Delivered date', 'pwddm' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $delivered_date ) ) . '</p>
 			 </div>';
@@ -311,7 +310,8 @@ class PWDDM_Order
                 $html .= '</div>';
             }
             
-            $drivers = PWDDM_Driver::pwddm_get_drivers( $manager_id, '' );
+            $user_query = PWDDM_Driver::pwddm_get_drivers( $manager_id, '' );
+            $drivers = $user_query->get_results();
             /**
              * Set current status names
              */
@@ -510,7 +510,7 @@ class PWDDM_Order
                 $unit_price = $item_total / $item_quantity;
                 $product_html .= '<tr class="pwddm_items"><td colspan="2">';
                 $product_html .= $item_name . '<br>X ' . $item_quantity;
-                //Add Meta Date to product.
+                // Add Meta Date to product.
                 
                 if ( $meta_data = $item_data->get_formatted_meta_data( '' ) ) {
                     $product_html .= '<div class="item-variation">';

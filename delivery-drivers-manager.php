@@ -13,10 +13,10 @@
  * @package PWDDM
  *
  * @wordpress-plugin
- * Plugin Name: Delivery Drivers Manager Premium
+ * Plugin Name:       Delivery Drivers Manager
  * Plugin URI:        https://powerfulwp.com/delivery-drivers-manager/
  * Description:       Let your stuff manage delivery drivers<span>, assign drivers to orders, routes, reports, commission, and more!
- * Version:           1.0.9
+ * Version:           1.1.0
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -41,15 +41,11 @@ if ( !function_exists( 'pwddm_fs' ) ) {
             if ( file_exists( dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce/freemius/start.php' ) ) {
                 // Try to load SDK from parent plugin folder.
                 require_once dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce/freemius/start.php';
+            } elseif ( file_exists( dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce-premium/freemius/start.php' ) ) {
+                // Try to load SDK from premium parent plugin folder.
+                require_once dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce-premium/freemius/start.php';
             } else {
-                
-                if ( file_exists( dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce-premium/freemius/start.php' ) ) {
-                    // Try to load SDK from premium parent plugin folder.
-                    require_once dirname( dirname( __FILE__ ) ) . '/local-delivery-drivers-for-woocommerce-premium/freemius/start.php';
-                } else {
-                    require_once dirname( __FILE__ ) . '/freemius/start.php';
-                }
-            
+                require_once dirname( __FILE__ ) . '/freemius/start.php';
             }
             
             $pwddm_fs = fs_dynamic_init( array(
@@ -72,8 +68,7 @@ if ( !function_exists( 'pwddm_fs' ) ) {
                 'name'       => 'Local Delivery Drivers for WooCommerce',
             ),
                 'menu'             => array(
-                'slug'       => 'pwddm-dashboard',
-                'first-path' => 'admin.php?page=pwddm-settings',
+                'first-path' => 'admin.php?page=lddfw-settings&tab=pwddm',
                 'support'    => false,
             ),
                 'is_live'          => true,
@@ -94,7 +89,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'PWDDM_VERSION', '1.0.9' );
+    define( 'PWDDM_VERSION', '1.1.0' );
     /**
      * Define delivery driver page id.
      */
@@ -206,10 +201,10 @@ if ( !function_exists( 'pwddm_activate' ) ) {
     {
         return '
 		<div class="lddfw_premium-feature-content"><div class="lddfw_title premium_feature_title">
-		 <h2>' . esc_html( __( "Premium Feature", "lddfw" ) ) . '</h2>
-		 <p>' . esc_html( __( "You Discovered a Premium Feature!", "lddfw" ) ) . '</p>
+		 <h2>' . esc_html( __( 'Premium Feature', 'lddfw' ) ) . '</h2>
+		 <p>' . esc_html( __( 'You Discovered a Premium Feature!', 'lddfw' ) ) . '</p>
 		</div>
-		 <p class="lddfw_content-subtitle">' . esc_html( __( "With premium version you will be able to:", "lddfw" ) ) . '</p>
+		 <p class="lddfw_content-subtitle">' . esc_html( __( 'With premium version you will be able to:', 'lddfw' ) ) . '</p>
 		' . $html . '</div>';
     }
     
@@ -434,14 +429,10 @@ add_filter( 'query_vars', 'pwddm_register_query_vars' );
 if ( pwddm_fs_is_parent_active_and_loaded() ) {
     // If parent already included, init add-on.
     pwddm_fs_init();
+} elseif ( pwddm_fs_is_parent_active() ) {
+    // Init add-on only after the parent is loaded.
+    add_action( 'lddfw_fs_loaded', 'pwddm_fs_init' );
 } else {
-    
-    if ( pwddm_fs_is_parent_active() ) {
-        // Init add-on only after the parent is loaded.
-        add_action( 'lddfw_fs_loaded', 'pwddm_fs_init' );
-    } else {
-        // Even though the parent is not activated, execute add-on for activation / uninstall hooks.
-        pwddm_fs_init();
-    }
-
+    // Even though the parent is not activated, execute add-on for activation / uninstall hooks.
+    pwddm_fs_init();
 }

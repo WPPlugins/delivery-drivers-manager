@@ -52,13 +52,35 @@ body,
     margin-left: 0px;
 }
 
-.pwddm_handle_column {
-    right: auto;
-    left: 13px;
-}
-
 .pwddm_items img {
     float: right;
     margin-left: 10px;
     margin-right: 0px;
+}
+
+.pwddm_driver_phone_number {
+    margin-right: 10px;
+}
+
+.pwddm_driver_availability {
+    right: 0px;
+}
+
+#pwddm_routes {
+    direction: ltr;
+}
+
+.lddfw_handle_column {
+    right: auto;
+    left: 9px
+}
+
+.tab-content>.tab-pane,
+.pwddm_driver_box .nav-tabs {
+    text-align: right;
+    direction: rtl;
+}
+
+#pwddm_login_frm input {
+    direction: ltr;
 }

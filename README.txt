@@ -42,7 +42,7 @@ Dashboard Includes:
 * List of all the active drivers, availability, and claim permissions all statuses can be updated in one click.
 
 ## Delivery Drivers Routes
-The delivery drivers manager can view all drivers routes duration and distance on the map.
+The delivery drivers manager can plan the delivery routes on a map, view duration, distance, and more.
 
 ## Manage Delivery Drivers
 The delivery drivers manager can view all his drivers’ info, who is active, available, and have claim permission. each status can be updated easily with one click.
@@ -110,15 +110,7 @@ The delivery drivers manager can see the drivers commissions report, set his own
 * Tweak: admin dashboard.
 * Tweak: Premium - Manager initial screen branding.
 
-= 1.0.9 =
-* Fix: Initial manager screen.
+= 1.1.0
+* Tweak: Premium - Plan Delivery Routes for Drivers.
 
 == Upgrade Notice ==
-= 1.0.9 =
-* Fix: Initial manager screen.
-
-
-
-
-
-

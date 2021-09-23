@@ -160,13 +160,6 @@ class pwddm_Admin
             ) ;
         }
         
-        /* drivers routes service */
-        
-        if ( 'pwddm_drivers_routes' === $pwddm_service ) {
-            $route = new pwddm_Route();
-            echo  $route->pwddm_drivers_routes__premium_only( $pwddm_manager_id ) ;
-        }
-        
         /* Login manager service */
         
         if ( 'pwddm_login' === $pwddm_service ) {
@@ -245,7 +238,7 @@ class pwddm_Admin
         }
         
         /*
-        Set driver claim permission.
+        Set driver account status.
         */
         
         if ( 'pwddm_driver_account_status' === $pwddm_service ) {
@@ -325,14 +318,6 @@ class pwddm_Admin
             echo  esc_html( $result ) ;
         }
         
-        if ( 'pwddm_get_drivers_list' === $pwddm_service ) {
-            echo  pwddm_manager_drivers_selectbox(
-                pwddm_Manger::pwddm_get_drivers(),
-                '',
-                $pwddm_obj_id,
-                'bulk'
-            ) ;
-        }
         // Set logo service.
         
         if ( 'pwddm_set_image' === $pwddm_service ) {
@@ -492,7 +477,7 @@ class pwddm_Admin
         if ( 1 < count( $tabs ) ) {
             ?>
 								<nav class="nav-tab-wrapper">
-							<?php 
+						  <?php 
             foreach ( $tabs as $tab ) {
                 $url = ( '' !== $tab['slug'] ? 'admin.php?page=pwddm-settings&tab=' . esc_attr( $tab['slug'] ) : 'admin.php?page=pwddm-settings' );
                 echo  '<a href="' . esc_html( admin_url( $url ) ) . '" class="nav-tab ' . (( $current_tab === $tab['slug'] ? 'nav-tab-active' : '' )) . '">' . esc_html( $tab['label'] ) . '</a>' ;
@@ -534,6 +519,11 @@ class pwddm_Admin
         return '<div class="pwddm_admin_bar">' . esc_html( __( 'Developed by', 'pwddm' ) ) . ' <a href="https://powerfulwp.com/" target="_blank">PowerfulWP</a> | <a href="https://powerfulwp.com/delivery-drivers-manager/" target="_blank" >' . esc_html( __( 'Premium', 'pwddm' ) ) . '</a> | <a href="https://powerfulwp.com/docs/delivery-drivers-manager/" target="_blank" >' . esc_html( __( 'Documents', 'pwddm' ) ) . '</a></div>';
     }
     
+    /**
+     * Users list columns
+     *
+     * @return statement
+     */
     public function pwddm_users_list_columns( $column )
     {
         if ( isset( $_GET['role'] ) && pwddm_manager_role() === $_GET['role'] ) {
@@ -545,6 +535,11 @@ class pwddm_Admin
         return $column;
     }
     
+    /**
+     * Users list columns raw
+     *
+     * @return statement
+     */
     public function pwddm_users_list_columns_raw( $val, $column_name, $user_id )
     {
         $manager_account_icon = '';
@@ -872,23 +867,23 @@ class pwddm_Admin
     public function pwddm_assign_driver_permission( $order_seller_id, $driver_seller_id )
     {
         // Admin order and driver.
-        if ( $order_seller_id === '' && $driver_seller_id === '' ) {
+        if ( '' === $order_seller_id && '' === $driver_seller_id ) {
             return true;
         }
         // Seller order.
         
-        if ( $order_seller_id !== '' ) {
+        if ( '' !== $order_seller_id ) {
             // Seller drivers permission.
             $seller_drivers = get_user_meta( $order_seller_id, 'pwddm_manager_drivers', true );
             
-            if ( '1' === $seller_drivers && ($driver_seller_id === '' || $driver_seller_id === $order_seller_id) ) {
+            if ( '1' === $seller_drivers && ('' === $driver_seller_id || $driver_seller_id === $order_seller_id) ) {
                 // Seller allow to assign his drivers and the admin drivers.
                 return true;
             } elseif ( '2' === $seller_drivers && $driver_seller_id === $order_seller_id ) {
                 // Seller allow to assign his drivers only.
                 return true;
             } else {
-                if ( $driver_seller_id === '' && '2' !== $seller_drivers ) {
+                if ( '' === $driver_seller_id && '2' !== $seller_drivers ) {
                     // Seller allow to assign admin drivers only.
                     return true;
                 }

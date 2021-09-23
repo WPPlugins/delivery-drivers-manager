@@ -1,6 +1,17 @@
 (function($) {
     "use strict";
 
+
+
+
+
+    $("body").on("mouseenter", ".pwddm_open_tooltip", function() {
+        $(this).next().show();
+    });
+    $("body").on("mouseleave", ".pwddm_open_tooltip", function() {
+        $(this).next().hide();
+    });
+
     function pwddm_dates_range() {
         var $pwddm_this = $("#pwddm_dates_range");
         if ($pwddm_this.val() == "custom") {
@@ -43,7 +54,7 @@
 
     pwddm_counters();
 
-    $("#pwddm_orders_filter_btn").on(
+    $(".orders #pwddm_orders_filter_btn").on(
         "click",
         function() {
             window.location.replace($("#pwddm_orders_form").attr("action") + "&pwddm_orders_filter=" + $("#pwddm_orders_filter").val() + "&pwddm_orders_status=" + $("#pwddm_orders_status").val() + "&pwddm_dates_range=" + $("#pwddm_dates_range").val());
@@ -138,6 +149,8 @@
         );
     }
 
+
+
     jQuery(".pwddm_form").validate({
         submitHandler: function(form) {
             var pwddm_form = jQuery(form);
@@ -191,14 +204,12 @@
         }
     });
 
-    $("#pwddm_orders_status").change(
-        function() {
-            $(".pwddm_dates_range_col").hide();
-            if ($(this).val() == $("#pwddm_orders_status option:last").val()) {
-                $(".pwddm_dates_range_col").show();
-            }
+    $("body").on("change", "#pwddm_orders_status", function() {
+        $(".pwddm_dates_range_col").hide();
+        if ($(this).val() == $("#pwddm_orders_status option:last").val()) {
+            $(".pwddm_dates_range_col").show();
         }
-    );
+    });
 
     $("#pwddm_multi_checkbox").click(
         function() {
@@ -399,6 +410,22 @@
             return false;
         }
     );
+
+
+
+    jQuery("#pwddm_edit_driver").submit(
+        function(e) {
+            var pwddm_form = jQuery(this);
+            var pwddm_loading_btn = pwddm_form.find(".pwddm_loading_btn")
+            var pwddm_submit_btn = pwddm_form.find(".pwddm_submit_btn")
+            var pwddm_alert_wrap = pwddm_form.find(".pwddm_alert_wrap");
+
+
+
+            pwddm_submit_btn.hide();
+            pwddm_loading_btn.show();
+            pwddm_alert_wrap.html("");
+        });
 
     jQuery("#pwddm_login_frm").submit(
         function(e) {
@@ -734,3 +761,15 @@ jQuery(".pwddm_user_icon_disable").click(
         return false;
     }
 );
+
+var route_timer;
+
+//switch lazyload
+jQuery("img.lazyload").each(function() {
+    var $lddfw_src = jQuery(this).attr("data-src");
+    jQuery(this).attr("src", $lddfw_src);
+});
+jQuery("iframe.lazyload").each(function() {
+    var $lddfw_src = jQuery(this).attr("data-src");
+    jQuery(this).attr("src", $lddfw_src);
+});

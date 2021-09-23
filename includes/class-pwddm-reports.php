@@ -498,8 +498,8 @@ class PWDDM_Reports
     public function drivers_dashboard_report()
     {
         global  $pwddm_manager_id, $pwddm_manager_drivers ;
-        $drivers = PWDDM_Driver::pwddm_get_drivers( $pwddm_manager_id, 'all' );
-        $store = new LDDFW_Store();
+        $drivers_array = PWDDM_Driver::pwddm_get_drivers( $pwddm_manager_id, 'all' );
+        $drivers = $drivers_array->get_results();
         $html = '
 		<div class="row" style="margin-top:30px; margin-bottom:10px;">
 		<div class="col-6">

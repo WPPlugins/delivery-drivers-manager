@@ -22,33 +22,6 @@
 class PWDDM_Manger {
 
 	/**
-	 * Drivers query
-	 *
-	 * @since 1.0.0
-	 * @return array
-	 */
-	public static function pwddm_get_drivers() {
-		$args = array(
-			'role'           => 'driver',
-			'meta_query'     => array(
-				'relation' => 'OR',
-				array(
-					'key'     => 'pwddm_driver_availability',
-					'compare' => 'NOT EXISTS',
-					'value'   => '',
-				),
-				array(
-					'key'     => 'pwddm_driver_availability',
-					'compare' => 'EXISTS',
-				),
-			),
-			'orderby'        => 'meta_value ASC,display_name ASC',
-			'posts_per_page' => -1,
-		);
-		return get_users( $args );
-	}
-
-	/**
 	 * Manager query
 	 *
 	 * @since 1.0.0
@@ -74,14 +47,14 @@ class PWDDM_Manger {
 			$managers = $this->pwddm_get_managers();
 		foreach ( $managers as $manager ) {
 			$manager_name = $manager->display_name;
-			$selected    = ( intval( $manager_id ) === $manager->ID ) ? 'selected' : '';
+			$selected     = ( intval( $manager_id ) === $manager->ID ) ? 'selected' : '';
 			echo '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $manager->ID ) . '">' . esc_html( $manager_name ) . '</option>';
 		}
 			echo '</optgroup></select>';
 	}
 
 
-	
+
 
 
 	/**
@@ -97,14 +70,12 @@ class PWDDM_Manger {
 			<div class="row">
 				<div class="col-12">';
 
-			 
-				 
-				$html .= '<form service="pwddm_edit_settings" class="pwddm_form">
+				$html     .= '<form service="pwddm_edit_settings" class="pwddm_form">
 						<div class="pwddm_alert_wrap"></div>
 						<div class="pwddm_wrap">
 						';
 					$html .= '<div class="form-group row">
-							<label class="col-sm-2 col-form-label" for="exampleInputEmail1">' . esc_html( __( 'Driver Commissions', 'pwddm' ) ) . '</label>
+							<label class="col-sm-2 col-form-label" for="pwddm_driver_commission_type">' . esc_html( __( 'Driver Commissions', 'pwddm' ) ) . '</label>
 							<div class="col-sm-8">
 								<select name="pwddm_driver_commission_type" class="form-control" id="pwddm_driver_commission_type">
 									<option value="" >' . esc_html( __( 'Select' ) ) . '</option>
@@ -112,7 +83,7 @@ class PWDDM_Manger {
 									<option value="delivery_percentage" ' . selected( esc_attr( $pwddm_driver_commission_type ), 'delivery_percentage', false ) . '">' . esc_html( __( 'Delivery total percentage' ) ) . '</option>
 									<option value="order_percentage" ' . selected( esc_attr( $pwddm_driver_commission_type ), 'order_percentage', false ) . '">' . esc_html( __( 'Order total percentage' ) ) . '</option>
 								</select>
-								<span>'. esc_html( __( 'Set commissions for your drivers only.' ) ) .'</span>
+								<span>' . esc_html( __( 'Set commissions for your drivers only.' ) ) . '</span>
 							</div>
 							<div class="col-sm-2">
 								<div id="pwddm_driver_commission_div" style="display:inline-block;">
@@ -128,7 +99,7 @@ class PWDDM_Manger {
 
 						// buttons
 						$html .= '<br><br><br>
-								<div class="d-grid gap-2 col-12 col-md-6 mx-auto">		
+								<div class="d-grid gap-2 col-12 col-md-6 mx-auto">
 								<button style="margin:0px;" class="pwddm_submit_btn btn btn-lg btn-primary btn-block" type="submit">
 								' . esc_html( __( 'Update', 'pwddm' ) ) . '
 								</button>
@@ -138,8 +109,7 @@ class PWDDM_Manger {
 								</button>
 								</div>
 						</form>';
-						
-				 
+
 						$html .= '</div>
 						</div>
 			</div>
@@ -171,7 +141,7 @@ class PWDDM_Manger {
 					// No manager.
 					$error = __( 'You are not a manager.', 'pwddm' );
 				} else {
-					$manager_id                     = $manager->ID;
+					$manager_id                    = $manager->ID;
 					$pwddm_driver_commission_type  = ( isset( $_POST['pwddm_driver_commission_type'] ) ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_driver_commission_type'] ) ) : '';
 					$pwddm_driver_commission_value = ( isset( $_POST['pwddm_driver_commission_value'] ) && '' !== $pwddm_driver_commission_type ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_driver_commission_value'] ) ) : '';
 

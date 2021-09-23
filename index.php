@@ -79,17 +79,17 @@ if ( !is_user_logged_in() ) {
             if ( !empty($result) ) {
                 foreach ( $result as $key => $status ) {
                     switch ( $key ) {
-                        case get_option( 'pwddm_out_for_delivery_status' ):
+                        case get_option( 'lddfw_out_for_delivery_status' ):
                             if ( $status !== $pwddm_out_for_delivery_status_name ) {
                                 $pwddm_out_for_delivery_status_name = $status;
                             }
                             break;
-                        case get_option( 'pwddm_failed_attempt_status' ):
+                        case get_option( 'lddfw_failed_attempt_status' ):
                             if ( $status !== esc_html( __( 'Failed Delivery Attempt', 'pwddm' ) ) ) {
                                 $pwddm_failed_attempt_status_name = $status;
                             }
                             break;
-                        case get_option( 'pwddm_manager_assigned_status' ):
+                        case get_option( 'lddfw_driver_assigned_status' ):
                             if ( $status !== $pwddm_manager_assigned_status_name ) {
                                 $pwddm_manager_assigned_status_name = $status;
                             }
@@ -101,16 +101,16 @@ if ( !is_user_logged_in() ) {
         
         foreach ( $pwddm_array as $row ) {
             switch ( $row->post_status ) {
-                case get_option( 'pwddm_out_for_delivery_status' ):
+                case get_option( 'lddfw_out_for_delivery_status' ):
                     $pwddm_out_for_delivery_counter = $row->orders;
                     break;
-                case get_option( 'pwddm_failed_attempt_status' ):
+                case get_option( 'lddfw_failed_attempt_status' ):
                     $pwddm_failed_attempt_counter = $row->orders;
                     break;
-                case get_option( 'pwddm_delivered_status' ):
+                case get_option( 'lddfw_delivered_status' ):
                     $pwddm_delivered_counter = $row->orders;
                     break;
-                case get_option( 'pwddm_manager_assigned_status' ):
+                case get_option( 'lddfw_driver_assigned_status' ):
                     $pwddm_assign_to_driver_counter = $row->orders;
                     break;
             }
@@ -149,7 +149,12 @@ if ( !is_user_logged_in() ) {
 wp_register_script(
     'pwddm-jquery-validate',
     plugin_dir_url( __FILE__ ) . 'public/js/jquery.validate.min.js',
-    array( 'jquery', 'jquery-ui-core', 'jquery-ui-datepicker' ),
+    array(
+    'jquery',
+    'jquery-ui-core',
+    'jquery-ui-datepicker',
+    'jquery-ui-sortable'
+),
     PWDDM_VERSION,
     true
 );

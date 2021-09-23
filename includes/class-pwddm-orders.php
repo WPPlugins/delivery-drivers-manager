@@ -21,7 +21,7 @@
 class PWDDM_Orders
 {
     /**
-     * dashboard claim report query.
+     * Dashboard claim report query.
      *
      * @since 1.0.0
      * @param int $driver_id driver user id.
@@ -51,7 +51,7 @@ class PWDDM_Orders
     }
     
     /**
-     * drivers orders dashboard report.
+     * Drivers orders dashboard report.
      *
      * @since 1.0.0
      * @param int $driver_id driver user id.
@@ -94,7 +94,6 @@ class PWDDM_Orders
             $pwddm_manager_id
         ) ) );
         // db call ok; no-cache ok.
-        //echo $wpdb->last_query;
         return $query;
     }
     
@@ -118,10 +117,10 @@ class PWDDM_Orders
 				)
 				group by post_status', array(
             $driver_id,
-            get_option( 'pwddm_manager_assigned_status', '' ),
-            get_option( 'pwddm_out_for_delivery_status', '' ),
-            get_option( 'pwddm_failed_attempt_status', '' ),
-            get_option( 'pwddm_delivered_status', '' ),
+            get_option( 'lddfw_driver_assigned_status', '' ),
+            get_option( 'lddfw_out_for_delivery_status', '' ),
+            get_option( 'lddfw_failed_attempt_status', '' ),
+            get_option( 'lddfw_delivered_status', '' ),
             date_i18n( 'Y-m-d' ),
             date_i18n( 'Y-m-d' )
         ) ) );
@@ -130,10 +129,9 @@ class PWDDM_Orders
     }
     
     /**
-     * drivers orders dashboard report.
+     * Drivers orders dashboard report.
      *
      * @since 1.0.0
-     * @param int $driver_id driver user id.
      * @return html
      */
     public function pwddm_managers_orders_dashboard_report_query()
@@ -151,10 +149,10 @@ class PWDDM_Orders
 				)
 				group by pm.meta_value, post_status
 				order by pm.meta_value ', array(
-            get_option( 'pwddm_manager_assigned_status', '' ),
-            get_option( 'pwddm_out_for_delivery_status', '' ),
-            get_option( 'pwddm_failed_attempt_status', '' ),
-            get_option( 'pwddm_delivered_status', '' ),
+            get_option( 'lddfw_driver_assigned_status', '' ),
+            get_option( 'lddfw_out_for_delivery_status', '' ),
+            get_option( 'lddfw_failed_attempt_status', '' ),
+            get_option( 'lddfw_delivered_status', '' ),
             date_i18n( 'Y-m-d' ),
             date_i18n( 'Y-m-d' )
         ) ) );
@@ -212,14 +210,14 @@ class PWDDM_Orders
         ),
             array(
             'sort_meta_exist' => array(
-            'key'     => 'pwddm_order_sort',
+            'key'     => 'lddfw_order_sort',
             'compare' => 'EXISTS',
             'type'    => 'NUMERIC',
         ),
         ),
             array(
             'sort_meta_not_exist' => array(
-            'key'     => 'pwddm_order_sort',
+            'key'     => 'lddfw_order_sort',
             'compare' => 'NOT EXISTS',
             'type'    => 'NUMERIC',
         ),
@@ -325,7 +323,7 @@ class PWDDM_Orders
      * @param int $manager_id manager user id.
      * @return void
      */
-    public function pwddm_orders_form_post( $manager_id )
+    public function pwddm_orders_form_post( $manager_id, $type )
     {
         
         if ( isset( $_POST['pwddm_wpnonce'] ) ) {
@@ -336,7 +334,7 @@ class PWDDM_Orders
             } else {
                 $pwddm_action = ( isset( $_POST['pwddm_action'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_action'] ) ) : '' );
                 
-                if ( '' != $pwddm_action && isset( $_POST['pwddm_order_id'] ) ) {
+                if ( '' !== $pwddm_action && isset( $_POST['pwddm_order_id'] ) ) {
                     $driver = new LDDFW_Driver();
                     foreach ( $_POST['pwddm_order_id'] as $order_id ) {
                         $order_id = sanitize_text_field( wp_unslash( $order_id ) );
@@ -353,11 +351,12 @@ class PWDDM_Orders
                             $order->update_status( get_option( 'lddfw_delivered_status' ), __( 'Order status has been changed by manager.', 'pwddm' ) );
                         } elseif ( 'mark_processing' === $pwddm_action ) {
                             $order->update_status( get_option( 'lddfw_processing_status', '' ), __( 'Order status has been changed by manager.', 'pwddm' ) );
+                        } elseif ( 'remove_location_status' === $pwddm_action ) {
                         } else {
                             
                             if ( '-1' === $pwddm_action ) {
                                 // Delete drivers.
-                                delete_post_meta( $order_id, 'lddfw_driverid' );
+                                lddfw_delete_post_meta( $order_id, 'lddfw_driverid' );
                             } else {
                                 // Assign a driver to order.
                                 $driver->assign_delivery_driver( $order_id, $pwddm_action, 'store' );
@@ -366,7 +365,9 @@ class PWDDM_Orders
                         }
                     
                     }
-                    header( 'Location: ' . pwddm_manager_page_url( 'pwddm_screen=orders' ) );
+                    if ( 'ajax' !== $type ) {
+                        header( 'Location: ' . pwddm_manager_page_url( 'pwddm_screen=orders' ) );
+                    }
                 }
             
             }
@@ -386,7 +387,7 @@ class PWDDM_Orders
     {
         global  $wpdb ;
         // Handle orders form post.
-        $this->pwddm_orders_form_post( $manager_id );
+        $this->pwddm_orders_form_post( $manager_id, '' );
         global  $pwddm_page ;
         $pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
         // Get url params.
@@ -428,7 +429,8 @@ class PWDDM_Orders
             }
         }
         
-        $drivers = PWDDM_Driver::pwddm_get_drivers( $manager_id, 'all' );
+        $user_query = PWDDM_Driver::pwddm_get_drivers( $manager_id, 'all' );
+        $drivers = $user_query->get_results();
         $html = '
 		<form method="POST" name="pwddm_orders_form" id="pwddm_orders_form" action="' . pwddm_manager_page_url( 'pwddm_screen=orders' ) . '">
 		<input type="hidden" name="pwddm_wpnonce" value="' . wp_create_nonce( 'pwddm-nonce' ) . '">
@@ -452,7 +454,7 @@ class PWDDM_Orders
 		 <div class="row">';
         
         if ( pwddm_is_free() ) {
-            $content = '<div class="col-12 col-md" style="margin-bottom:10px">' . '<p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( "Bulk assign drivers to orders.", "pwddm" ) ) . '</p>' . '<p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( "Bulk update order statuses.", "pwddm" ) ) . '</p>';
+            $content = '<div class="col-12 col-md" style="margin-bottom:10px">' . '<p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( 'Bulk assign drivers to orders.', 'pwddm' ) ) . '</p>' . '<p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( 'Bulk update order statuses.', 'pwddm' ) ) . '</p>';
             $html .= '<div class="container">' . pwddm_premium_feature_notice_content( $content ) . '</div></div>';
         }
         
@@ -470,7 +472,7 @@ class PWDDM_Orders
 				<option ' . selected( get_option( 'lddfw_delivered_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '">' . esc_html( __( 'Delivered', 'pwddm' ) ) . '</option>
 			</select>
 		</div>';
-        $date_style = ( get_option( 'lddfw_delivered_status', '' ) === $pwddm_orders_status ? "" : "display:none" );
+        $date_style = ( get_option( 'lddfw_delivered_status', '' ) === $pwddm_orders_status ? '' : 'display:none' );
         $html .= '<div class="col-12 col-md pwddm_dates_range_col"   style="' . $date_style . ';margin-bottom:10px">
 			<select class="form-select" id="pwddm_dates_range" name="pwddm_dates_range" >
 				<option value="">' . esc_attr( __( 'All Dates', 'pwddm' ) ) . '</option>	
@@ -485,10 +487,10 @@ class PWDDM_Orders
 			<select name="pwddm_orders_filter"  id="pwddm_orders_filter" class="form-select">
 				<option value="">' . __( 'Filter By', 'pwddm' ) . '</option>
 				<option ' . selected( '-1', $pwddm_orders_filter, false ) . ' value="-1" ';
-        $html .= ( '-1' == $pwddm_orders_filter ? 'selected' : '' );
+        $html .= ( '-1' === $pwddm_orders_filter ? 'selected' : '' );
         $html .= '>' . __( 'With drivers', 'lddfw' ) . '</option>
 				<option ' . selected( '-2', $pwddm_orders_filter, false ) . ' value="-2" ';
-        $html .= ( '-2' == $pwddm_orders_filter ? 'selected' : '' );
+        $html .= ( '-2' === $pwddm_orders_filter ? 'selected' : '' );
         $html .= '>' . __( 'Without drivers', 'lddfw' ) . '</option>
 				';
         $html .= '<optgroup label="' . esc_attr( __( 'Drivers', 'lddfw' ) ) . '"></optgroup>';
@@ -630,7 +632,6 @@ class PWDDM_Orders
             $no_driver_array,
         );
         $wc_query = new WP_Query( $params );
-        //echo 	$wc_query->request;
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $html .= '
@@ -734,24 +735,24 @@ class PWDDM_Orders
                 if ( '' !== $shipping_country ) {
                     $shipping_country = WC()->countries->countries[$shipping_country];
                 }
-                $array = [
-                    "first_name" => $shipping_first_name,
-                    "last_name"  => $shipping_last_name,
-                    "company"    => $shipping_company,
-                    "street_1"   => $shipping_address_1,
-                    "street_2"   => $shipping_address_2,
-                    "city"       => $shipping_city,
-                    "zip"        => $shipping_postcode,
-                    "country"    => $shipping_country,
-                    "state"      => $shipping_state,
-                ];
+                $array = array(
+                    'first_name' => $shipping_first_name,
+                    'last_name'  => $shipping_last_name,
+                    'company'    => $shipping_company,
+                    'street_1'   => $shipping_address_1,
+                    'street_2'   => $shipping_address_2,
+                    'city'       => $shipping_city,
+                    'zip'        => $shipping_postcode,
+                    'country'    => $shipping_country,
+                    'state'      => $shipping_state,
+                );
                 // Format address.
                 $shipping_address = $shipping_first_name . ' ' . $shipping_last_name . ', ' . lddfw_format_address( 'address_line', $array );
                 $order_driverid = $order->get_meta( 'lddfw_driverid' );
                 $driver = get_userdata( $order_driverid );
                 $driver_name = ( !empty($driver) ? $driver->display_name : '' );
                 $driver_manager_id = '';
-                if ( '' != $order_driverid && '-1' != $order_driverid ) {
+                if ( '' !== $order_driverid && '-1' !== $order_driverid ) {
                     $driver_manager_id = get_user_meta( $order_driverid, 'pwddm_manager', true );
                 }
                 

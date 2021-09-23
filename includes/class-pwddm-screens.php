@@ -53,8 +53,6 @@ class PWDDM_Screens
 		
 		
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-
-		
 		  <span class="navbar-toggler-icon"></span>
 		</button>
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -108,15 +106,16 @@ class PWDDM_Screens
 	  </div>
 		</div>
 	 </div>
-	 </div>
-	 <div class="container">
+	 </div>';
+        if ( '' !== $title ) {
+            $html .= '<div class="container">
 		<div class="row">
 			<div class="col-12">
 				<h1>' . $title . '</h1>
 			</div>
 		</div>
-	 </div>
-	  ';
+	 </div>';
+        }
         return $html;
     }
     
@@ -256,13 +255,12 @@ class PWDDM_Screens
      */
     public function pwddm_routes_screen( $driver_id )
     {
-        $title = __( 'Drivers routes', 'pwddm' );
-        echo  $this->pwddm_header( $title ) ;
-        $route = new PWDDM_route();
+        // $title = __( 'Drivers routes', 'pwddm' );
+        echo  $this->pwddm_header( '' ) ;
         
         if ( pwddm_is_free() ) {
-            $content = pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", "pwddm" ) ) . '<br>
-					 <p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", "pwddm" ) ) . '</p>
+            $content = pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'pwddm' ) ) . '<br>
+					 <p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'pwddm' ) ) . '</p>
 					<p>
 					<img style="max-width:100%" src="' . plugins_url() . '/' . PWDDM_FOLDER . '/public/images/routes-preview.png?ver=' . PWDDM_VERSION . '"></p>
 					';
