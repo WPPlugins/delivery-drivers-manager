@@ -39,27 +39,7 @@ class PWDDM_Activator {
 			);
 
 			// Create manager page for the first activation.
-			$pwddm_manager_page = get_option( 'pwddm_manager_page', '' );
-
-			if ( '' === $pwddm_manager_page ) {
-
-				$array = array(
-					'post_title'     => 'Delivery drivers manager',
-					'post_type'      => 'page',
-					'post_name'      => 'delivery-drivers-manager',
-					'post_status'    => 'publish',
-					'comment_status' => 'closed',
-					'ping_status'    => 'closed',
-				);
-
-				$page_id = wp_insert_post( $array );
-
-				if ( ! get_option( 'pwddm_manager_page' ) ) {
-					add_option( 'pwddm_manager_page', $page_id );
-				} else {
-					update_option( 'pwddm_manager_page', $page_id );
-				}
-			}
+			pwddm_create_manager_panel_page();
 	}
 
 	/**

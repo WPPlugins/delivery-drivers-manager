@@ -4,14 +4,16 @@ Donate link: https://powerfulwp.com
 Tags: delivery, delivery manager, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.8
-Stable tag: 1.0.2
+Tested up to: 5.9
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Let your staff or third-party logistics companies manage your delivery drivers with a front-hand mobile-friendly dashboard.
 
 == Description ==
+
+Developed by [PowerfulWP](https://powerfulwp.com/) | [Premium](https://powerfulwp.com/delivery-drivers-manager/) | [Documents](https://powerfulwp.com/docs/delivery-drivers-manager/)
 
 ## This plugin must have the following plugins activated on your WordPress:
 * [Local Delivery Drivers for WooCommerce](https://wordpress.org/plugins/local-delivery-drivers-for-woocommerce/)
@@ -27,33 +29,34 @@ Allow your delivery drivers manager to manage drivers with a front-end dashboard
 Allow your delivery drivers manager to assign delivery drivers to orders, update order statuses, and more.
 
 ## New User Role for Delivery Driver Manager.
-Create a new delivery driver manager user and assigned drivers to him.
+Create a new delivery driver manager user and assign drivers to him.
 
 ## * PREMIUM FEATURES
 Check out the [Delivery Drivers Manager Premium](https://powerfulwp.com/delivery-drivers-manager/) plugin.
 The premium plugin includes the following additional features:
 
 ## Delivery Drivers Manager Dashboard
-The dashboard lets the manager have a better view of all his drivers and orders.
+The dashboard lets the manager better view all his drivers and orders.
 Dashboard Includes:
 * How many orders each driver has in each status.
 * How many orders don’t have a driver.
 * How many orders are ready to claim.
-* List of all the active drivers, availability, and claim permissions all statuses can be updated in one click.
+* A list of all the active drivers, availability, and claim permissions. The manager can update all statuses in one click.
 
 ## Delivery Drivers Routes
 The delivery drivers manager can plan the delivery routes on a map, view duration, distance, and more.
 
 ## Manage Delivery Drivers
-The delivery drivers manager can view all his drivers’ info, who is active, available, and have claim permission. each status can be updated easily with one click.
+The delivery drivers manager can view all his active drivers’ info, availability, and claim permission. The manager can update each status easily with one click.
 
 ## Manage Orders
 Bulk Updates - The delivery drivers manager can bulk assign drivers to orders and update orders status.
 Filters - The delivery drivers manager can filter orders with several options.
 
 ## Delivery Drivers Manager Reports
-The delivery drivers manager can see the drivers commissions report, set his own drivers, commissions, rates, and more.
+The delivery drivers manager can see the drivers' commissions report, and he can set his driver's commissions rates and more.
 
+## Credit
 [SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
 [Design vector created by freepik - www.freepik.com](https://www.freepik.com/vectors/design)
 
@@ -112,5 +115,17 @@ The delivery drivers manager can see the drivers commissions report, set his own
 
 = 1.1.0
 * Tweak: Premium - Plan Delivery Routes for Drivers.
+
+= 1.1.1
+* Fix: Route screen.
+
+= 1.1.2
+* Tweak: Premium - Driver tracking.
+* Fix: Style.
+* Add: Functions file.
+* Add: Create panel page function.
+
+= 1.1.4
+* Tweak: Premium - Add support for pickup locations.
 
 == Upgrade Notice ==

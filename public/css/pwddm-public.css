@@ -1470,7 +1470,7 @@ span.pwddm_point {
 
 .pwddm_driver_home_icon {
     display: inline-block;
-    margin-right: 10px;
+    margin-right: 3px;
     margin-top: 10px;
 }
 
@@ -1654,6 +1654,7 @@ svg.pwddm_open_tooltip {
 
 .pwddm_driver_phone_number {
     display: inline-block;
+    margin-right: 12px;
 }
 
 .pwddm_driver_phone_number a {
@@ -1838,4 +1839,8 @@ button:focus {
 
 #pwddm_page.routes .premium_feature_title {
     margin-top: 30px;
+}
+
+.pwddm_tracking {
+    display: inline-block;
 }
