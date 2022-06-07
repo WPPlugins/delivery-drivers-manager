@@ -1,11 +1,11 @@
 === Delivery Drivers Manager ===
-Contributors: powerfulwp, freemius
+Contributors: powerfulwp
 Donate link: https://powerfulwp.com
 Tags: delivery, delivery manager, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.9
-Stable tag: 1.1.5
+Tested up to: 6.0
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,10 +129,13 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 * Tweak: Premium - Add support for pickup locations.
 
 = 1.1.5
-* fix: Premium - fix get_pickup_type.
+* Fix: Premium - fix get_pickup_type.
 
 = 1.1.6
-* fix: Freemius SDK security fix.
+* Fix: Freemius SDK security fix.
+
+= 1.1.7
+* Tweak: Show custom order numbers on the manager panel.
 
 == Upgrade Notice ==
-* Freemius SDK security fix.
+

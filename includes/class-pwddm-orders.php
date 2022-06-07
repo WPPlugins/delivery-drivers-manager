@@ -695,6 +695,7 @@ class PWDDM_Orders
                 $wc_query->the_post();
                 $order_id = get_the_ID();
                 $order = wc_get_order( $order_id );
+                $order_number = $order->get_order_number();
                 $order_date = $order->get_date_created()->format( lddfw_date_format( 'date' ) );
                 $order_status = $order->get_status();
                 $order_status_name = wc_get_order_status_name( $order_status );
@@ -761,11 +762,11 @@ class PWDDM_Orders
 				<tr>
 				<th scope="row">
 					<div class="custom-control custom-checkbox">
-						<input name="pwddm_order_id[]" value="' . $order_id . '" id="pwddm_order_id_' . $counter . '" type="checkbox" class="order_checkbox form-check-input" >
+						<input name="pwddm_order_id[]" value="' . $order_id . '" id="pwddm_order_id_' . $counter . '" type="checkbox" class="order_checkbox form-check-input" order_number="' . $order_number . '" >
 						<label class="custom-control-label" for="pwddm_order_id_' . $counter . '"></label>
 					</div>
 				</th>
-				<td><a href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order_id ) . '</a></td>
+				<td><a href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order->get_order_number() ) . '</a></td>
 				<td>' . esc_html( $order_date ) . '</td>
 				<td>' . $billing_first_name . ' ' . $billing_last_name . '</td>
 				<td>' . $shipping_address . '</td>
