@@ -372,26 +372,31 @@ class PWDDM_Order
 				';
             $last_availability = '';
             foreach ( $drivers as $driver ) {
-                $driver_name = $driver->display_name;
-                $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
-                $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
-                $availability = ( '1' === $availability ? 'Available' : 'Unavailable' );
-                $selected = '';
-                if ( intval( $pwddm_driverid ) === $driver->ID ) {
-                    $selected = 'selected';
-                }
+                $driver_manager_id = get_user_meta( $driver->ID, 'pwddm_manager', true );
                 
-                if ( $last_availability !== $availability ) {
-                    if ( '' !== $last_availability ) {
-                        $html .= '</optgroup>';
+                if ( ('0' === $pwddm_manager_drivers || '' === strval( $pwddm_manager_drivers )) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id )) ) {
+                    $driver_name = $driver->display_name;
+                    $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
+                    $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
+                    $availability = ( '1' === $availability ? 'Available' : 'Unavailable' );
+                    $selected = '';
+                    if ( intval( $pwddm_driverid ) === $driver->ID ) {
+                        $selected = 'selected';
                     }
-                    $html .= '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">';
-                    $last_availability = $availability;
+                    
+                    if ( $last_availability !== $availability ) {
+                        if ( '' !== $last_availability ) {
+                            $html .= '</optgroup>';
+                        }
+                        $html .= '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">';
+                        $last_availability = $availability;
+                    }
+                    
+                    if ( '1' === $driver_account || '1' != $driver_account && intval( $pwddm_driverid ) === $driver->ID ) {
+                        $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
+                    }
                 }
-                
-                if ( '1' === $driver_account || '1' != $driver_account && intval( $pwddm_driverid ) === $driver->ID ) {
-                    $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
-                }
+            
             }
             $html .= '</optgroup>';
             $html .= '

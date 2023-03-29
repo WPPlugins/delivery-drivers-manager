@@ -51,32 +51,21 @@ class PWDDM_Orders
     }
     
     /**
-     * Drivers orders dashboard report.
+     * Drivers orders dashboard report query.
      *
      * @since 1.0.0
-     * @param int $driver_id driver user id.
-     * @return html
+     * @return array
      */
     public function pwddm_drivers_orders_dashboard_report_query()
     {
-        global  $wpdb, $pwddm_manager_id ;
-        $pwddm_manager_drivers = get_user_meta( $pwddm_manager_id, 'pwddm_manager_drivers', true );
+        global  $wpdb ;
         $query = $wpdb->get_results( $wpdb->prepare( 'select o.driver_id , post_status , count(*) as orders 
 				from ' . $wpdb->prefix . 'posts p
 				inner join ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
-				left join ' . $wpdb->prefix . 'usermeta um ON um.user_id = o.driver_id and um.meta_key = \'pwddm_manager\'
 				where post_type=\'shop_order\' and o.driver_id > 0 and
 				(
 					post_status in (%s,%s,%s) or
 					( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
-				)
-				and
-				(
-					 ( (%s = \'0\' or %s = \'\') and ( um.meta_value = \'\' or um.meta_value is null ) )
-					 or
-					 ( %s = \'2\' and um.meta_value = %s )
-					 or
-					 ( %s = \'1\' and ( um.meta_value = %s or (um.meta_value = \'\' or um.meta_value is null) ) )
 				)
 				group by o.driver_id, post_status
 				order by o.driver_id ', array(
@@ -85,13 +74,7 @@ class PWDDM_Orders
             get_option( 'lddfw_failed_attempt_status', '' ),
             get_option( 'lddfw_delivered_status', '' ),
             date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' ),
-            $pwddm_manager_drivers,
-            $pwddm_manager_drivers,
-            $pwddm_manager_drivers,
-            $pwddm_manager_id,
-            $pwddm_manager_drivers,
-            $pwddm_manager_id
+            date_i18n( 'Y-m-d' )
         ) ) );
         // db call ok; no-cache ok.
         return $query;
@@ -495,9 +478,14 @@ class PWDDM_Orders
 				';
         $html .= '<optgroup label="' . esc_attr( __( 'Drivers', 'lddfw' ) ) . '"></optgroup>';
         foreach ( $drivers as $driver ) {
-            $driver_name = $driver->display_name;
-            $selected = ( strval( $driver->ID ) === $pwddm_orders_filter ? 'selected' : '' );
-            $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
+            $driver_manager_id = get_user_meta( $driver->ID, 'pwddm_manager', true );
+            
+            if ( ('0' === $pwddm_manager_drivers || '' === strval( $pwddm_manager_drivers )) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id )) ) {
+                $driver_name = $driver->display_name;
+                $selected = ( strval( $driver->ID ) === $pwddm_orders_filter ? 'selected' : '' );
+                $html .= '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
+            }
+        
         }
         $html .= '
 			</select>

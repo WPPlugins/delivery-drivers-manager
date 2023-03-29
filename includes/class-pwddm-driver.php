@@ -25,51 +25,12 @@ class PWDDM_Driver
      * Drivers query
      *
      * @since 1.0.0
-     * @return array
+     * @return object
      */
     public static function pwddm_get_drivers( $manager_id, $type = '' )
     {
         global  $pwddm_page ;
-        $number_of_users = 20;
-        $pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
-        if ( 'all' === $type ) {
-            $number_of_users = -1;
-        }
-        
-        if ( '1' === $pwddm_manager_drivers ) {
-            $meta_array = array(
-                'relation' => 'OR',
-                array(
-                'key'     => 'pwddm_manager',
-                'value'   => array( $manager_id, '', '-1' ),
-                'compare' => 'IN',
-            ),
-                array(
-                'key'     => 'pwddm_manager',
-                'compare' => 'NOT EXISTS',
-            ),
-            );
-        } elseif ( '2' === $pwddm_manager_drivers ) {
-            $meta_array = array( array(
-                'key'     => 'pwddm_manager',
-                'value'   => $manager_id,
-                'compare' => '=',
-            ) );
-        } else {
-            $meta_array = array(
-                'relation' => 'OR',
-                array(
-                'key'     => 'pwddm_manager',
-                'compare' => 'NOT EXISTS',
-            ),
-                array(
-                'key'     => 'pwddm_manager',
-                'value'   => array( '', '-1' ),
-                'compare' => 'IN',
-            ),
-            );
-        }
-        
+        $number_of_users = -1;
         $driver_array = array(
             'relation' => 'OR',
             array(
@@ -87,11 +48,7 @@ class PWDDM_Driver
         );
         $args = array(
             'role'       => 'driver',
-            'meta_query' => array(
-            'relation' => 'AND',
-            $meta_array,
-            $driver_array,
-        ),
+            'meta_query' => array( $driver_array ),
             'orderby'    => 'sort_available_not_exist ASC,display_name ASC',
             'number'     => $number_of_users,
             'paged'      => $pwddm_page,
@@ -108,29 +65,9 @@ class PWDDM_Driver
      */
     public function pwddm_drivers( $manager_id )
     {
-        global  $pwddm_page ;
-        $drivers_per_page = 20;
+        global  $pwddm_manager_drivers ;
         $user_query = $this->pwddm_get_drivers( $manager_id );
         $drivers = $user_query->get_results();
-        $total_drivers = $user_query->get_total();
-        $num_pages = ceil( $total_drivers / $drivers_per_page );
-        // Pagination.
-        $base = pwddm_manager_page_url( 'pwddm_screen=drivers' ) . '&pwddm_page=%#%';
-        $pagination = paginate_links( array(
-            'base'         => $base,
-            'total'        => $num_pages,
-            'current'      => $pwddm_page,
-            'format'       => '&pwddm_page=%#%',
-            'show_all'     => false,
-            'type'         => 'array',
-            'end_size'     => 2,
-            'mid_size'     => 0,
-            'prev_next'    => true,
-            'prev_text'    => sprintf( '<i></i> %1$s', __( '<<', 'pwddm' ) ),
-            'next_text'    => sprintf( '%1$s <i></i>', __( '>>', 'pwddm' ) ),
-            'add_args'     => false,
-            'add_fragment' => '',
-        ) );
         $html = '
 	<div class="container">
 	<div class="row">
@@ -151,37 +88,39 @@ class PWDDM_Driver
 			</tr>
 		</thead>
 		<tbody>';
-            $counter = ( 1 < $pwddm_page ? $pwddm_page * $drivers_per_page : 1 );
+            $counter = 1;
             foreach ( $drivers as $user ) {
-                $driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
-                $driver_availability = get_user_meta( $user->ID, 'lddfw_driver_availability', true );
-                $driver_claim = get_user_meta( $user->ID, 'lddfw_driver_claim', true );
                 $driver_manager_id = get_user_meta( $user->ID, 'pwddm_manager', true );
-                $manager_name = get_user_meta( $driver_manager_id, 'billing_first_name', true ) . ' ' . get_user_meta( $driver_manager_id, 'billing_last_name', true );
-                // Status icons.
                 
-                if ( '1' === $driver_availability ) {
-                    $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                } else {
-                    $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                }
-                
-                
-                if ( '1' === $driver_account ) {
-                    $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                } else {
-                    $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                }
-                
-                
-                if ( '1' === $driver_claim ) {
-                    $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                } else {
-                    $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
-                }
-                
-                $icon_class = ( strval( $driver_manager_id ) === strval( $manager_id ) ? 'pwddm_user_icon' : 'pwddm_user_icon_disable' );
-                $html .= '
+                if ( ('0' === $pwddm_manager_drivers || '' === strval( $pwddm_manager_drivers )) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id )) ) {
+                    $driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
+                    $driver_availability = get_user_meta( $user->ID, 'lddfw_driver_availability', true );
+                    $driver_claim = get_user_meta( $user->ID, 'lddfw_driver_claim', true );
+                    $manager_name = get_user_meta( $driver_manager_id, 'billing_first_name', true ) . ' ' . get_user_meta( $driver_manager_id, 'billing_last_name', true );
+                    // Status icons.
+                    
+                    if ( '1' === $driver_availability ) {
+                        $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    } else {
+                        $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    }
+                    
+                    
+                    if ( '1' === $driver_account ) {
+                        $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    } else {
+                        $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    }
+                    
+                    
+                    if ( '1' === $driver_claim ) {
+                        $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    } else {
+                        $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
+                    }
+                    
+                    $icon_class = ( strval( $driver_manager_id ) === strval( $manager_id ) ? 'pwddm_user_icon' : 'pwddm_user_icon_disable' );
+                    $html .= '
 			<tr>
 				<th scope="row">' . $counter . '</th>
 				<td><a href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=driver&pwddm_driverid=' . $user->ID ) ) . '" >' . esc_html( $user->first_name . ' ' . $user->last_name ) . '</a></td>
@@ -192,7 +131,9 @@ class PWDDM_Driver
 				<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . '" service="pwddm_availability" driver_id="' . esc_attr( $user->ID ) . '">' . $driver_availability_icon . '</a>' ) . '</td>
 				<td class="text-center">' . $manager_name . '</td>
 			</tr>';
-                $counter++;
+                    $counter++;
+                }
+            
             }
             $html .= '</tbody>
 		</table></div>';

@@ -156,10 +156,10 @@ class PWDDM_Reports
                 
                 if ( $last_driver !== $driver_id ) {
                     $driver = get_user_by( 'ID', $driver_id );
-                    $driver_seller = get_user_meta( $driver_id, 'pwddm_manager', true );
-                    // Need to fix - need to be in the if  = $driver->assign_driver_permission__premium_only( $pwddm_manager_id, $driver_seller )
+                    $manager_id = get_user_meta( $driver_id, 'pwddm_manager', true );
+                    $manage_type = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
                     
-                    if ( 1 === 1 ) {
+                    if ( ($manage_type === '0' || strval( $manage_type ) === '') && strval( $manager_id ) === '' || $manage_type === '2' && strval( $pwddm_manager_id ) === $manager_id || $manage_type === '1' && (strval( $pwddm_manager_id ) === $manager_id || strval( $manager_id ) === '') ) {
                         $driver_counter += 1;
                         $out_for_delivery_orders = $this->driver_status_orders( $driver_id, $pwddm_out_for_delivery_status, $report_array );
                         $driver_assigned_orders = $this->driver_status_orders( $driver_id, $pwddm_driver_assigned_status, $report_array );
@@ -543,7 +543,7 @@ class PWDDM_Reports
                 $manager_name = get_user_meta( $manager_id, 'billing_first_name', true ) . ' ' . get_user_meta( $manager_id, 'billing_last_name', true );
                 $pwddm_driver_account = get_user_meta( $driver_id, 'lddfw_driver_account', true );
                 
-                if ( '1' === $pwddm_driver_account ) {
+                if ( '1' === $pwddm_driver_account && (($pwddm_manager_drivers === '0' || strval( $pwddm_manager_drivers ) === '') && strval( $manager_id ) === '' || $pwddm_manager_drivers === '2' && strval( $pwddm_manager_id ) === $manager_id || $pwddm_manager_drivers === '1' && (strval( $pwddm_manager_id ) === $manager_id || strval( $manager_id === '' ))) ) {
                     $email = $driver->user_email;
                     $full_name = $driver->display_name;
                     $availability = get_user_meta( $driver_id, 'lddfw_driver_availability', true );
