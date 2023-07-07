@@ -49,7 +49,7 @@ if ( !is_user_logged_in() ) {
     $pwddm_manager_drivers = get_user_meta( $pwddm_manager_id, 'pwddm_manager_drivers', true );
     
     if ( !in_array( pwddm_manager_role(), (array) $pwddm_user->roles, true ) || '1' !== $pwddm_manager_account ) {
-        PWDDM_Login::pwddm_logout();
+        // PWDDM_Login::pwddm_logout();
         // User is not a manager.
         $pwddm_content = $pwddm_screens->pwddm_home();
     } else {
