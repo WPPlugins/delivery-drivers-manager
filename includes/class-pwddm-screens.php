@@ -18,19 +18,17 @@
  * @subpackage PWDDM/includes
  * @author     powerfulwp <cs@powerfulwp.com>
  */
-class PWDDM_Screens
-{
+class PWDDM_Screens {
     /**
      * Footer.
      *
      * @since 1.0.0
      * @return html
      */
-    public function pwddm_footer()
-    {
+    public function pwddm_footer() {
         return "<div id='footer'></div>";
     }
-    
+
     /**
      * Header.
      *
@@ -39,9 +37,8 @@ class PWDDM_Screens
      * @param string $back_url the url for back.
      * @return html
      */
-    public function pwddm_header( $title = null, $back_url = null )
-    {
-        global  $pwddm_manager_id, $pwddm_manager_drivers ;
+    public function pwddm_header( $title = null, $back_url = null ) {
+        global $pwddm_manager_id, $pwddm_manager_drivers;
         $html = '
 		<div class="container-fluid fixed-top header-container" >
 		<div class="container">
@@ -118,17 +115,16 @@ class PWDDM_Screens
         }
         return $html;
     }
-    
+
     /**
      * Homepage.
      *
      * @since 1.0.0
      * @return html
      */
-    public function pwddm_home()
-    {
+    public function pwddm_home() {
         // show manager homepage.
-        global  $pwddm_screen, $pwddm_reset_key, $pwddm_reset_login ;
+        global $pwddm_screen, $pwddm_reset_key, $pwddm_reset_login;
         $style_home = '';
         if ( 'resetpassword' === $pwddm_screen ) {
             $style_home = 'style="display:none"';
@@ -159,7 +155,7 @@ class PWDDM_Screens
         $html .= $password->pwddm_new_password_created_screen();
         return $html;
     }
-    
+
     /**
      * New driver screen.
      *
@@ -167,8 +163,7 @@ class PWDDM_Screens
      * @param int $manager_id manager user id.
      * @return html
      */
-    public function pwddm_new_driver_screen( $manager_id )
-    {
+    public function pwddm_new_driver_screen( $manager_id ) {
         $title = esc_html( __( 'New Driver', 'pwddm' ) );
         $html = $this->pwddm_header( $title );
         $driver = new PWDDM_Driver();
@@ -176,7 +171,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Edit driver screen.
      *
@@ -184,8 +179,7 @@ class PWDDM_Screens
      * @param int $manager_id manager user id.
      * @return html
      */
-    public function pwddm_driver_screen( $manager_id, $driver_id )
-    {
+    public function pwddm_driver_screen( $manager_id, $driver_id ) {
         $user_meta = get_userdata( $driver_id );
         $title = esc_html( $user_meta->first_name . ' ' . $user_meta->last_name, 'pwddm' );
         $html = $this->pwddm_header( $title );
@@ -194,7 +188,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * All drivers screen.
      *
@@ -202,8 +196,7 @@ class PWDDM_Screens
      * @param int $manager_id manager user id.
      * @return html
      */
-    public function pwddm_drivers_screen( $manager_id )
-    {
+    public function pwddm_drivers_screen( $manager_id ) {
         $title = esc_html( __( 'Drivers', 'pwddm' ) );
         $html = $this->pwddm_header( $title );
         $driver = new PWDDM_Driver();
@@ -211,7 +204,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Dashboard screen.
      *
@@ -219,8 +212,7 @@ class PWDDM_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function pwddm_dashboard_screen( $driver_id )
-    {
+    public function pwddm_dashboard_screen( $driver_id ) {
         $title = __( 'Dashboard', 'pwddm' );
         $html = $this->pwddm_header( $title );
         $reports = new PWDDM_Reports();
@@ -228,7 +220,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Reports screen.
      *
@@ -236,8 +228,7 @@ class PWDDM_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function pwddm_reports_screen( $driver_id )
-    {
+    public function pwddm_reports_screen( $driver_id ) {
         $title = __( 'Reports', 'pwddm' );
         $html = $this->pwddm_header( $title );
         $reports = new PWDDM_Reports();
@@ -245,7 +236,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Drivers routes.
      *
@@ -253,23 +244,20 @@ class PWDDM_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function pwddm_routes_screen( $driver_id )
-    {
+    public function pwddm_routes_screen( $driver_id ) {
         // $title = __( 'Drivers routes', 'pwddm' );
-        echo  $this->pwddm_header( '' ) ;
-        
+        echo $this->pwddm_header( '' );
         if ( pwddm_is_free() ) {
             $content = pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'pwddm' ) ) . '<br>
 					 <p>' . pwddm_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'pwddm' ) ) . '</p>
 					<p>
 					<img style="max-width:100%" src="' . plugins_url() . '/' . PWDDM_FOLDER . '/public/images/routes-preview.png?ver=' . PWDDM_VERSION . '"></p>
 					';
-            echo  '<div class="container">' . pwddm_premium_feature_notice_content( $content ) . '</div>' ;
+            echo '<div class="container">' . pwddm_premium_feature_notice_content( $content ) . '</div>';
         }
-        
-        echo  $this->pwddm_footer() ;
+        echo $this->pwddm_footer();
     }
-    
+
     /**
      * Manager settings.
      *
@@ -277,8 +265,7 @@ class PWDDM_Screens
      * @param int $seller_id seller user id.
      * @return html
      */
-    public function pwddm_settings_screen( $seller_id )
-    {
+    public function pwddm_settings_screen( $seller_id ) {
         $title = __( 'Settings', 'pwddm' );
         $html = $this->pwddm_header( $title );
         $manager = new PWDDM_Manger();
@@ -286,7 +273,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Orders screen.
      *
@@ -294,8 +281,7 @@ class PWDDM_Screens
      * @param int $manager_id manager user id.
      * @return html
      */
-    public function pwddm_orders_screen( $manager_id )
-    {
+    public function pwddm_orders_screen( $manager_id ) {
         $title = __( 'Orders', 'pwddm' );
         $back_url = pwddm_manager_page_url( 'pwddm_screen=dashboard' );
         $html = $this->pwddm_header( $title, $back_url );
@@ -306,7 +292,7 @@ class PWDDM_Screens
         $html .= $this->pwddm_footer();
         return $html;
     }
-    
+
     /**
      * Order screen.
      *
@@ -314,9 +300,8 @@ class PWDDM_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function pwddm_order_screen( $manager_id )
-    {
-        global  $pwddm_order_id ;
+    public function pwddm_order_screen( $manager_id ) {
+        global $pwddm_order_id;
         $order_class = new PWDDM_Order();
         $order = wc_get_order( $pwddm_order_id );
         $title = __( 'Order #', 'pwddm' ) . ' ' . $order->get_order_number();

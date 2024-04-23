@@ -23,9 +23,8 @@
  * @subpackage PWDDM/includes
  * @author     powerfulwp <cs@powerfulwp.com>
  */
+if ( ! class_exists( 'PWDDM_I18n' ) ) {
 class PWDDM_I18n {
-
-
 
 	/**
 	 * Load the plugin text domain for translation.
@@ -42,6 +41,5 @@ class PWDDM_I18n {
 
 	}
 
-
-
+}
 }

@@ -1,11 +1,11 @@
 === Delivery Drivers Manager ===
-Contributors: powerfulwp, freemius
+Contributors: powerfulwp
 Donate link: https://powerfulwp.com
 Tags: delivery, delivery manager, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 6.2
-Stable tag: 1.1.9
+Tested up to: 6.4.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,10 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 * Tweak: Updated to the latest version of Freemius SDK.
 * Fix: Enhanced route query performance.
 * Fix: Removed duplicate functions.
+
+= 1.2.0
+* Tweak: Woocommerce HPOS feature support.
+* Tweak: Freemius SDK version 2.7.1.
 
 == Upgrade Notice ==
 

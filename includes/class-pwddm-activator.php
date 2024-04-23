@@ -51,13 +51,12 @@ class PWDDM_Activator {
 
 		if ( is_multisite() && $network_wide ) {
 			// Run the code for all sites in a Multisite network.
-			foreach ( get_sites(['fields'=>'ids']) as $blog_id ) {
+			foreach ( get_sites( array( 'fields' => 'ids' ) ) as $blog_id ) {
 					switch_to_blog( $blog_id );
 					$this->pwddm_set_options();
-				}
-				restore_current_blog();
 			}
-		else {
+				restore_current_blog();
+		} else {
 				$this->pwddm_set_options();
 		}
 	}

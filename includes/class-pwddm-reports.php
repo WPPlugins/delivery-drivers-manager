@@ -18,41 +18,32 @@
  * @subpackage PWDDM/includes
  * @author     powerfulwp <cs@powerfulwp.com>
  */
-class PWDDM_Reports
-{
-    public function driver_status_orders( $driver_id, $status, $array )
-    {
+class PWDDM_Reports {
+    public function driver_status_orders( $driver_id, $status, $array ) {
         $orders = 0;
         foreach ( $array as $row ) {
-            
             if ( '' === $driver_id ) {
-                
                 if ( $row->post_status === $status ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             } else {
-                
                 if ( $row->post_status === $status && $driver_id === $row->driver_id ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             }
-        
         }
         return $orders;
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
      * @return html
      */
-    public function claim_orders_dashboard_report()
-    {
+    public function claim_orders_dashboard_report() {
         $orders = new PWDDM_Orders();
         $report_array = $orders->pwddm_claim_orders_dashboard_report_query();
         $html = '<h5>' . esc_html( __( 'Orders without drivers', 'pwddm' ) ) . '</h5>
@@ -74,8 +65,7 @@ class PWDDM_Reports
         $pwddm_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
         $pwddm_delivered_status = get_option( 'lddfw_delivered_status', '' );
         $pwddm_processing_status = get_option( 'lddfw_processing_status', '' );
-        
-        if ( empty($report_array) ) {
+        if ( empty( $report_array ) ) {
             $html .= '
 		<tr>
 			<td colspan="6" class="text-center">' . esc_html( __( 'No orders', 'pwddm' ) ) . '</td>
@@ -100,20 +90,18 @@ class PWDDM_Reports
 				</tr>';
             $html .= '</tbody>';
         }
-        
         $html .= '</table></div>';
         return $html;
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
      * @return html
      */
-    public function drivers_orders_dashboard_report()
-    {
-        global  $pwddm_manager_id ;
+    public function drivers_orders_dashboard_report() {
+        global $pwddm_manager_id;
         $orders = new PWDDM_Orders();
         $driver = new LDDFW_Driver();
         $report_array = $orders->pwddm_drivers_orders_dashboard_report_query();
@@ -144,8 +132,7 @@ class PWDDM_Reports
         $total = 0;
         $driver_counter = 0;
         $sub_total = 0;
-        
-        if ( empty($report_array) ) {
+        if ( empty( $report_array ) ) {
             $html .= '
 		<tr>
 			<td colspan="7" class="text-center">' . esc_html( __( 'No orders', 'pwddm' ) ) . '</td>
@@ -153,12 +140,10 @@ class PWDDM_Reports
         } else {
             foreach ( $report_array as $row ) {
                 $driver_id = $row->driver_id;
-                
                 if ( $last_driver !== $driver_id ) {
                     $driver = get_user_by( 'ID', $driver_id );
                     $manager_id = get_user_meta( $driver_id, 'pwddm_manager', true );
                     $manage_type = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
-                    
                     if ( ($manage_type === '0' || strval( $manage_type ) === '') && strval( $manager_id ) === '' || $manage_type === '2' && strval( $pwddm_manager_id ) === $manager_id || $manage_type === '1' && (strval( $pwddm_manager_id ) === $manager_id || strval( $manager_id ) === '') ) {
                         $driver_counter += 1;
                         $out_for_delivery_orders = $this->driver_status_orders( $driver_id, $pwddm_out_for_delivery_status, $report_array );
@@ -186,12 +171,9 @@ class PWDDM_Reports
 					<td class="text-center" data-colname="' . esc_html( __( 'Total', 'pwddm' ) ) . '">' . pwddm_premium_feature( $sub_total ) . '</td>
 				</tr>';
                     }
-                
                 }
-            
             }
         }
-        
         $html .= '</tbody>
 		<tfoot class="table-secondary">
 			<td class="title column-title has-row-actions column-primary">' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'pwddm' ) ) . '</td>
@@ -205,19 +187,40 @@ class PWDDM_Reports
 	</table></div>';
         return $html;
     }
-    
+
     /**
      * drivers refund query.
      *
      * @since 1.1.2
      * @return html
      */
-    public function pwddm_drivers_refund_query( $fromdate, $todate )
-    {
-        global  $wpdb, $pwddm_manager_id, $pwddm_manager_drivers ;
+    public function pwddm_drivers_refund_query( $fromdate, $todate ) {
+        global $wpdb, $pwddm_manager_id, $pwddm_manager_drivers;
         switch ( $pwddm_manager_drivers ) {
             case '2':
-                $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+							COALESCE(SUM( wom5.meta_value ),0) as refund
+							from ' . $wpdb->prefix . 'wc_orders wo
+							inner join ' . $wpdb->prefix . 'wc_orders_meta driver on wo.id=driver.order_id and driver.meta_key = \'lddfw_driverid\'
+							inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+							left join ' . $wpdb->prefix . 'wc_orders wo2 on wo.id=wo2.parent_order_id
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom5 on wo2.id=wom5.order_id and wom5.meta_key = \'_refund_amount\'
+							inner join ' . $wpdb->prefix . 'usermeta manager on driver.meta_value=manager.user_id and manager.meta_key = \'pwddm_manager\' and manager.meta_value = %s
+							where wo.type=\'shop_order\' and
+							( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+							group by driver.meta_value
+							order by driver.meta_value', array(
+                        $pwddm_manager_id,
+                        get_option( 'lddfw_delivered_status', '' ),
+                        $fromdate,
+                        $todate
+                    ) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
 						COALESCE(SUM( pm5.meta_value ),0) as refund
 						from ' . $wpdb->prefix . 'posts p
 						inner join ' . $wpdb->prefix . 'postmeta driver on p.id=driver.post_id and driver.meta_key = \'lddfw_driverid\'
@@ -229,16 +232,34 @@ class PWDDM_Reports
 						( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 						group by driver.meta_value
 						order by driver.meta_value ', array(
-                    $pwddm_manager_id,
-                    get_option( 'lddfw_delivered_status', '' ),
-                    $fromdate,
-                    $todate
-                ) ) );
-                // db call ok; no-cache ok.
+                        $pwddm_manager_id,
+                        get_option( 'lddfw_delivered_status', '' ),
+                        $fromdate,
+                        $todate
+                    ) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
             case '0':
             case '':
-                $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+							COALESCE(SUM( wom5.meta_value ),0) as refund
+							from ' . $wpdb->prefix . 'wc_orders wo
+							inner join ' . $wpdb->prefix . 'wc_orders_meta driver on wo.id=driver.order_id and driver.meta_key = \'lddfw_driverid\'
+							inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+							left join ' . $wpdb->prefix . 'wc_orders wo2 on wo.id=wo2.parent_order_id
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom5 on wo2.id=wom5.order_id and wom5.meta_key = \'_refund_amount\'
+							left join ' . $wpdb->prefix . 'usermeta manager on driver.meta_value=manager.user_id and manager.meta_key = \'pwddm_manager\'
+							where ( manager.meta_value IS NULL or manager.meta_value = \'\') and wo.type=\'shop_order\' and
+							( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+							group by driver.meta_value
+							order by driver.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
 						COALESCE(SUM( pm5.meta_value ),0) as refund
 						from ' . $wpdb->prefix . 'posts p
 						inner join ' . $wpdb->prefix . 'postmeta driver on p.id=driver.post_id and driver.meta_key = \'lddfw_driverid\'
@@ -249,11 +270,28 @@ class PWDDM_Reports
 						where  ( manager.meta_value IS NULL or manager.meta_value = \'\') and p.post_type=\'shop_order\' and
 						( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 						group by driver.meta_value
-						order by driver.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-                // db call ok; no-cache ok.
+						order by driver.meta_value ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
             default:
-                $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select wom.meta_value as driver_id,
+						COALESCE(SUM( wom5.meta_value ),0) as refund
+						from ' . $wpdb->prefix . 'wc_orders wo
+						inner join ' . $wpdb->prefix . 'wc_orders_meta wom on wo.id=wom.order_id and wom.meta_key = \'lddfw_driverid\'
+						inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+						left join ' . $wpdb->prefix . 'wc_orders wo2 on wo.id=wo2.parent_order_id
+						left join ' . $wpdb->prefix . 'wc_orders_meta wom5 on wo2.id=wom5.order_id and wom5.meta_key = \'_refund_amount\'
+						where wo.type=\'shop_order\' and
+						( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+						group by wom.meta_value
+						order by wom.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
 					COALESCE(SUM( pm5.meta_value ),0) as refund
 					from ' . $wpdb->prefix . 'posts p
 					inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
@@ -263,25 +301,51 @@ class PWDDM_Reports
 					where p.post_type=\'shop_order\' and
 					( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 					group by pm.meta_value
-					order by pm.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-                // db call ok; no-cache ok.
+					order by pm.meta_value ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
         }
         return $query;
     }
-    
+
     /**
      * drivers commissions query.
      *
      * @since 1.1.2
      * @return html
      */
-    public function pwddm_drivers_commission_query( $fromdate, $todate )
-    {
-        global  $wpdb, $pwddm_manager_id, $pwddm_manager_drivers ;
+    public function pwddm_drivers_commission_query( $fromdate, $todate ) {
+        global $wpdb, $pwddm_manager_id, $pwddm_manager_drivers;
         switch ( $pwddm_manager_drivers ) {
             case '2':
-                $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+							COALESCE(SUM( wom2.meta_value ),0) as commission,
+							count(wo.id) as orders,
+							COALESCE(SUM( wom3.meta_value),0) as orders_total,
+							COALESCE(SUM( wom4.meta_value ),0) as shipping_total
+							from ' . $wpdb->prefix . 'wc_orders wo
+							inner join ' . $wpdb->prefix . 'wc_orders_meta driver on wo.id=driver.order_id and driver.meta_key = \'lddfw_driverid\'
+							inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom2 on wo.id=wom2.order_id and wom2.meta_key = \'lddfw_driver_commission\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom3 on wo.id=wom3.order_id and wom3.meta_key = \'_order_total\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom4 on wo.id=wom4.order_id and wom4.meta_key = \'_order_shipping\'
+							inner join ' . $wpdb->prefix . 'usermeta manager on driver.meta_value=manager.user_id and manager.meta_key = \'pwddm_manager\' and manager.meta_value = %s
+							where wo.type=\'shop_order\' and
+							( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+							group by driver.meta_value
+							order by driver.meta_value', array(
+                        $pwddm_manager_id,
+                        get_option( 'lddfw_delivered_status', '' ),
+                        $fromdate,
+                        $todate
+                    ) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
 						COALESCE(SUM( pm2.meta_value ),0) as commission ,
 						count(p.id) as orders,
 						COALESCE(SUM( pm3.meta_value),0)  as orders_total ,
@@ -297,16 +361,38 @@ class PWDDM_Reports
 						( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 						group by driver.meta_value
 						order by driver.meta_value ', array(
-                    $pwddm_manager_id,
-                    get_option( 'lddfw_delivered_status', '' ),
-                    $fromdate,
-                    $todate
-                ) ) );
-                // db call ok; no-cache ok.
+                        $pwddm_manager_id,
+                        get_option( 'lddfw_delivered_status', '' ),
+                        $fromdate,
+                        $todate
+                    ) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
             case '0':
             case '':
-                $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+							COALESCE(SUM( wom2.meta_value ),0) as commission,
+							count(wo.id) as orders,
+							COALESCE(SUM( wom3.meta_value),0) as orders_total,
+							COALESCE(SUM( wom4.meta_value ),0) as shipping_total
+							from ' . $wpdb->prefix . 'wc_orders wo
+							inner join ' . $wpdb->prefix . 'wc_orders_meta driver on wo.id=driver.order_id and driver.meta_key = \'lddfw_driverid\'
+							inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom2 on wo.id=wom2.order_id and wom2.meta_key = \'lddfw_driver_commission\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom3 on wo.id=wom3.order_id and wom3.meta_key = \'_order_total\'
+							left join ' . $wpdb->prefix . 'wc_orders_meta wom4 on wo.id=wom4.order_id and wom4.meta_key = \'_order_shipping\'
+							left join ' . $wpdb->prefix . 'usermeta manager on driver.meta_value=manager.user_id and manager.meta_key = \'pwddm_manager\'
+							where ( manager.meta_value IS NULL or manager.meta_value = \'\') and wo.type=\'shop_order\' and
+							( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+							group by driver.meta_value
+							order by driver.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
 						COALESCE(SUM( pm2.meta_value ),0) as commission ,
 						count(p.id) as orders,
 						COALESCE(SUM( pm3.meta_value),0)  as orders_total ,
@@ -321,11 +407,32 @@ class PWDDM_Reports
 						where ( manager.meta_value IS NULL or manager.meta_value = \'\') and p.post_type=\'shop_order\' and
 						( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 						group by driver.meta_value
-						order by driver.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-                // db call ok; no-cache ok.
+						order by driver.meta_value ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
             default:
-                $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
+                if ( pwddm_is_hpos_enabled() ) {
+                    // Query adapted for HPOS-enabled environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value as driver_id,
+						COALESCE(SUM( wom2.meta_value ),0) as commission,
+						count(wo.id) as orders,
+						COALESCE(SUM( wom3.meta_value),0) as orders_total,
+						COALESCE(SUM( wom4.meta_value ),0) as shipping_total
+						from ' . $wpdb->prefix . 'wc_orders wo
+						inner join ' . $wpdb->prefix . 'wc_orders_meta driver on wo.id=driver.order_id and driver.meta_key = \'lddfw_driverid\'
+						inner join ' . $wpdb->prefix . 'wc_orders_meta wom1 on wo.id=wom1.order_id and wom1.meta_key = \'lddfw_delivered_date\'
+						left join ' . $wpdb->prefix . 'wc_orders_meta wom2 on wo.id=wom2.order_id and wom2.meta_key = \'lddfw_driver_commission\'
+						left join ' . $wpdb->prefix . 'wc_orders_meta wom3 on wo.id=wom3.order_id and wom3.meta_key = \'_order_total\'
+						left join ' . $wpdb->prefix . 'wc_orders_meta wom4 on wo.id=wom4.order_id and wom4.meta_key = \'_order_shipping\'
+						where wo.type=\'shop_order\' and
+						( wo.status = %s and CAST( wom1.meta_value AS DATE ) >= %s and CAST( wom1.meta_value AS DATE ) <= %s )
+						group by driver.meta_value
+						order by driver.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                } else {
+                    // Original query for non-HPOS environments.
+                    $query = $wpdb->get_results( $wpdb->prepare( 'select driver.meta_value driver_id,
 					COALESCE(SUM( pm2.meta_value ),0) as commission ,
 					count(p.id) as orders,
 					COALESCE(SUM( pm3.meta_value),0)  as orders_total ,
@@ -339,21 +446,21 @@ class PWDDM_Reports
 					where  p.post_type=\'shop_order\' and
 					( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 					group by driver.meta_value
-					order by driver.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-                // db call ok; no-cache ok.
+					order by driver.meta_value ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
+                    // db call ok; no-cache ok.
+                }
                 break;
         }
         return $query;
     }
-    
+
     /**
      * Drivers commissions report.
      *
      * @since 1.1.0
      * @return html
      */
-    public function drivers_commissions_report()
-    {
+    public function drivers_commissions_report() {
         $pwddm_dates_range = ( isset( $_POST['pwddm_dates_range'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_dates_range'] ) ) : 'today' );
         $pwddm_dates_range_from = ( isset( $_POST['pwddm_dates_range_from'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_dates_range_from'] ) ) : date_i18n( 'Y-m-d' ) );
         $pwddm_dates_range_to = ( isset( $_POST['pwddm_dates_range_to'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_dates_range_to'] ) ) : date_i18n( 'Y-m-d' ) );
@@ -416,8 +523,7 @@ class PWDDM_Reports
         $orders_counter_total = 0;
         $orders_total = 0;
         $shipping_total = 0;
-        
-        if ( empty($report_array) ) {
+        if ( empty( $report_array ) ) {
             $html .= '
 		<tr>
 			<td colspan="5" class="text-center">' . esc_html( __( 'No orders', 'pwddm' ) ) . '</td>
@@ -425,7 +531,6 @@ class PWDDM_Reports
         } else {
             foreach ( $report_array as $row ) {
                 $driver_id = $row->driver_id;
-                
                 if ( $last_driver !== $driver_id ) {
                     $driver = get_userdata( $driver_id );
                     $driver_name = $driver->display_name;
@@ -440,10 +545,8 @@ class PWDDM_Reports
 					<td class="text-center" data-colname="' . esc_html( __( 'Commission', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $commission ) . '</a>' ) . '</td>
 				</tr>';
                 }
-            
             }
         }
-        
         $html .= '</tbody>
 		<tfoot class="table-secondary">
 			<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'pwddm' ) ) . '</td>
@@ -455,15 +558,14 @@ class PWDDM_Reports
 	</table></div>';
         return $html;
     }
-    
+
     /**
      * Admin dashboard screen.
      *
      * @since 1.1.0
      * @return html
      */
-    public function screen_dashboard()
-    {
+    public function screen_dashboard() {
         $html = '<div class="container">';
         $html .= $this->drivers_orders_dashboard_report();
         $html .= '<hr style="margin-top:30px; margin-bottom:30px">';
@@ -473,31 +575,29 @@ class PWDDM_Reports
         $html .= '</div>';
         return $html;
     }
-    
+
     /**
      * Admin report screen.
      *
      * @since 1.1.0
      * @return html
      */
-    public function screen_reports()
-    {
+    public function screen_reports() {
         $html = '<div class="container">';
         $html .= $this->drivers_commissions_report();
         $html .= '
 		</div>';
         return $html;
     }
-    
+
     /**
      * Drivers dashboard report.
      *
      * @since 1.1.0
      * @return html
      */
-    public function drivers_dashboard_report()
-    {
-        global  $pwddm_manager_id, $pwddm_manager_drivers ;
+    public function drivers_dashboard_report() {
+        global $pwddm_manager_id, $pwddm_manager_drivers;
         $drivers_array = PWDDM_Driver::pwddm_get_drivers( $pwddm_manager_id, 'all' );
         $drivers = $drivers_array->get_results();
         $html = '
@@ -527,8 +627,7 @@ class PWDDM_Reports
 		</thead>
 		<tbody>';
         $total_driver = 0;
-        
-        if ( empty($drivers) ) {
+        if ( empty( $drivers ) ) {
             $html .= '
 			<tr>
 				<td colspan="7" class="text-center">' . esc_html( __( 'No drivers', 'pwddm' ) ) . '</td>
@@ -542,7 +641,6 @@ class PWDDM_Reports
                 $manager_id = get_user_meta( $driver_id, 'pwddm_manager', true );
                 $manager_name = get_user_meta( $manager_id, 'billing_first_name', true ) . ' ' . get_user_meta( $manager_id, 'billing_last_name', true );
                 $pwddm_driver_account = get_user_meta( $driver_id, 'lddfw_driver_account', true );
-                
                 if ( '1' === $pwddm_driver_account && (($pwddm_manager_drivers === '0' || strval( $pwddm_manager_drivers ) === '') && strval( $manager_id ) === '' || $pwddm_manager_drivers === '2' && strval( $pwddm_manager_id ) === $manager_id || $pwddm_manager_drivers === '1' && (strval( $pwddm_manager_id ) === $manager_id || strval( $manager_id === '' ))) ) {
                     $email = $driver->user_email;
                     $full_name = $driver->display_name;
@@ -586,10 +684,8 @@ class PWDDM_Reports
 					<td class="text-center">' . $manager_name . '</td>
 				</tr>';
                 }
-            
             }
         }
-        
         $html .= '</tbody>
 				<tfoot class="table-secondary">
 					<td class="title column-title has-row-actions column-primary">' . $total_driver . ' ' . esc_html( __( 'Drivers', 'pwddm' ) ) . '</td>
@@ -619,24 +715,23 @@ class PWDDM_Reports
 				';
         return $html;
     }
-    
+
     /**
      * Admin dashboard screen.
      *
      * @return html
      */
-    public function admin_screen_dashboard()
-    {
-        echo  '<div class="wrap">
+    public function admin_screen_dashboard() {
+        echo '<div class="wrap">
 		<h1 class="wp-heading-inline">' . esc_html( __( 'Dashboard', 'pwddm' ) ) . '</h1>
 		  ' . pwddm_Admin::pwddm_admin_plugin_bar() . '
-		  <hr class="wp-header-end">' ;
-        echo  $this->admin_manager_orders_dashboard_report() ;
-        echo  $this->admin_managers_dashboard_report() ;
-        echo  '
-		</div>' ;
+		  <hr class="wp-header-end">';
+        echo $this->admin_manager_orders_dashboard_report();
+        echo $this->admin_managers_dashboard_report();
+        echo '
+		</div>';
     }
-    
+
     /**
      * manager status orders.
      *
@@ -645,40 +740,58 @@ class PWDDM_Reports
      * @param  mixed $array .
      * @return statement
      */
-    public function manager_status_orders( $manager_id, $status, $array )
-    {
+    public function manager_status_orders( $manager_id, $status, $array ) {
         $orders = 0;
         foreach ( $array as $row ) {
-            
             if ( '' === $manager_id ) {
-                
                 if ( $row->post_status === $status ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             } else {
-                
                 if ( $row->post_status === $status && $manager_id === $row->manager_id ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             }
-        
         }
         return $orders;
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
      */
-    public function admin_manager_orders_dashboard_report()
-    {
-        global  $wpdb ;
-        $report_array = $wpdb->get_results( $wpdb->prepare( 'SELECT
+    public function admin_manager_orders_dashboard_report() {
+        global $wpdb;
+        if ( pwddm_is_hpos_enabled() ) {
+            // Query adapted for HPOS-enabled environments.
+            $report_array = $wpdb->get_results( $wpdb->prepare( 'SELECT
+					u.id as manager_id, wo.status as post_status, u.display_name as manager_name, count(wo.id) as orders
+					FROM ' . $wpdb->prefix . 'wc_orders wo
+					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON wo.id = o.order_id
+					INNER JOIN ' . $wpdb->prefix . 'usermeta um ON um.user_id = o.driver_id and um.meta_key = \'pwddm_manager\'
+					INNER JOIN ' . $wpdb->base_prefix . 'users u ON u.id = um.meta_value
+					WHERE o.driver_id > 0 and
+					wo.type = \'shop_order\' AND
+					(
+						wo.status in (%s,%s,%s) OR
+						( wo.status = %s AND CAST(o.delivered_date AS DATE) BETWEEN %s AND %s )
+					)
+					group by u.id, wo.status
+					order by u.id', array(
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+            // db call ok; no-cache ok.
+        } else {
+            // Original query for non-HPOS environments.
+            $report_array = $wpdb->get_results( $wpdb->prepare( 'SELECT
 				u.id manager_id, post_status, u.display_name manager_name , count(p.ID) as orders
 				FROM ' . $wpdb->prefix . 'posts p
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
@@ -692,28 +805,29 @@ class PWDDM_Reports
 				)
 				group by u.id, post_status
 				order by u.id', array(
-            get_option( 'lddfw_driver_assigned_status', '' ),
-            get_option( 'lddfw_out_for_delivery_status', '' ),
-            get_option( 'lddfw_failed_attempt_status', '' ),
-            get_option( 'lddfw_delivered_status', '' ),
-            date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' )
-        ) ) );
-        // db call ok; no
-        echo  '<h2>' . esc_html( __( 'Manager drivers orders', 'pwddm' ) ) . '</h2>
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+            // db call ok; no
+        }
+        echo '<h2>' . esc_html( __( 'Manager drivers orders', 'pwddm' ) ) . '</h2>
 		<table class="wp-list-table widefat fixed striped table-view-list posts">
 		<thead>
 			<tr>
 				<th class="manage-column column-primary ">' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
 				<th class="manage-column column-primary pwddm-text-center ">' . esc_html( __( 'Phone', 'pwddm' ) ) . '</td>
-				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '</td>
-				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '</td>
-				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '</td>
-				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Driver assigned', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Out for delivery', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Delivered today', 'pwddm' ) ) . '</td>
+				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Failed delivery', 'pwddm' ) ) . '</td>
 				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Total', 'pwddm' ) ) . '</td>
 			</tr>
 		</thead>
-		<tbody>' ;
+		<tbody>';
         $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
         $lddfw_out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
         $lddfw_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
@@ -726,16 +840,14 @@ class PWDDM_Reports
         $total = 0;
         $manager_counter = 0;
         $sub_total = 0;
-        
-        if ( empty($report_array) ) {
-            echo  '
+        if ( empty( $report_array ) ) {
+            echo '
 		<tr>
 			<td colspan="7" class="pwddm-text-center">' . esc_html( __( 'No orders', 'pwddm' ) ) . '</td>
-		</tr>' ;
+		</tr>';
         } else {
             foreach ( $report_array as $row ) {
                 $manager_id = $row->manager_id;
-                
                 if ( $last_manager !== $manager_id ) {
                     ++$manager_counter;
                     $out_for_delivery_orders = '';
@@ -745,26 +857,24 @@ class PWDDM_Reports
                     $manager_name = $row->manager_name;
                     $phone = '';
                     $last_manager = $manager_id;
-                    echo  '
+                    echo '
 					<tr>
 						<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Manager', 'pwddm' ) ) . '" >
 							' . $manager_name . '
 						</td>
 						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td>
-						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $driver_assigned_orders ) . '</td>
-						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $out_for_delivery_orders ) . '</td>
-						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $delivered_orders ) . '</td>
-						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '">' . pwddm_admin_premium_feature( $failed_attempt_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Driver assigned', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $driver_assigned_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Out for delivery', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $out_for_delivery_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Delivered today', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $delivered_orders ) . '</td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Failed delivery', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $failed_attempt_orders ) . '</td>
 						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Total', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $sub_total ) . '</td>
-					</tr>' ;
+					</tr>';
                 }
-            
             }
         }
-        
-        echo  '</tbody>' ;
-        if ( !empty($report_array) ) {
-            echo  '	<tfoot>
+        echo '</tbody>';
+        if ( !empty( $report_array ) ) {
+            echo '	<tfoot>
 					<td class="title column-title has-row-actions column-primary">' . $manager_counter . ' ' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
 					<td class="pwddm-text-center"> </td>
 					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $driver_assigned_orders_total ) . '</td>
@@ -772,21 +882,20 @@ class PWDDM_Reports
 					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $delivered_orders_total ) . '</td>
 					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $failed_attempt_orders_total ) . '</td>
 					<td class="pwddm-text-center">' . pwddm_admin_premium_feature( $total ) . '</td>
-				</tfoot>' ;
+				</tfoot>';
         }
-        echo  '</table>' ;
+        echo '</table>';
     }
-    
+
     /**
      * Drivers dashboard report.
      *
      * @since 1.1.0
      */
-    public function admin_managers_dashboard_report()
-    {
+    public function admin_managers_dashboard_report() {
         $manager = new PWDDM_Manger();
         $managers = $manager->pwddm_get_managers();
-        echo  '
+        echo '
 		<h2 style="margin-bottom: 0px;margin-top: 28px;">' . esc_html( __( 'Active managers', 'pwddm' ) ) . '
 		<a href="user-new.php" class="page-title-action" >' . esc_html( __( 'Add new manager', 'pwddm' ) ) . '</a>
 		</h2>
@@ -803,14 +912,13 @@ class PWDDM_Reports
 				<th class="manage-column column-primary pwddm-text-center">' . esc_html( __( 'Manage drivers', 'pwddm' ) ) . '</td>
 			</tr>
 		</thead>
-		<tbody>' ;
+		<tbody>';
         $total_managers = 0;
-        
-        if ( empty($managers) ) {
-            echo  '
+        if ( empty( $managers ) ) {
+            echo '
 			<tr>
-				<td colspan="6" class="lddfw-text-center">' . esc_html( __( 'No managers', 'pwddm' ) ) . '</td>
-			</tr>' ;
+				<td colspan="5" class="lddfw-text-center">' . esc_html( __( 'No managers', 'pwddm' ) ) . '</td>
+			</tr>';
         } else {
             foreach ( $managers as $user ) {
                 /**
@@ -819,7 +927,6 @@ class PWDDM_Reports
                 $user_id = $user->ID;
                 $lddfw_manager_account = get_user_meta( $user_id, 'pwddm_manager_account', true );
                 $pwddm_manager_drivers = get_user_meta( $user_id, 'pwddm_manager_drivers', true );
-                
                 if ( '1' === $lddfw_manager_account ) {
                     $email = $user->user_email;
                     $full_name = $user->display_name;
@@ -846,7 +953,6 @@ class PWDDM_Reports
                     }
                     $total_managers++;
                     // Manager account type.
-                    
                     if ( '1' === $pwddm_manager_drivers ) {
                         $pwddm_manager_drivers_label = esc_html( __( 'Manager & Admin drivers', 'pwddm' ) );
                     } elseif ( '2' === $pwddm_manager_drivers ) {
@@ -854,8 +960,7 @@ class PWDDM_Reports
                     } else {
                         $pwddm_manager_drivers_label = esc_html( __( 'Admin drivers only', 'pwddm' ) );
                     }
-                    
-                    echo  '
+                    echo '
 						<tr>
 							<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Manager', 'pwddm' ) ) . '" >
 								<a href="' . get_edit_user_link( $user_id ) . '">' . esc_html( $full_name ) . '</a>
@@ -864,13 +969,11 @@ class PWDDM_Reports
 							<td data-colname="' . esc_html( __( 'Email', 'pwddm' ) ) . '" ><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a></td>
 							<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . $billing_address . '</td>
 							<td data-colname="' . esc_html( __( 'Drivers', 'pwddm' ) ) . '" class="pwddm-text-center">' . $pwddm_manager_drivers_label . '</td>
-						</tr>' ;
+						</tr>';
                 }
-            
             }
         }
-        
-        echo  '</tbody>
+        echo '</tbody>
 					<tfoot>
 						<td class="title column-title has-row-actions column-primary">' . $total_managers . ' ' . esc_html( __( 'Managers', 'pwddm' ) ) . '</td>
 						<td></td>
@@ -878,8 +981,8 @@ class PWDDM_Reports
 						<td></td>
 						<td></td>
 					</tfoot>
-				</table>' ;
-        echo  '<div class="manager_app">
+				</table>';
+        echo '<div class="manager_app">
 					<img width=100 alt="' . esc_attr( 'Managers app', 'pwddm' ) . '" title="' . esc_attr( 'Managers app', 'pwddm' ) . '" src="' . esc_attr( plugins_url() . '/' . PWDDM_FOLDER . '/public/images/pwddm.png?ver=' . PWDDM_VERSION ) . '">
 					<p>
 						<b><a target="_blank" href="' . pwddm_manager_page_url( '' ) . '">' . pwddm_manager_page_url( '' ) . '</a></b><br>' . esc_html( __( 'The link above is the delivery driver\'s manager url.', 'pwddm' ) ) . '<br>' . sprintf(
@@ -890,7 +993,7 @@ class PWDDM_Reports
         ) . '
 		 			</p>
 				</div>
-				' ;
+				';
     }
 
 }

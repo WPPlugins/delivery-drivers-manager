@@ -27,8 +27,7 @@
  * @author     powerfulwp <cs@powerfulwp.com>
  */
 if ( !class_exists( 'PWDDM' ) ) {
-    class PWDDM
-    {
+    class PWDDM {
         /**
          * The loader that's responsible for maintaining and registering all hooks that power
          * the plugin.
@@ -37,7 +36,8 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @access protected
          * @var    PWDDM_Loader    $loader    Maintains and registers all hooks for the plugin.
          */
-        protected  $loader ;
+        protected $loader;
+
         /**
          * The unique identifier of this plugin.
          *
@@ -45,7 +45,8 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @access protected
          * @var    string    $plugin_name    The string used to uniquely identify this plugin.
          */
-        protected  $plugin_name ;
+        protected $plugin_name;
+
         /**
          * The current version of the plugin.
          *
@@ -53,7 +54,8 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @access protected
          * @var    string    $version    The current version of the plugin.
          */
-        protected  $version ;
+        protected $version;
+
         /**
          * Define the core functionality of the plugin.
          *
@@ -63,22 +65,19 @@ if ( !class_exists( 'PWDDM' ) ) {
          *
          * @since 1.0.0
          */
-        public function __construct()
-        {
-            
+        public function __construct() {
             if ( defined( 'PWDDM_VERSION' ) ) {
                 $this->version = PWDDM_VERSION;
             } else {
                 $this->version = '1.0.0';
             }
-            
             $this->plugin_name = 'pwddm';
             $this->load_dependencies();
             $this->set_locale();
             $this->define_admin_hooks();
             $this->define_public_hooks();
         }
-        
+
         /**
          * Load the required dependencies for this plugin.
          *
@@ -95,18 +94,12 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function load_dependencies()
-        {
+        private function load_dependencies() {
             /**
              * The class responsible for orchestrating the actions and filters of the
              * core plugin.
              */
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-loader.php';
-            /**
-             * The class responsible for defining internationalization functionality
-             * of the plugin.
-             */
-            include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-i18n.php';
             /**
              * The class responsible for defining all actions that occur in the admin area.
              */
@@ -154,7 +147,7 @@ if ( !class_exists( 'PWDDM' ) ) {
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-reports.php';
             $this->loader = new PWDDM_Loader();
         }
-        
+
         /**
          * Define the locale for this plugin for internationalization.
          *
@@ -164,12 +157,11 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function set_locale()
-        {
-            $plugin_i18n = new PWDDM_I18n();
-            $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+        private function set_locale() {
+            // $plugin_i18n = new PWDDM_I18n();
+            // $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
         }
-        
+
         /**
          * Register all of the hooks related to the admin area functionality
          * of the plugin.
@@ -177,9 +169,8 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function define_admin_hooks()
-        {
-            $plugin_admin = new PWDDM_Admin( $this->get_plugin_name(), $this->get_version() );
+        private function define_admin_hooks() {
+            $plugin_admin = new PWDDM_Admin($this->get_plugin_name(), $this->get_version());
             /**
              * Scripts.
              */
@@ -256,7 +247,7 @@ if ( !class_exists( 'PWDDM' ) ) {
                 99
             );
         }
-        
+
         /**
          * Register all of the hooks related to the public-facing functionality
          * of the plugin.
@@ -264,26 +255,24 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function define_public_hooks()
-        {
-            $plugin_public = new PWDDM_Public( $this->get_plugin_name(), $this->get_version() );
+        private function define_public_hooks() {
+            $plugin_public = new PWDDM_Public($this->get_plugin_name(), $this->get_version());
             // manager page.
             $this->loader->add_filter( 'page_template', $plugin_public, 'pwddm_page_template' );
             // Scripts.
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
         }
-        
+
         /**
          * Run the loader to execute all of the hooks with WordPress.
          *
          * @since 1.0.0
          */
-        public function run()
-        {
+        public function run() {
             $this->loader->run();
         }
-        
+
         /**
          * The name of the plugin used to uniquely identify it within the context of
          * WordPress and to define internationalization functionality.
@@ -291,32 +280,30 @@ if ( !class_exists( 'PWDDM' ) ) {
          * @since  1.0.0
          * @return string    The name of the plugin.
          */
-        public function get_plugin_name()
-        {
+        public function get_plugin_name() {
             return $this->plugin_name;
         }
-        
+
         /**
          * The reference to the class that orchestrates the hooks with the plugin.
          *
          * @since  1.0.0
          * @return PWDDM_Loader    Orchestrates the hooks of the plugin.
          */
-        public function get_loader()
-        {
+        public function get_loader() {
             return $this->loader;
         }
-        
+
         /**
          * Retrieve the version number of the plugin.
          *
          * @since  1.0.0
          * @return string    The version number of the plugin.
          */
-        public function get_version()
-        {
+        public function get_version() {
             return $this->version;
         }
-    
+
     }
+
 }

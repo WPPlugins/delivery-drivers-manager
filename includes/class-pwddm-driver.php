@@ -19,61 +19,57 @@
  * @subpackage PWDDM/includes
  * @author     powerfulwp <cs@powerfulwp.com>
  */
-class PWDDM_Driver
-{
+class PWDDM_Driver {
     /**
      * Drivers query
      *
      * @since 1.0.0
      * @return object
      */
-    public static function pwddm_get_drivers( $manager_id, $type = '' )
-    {
-        global  $pwddm_page ;
+    public static function pwddm_get_drivers( $manager_id, $type = '' ) {
+        global $pwddm_page;
         $number_of_users = -1;
         $driver_array = array(
             'relation' => 'OR',
             array(
-            'sort_available_not_exist' => array(
-            'key'     => 'lddfw_driver_availability',
-            'compare' => 'NOT EXISTS',
-        ),
-        ),
+                'sort_available_not_exist' => array(
+                    'key'     => 'lddfw_driver_availability',
+                    'compare' => 'NOT EXISTS',
+                ),
+            ),
             array(
-            'sort_available_exist' => array(
-            'key'     => 'lddfw_driver_availability',
-            'compare' => 'EXISTS',
-        ),
-        ),
+                'sort_available_exist' => array(
+                    'key'     => 'lddfw_driver_availability',
+                    'compare' => 'EXISTS',
+                ),
+            ),
         );
         $args = array(
             'role'       => 'driver',
-            'meta_query' => array( $driver_array ),
+            'meta_query' => array($driver_array),
             'orderby'    => 'sort_available_not_exist ASC,display_name ASC',
             'number'     => $number_of_users,
             'paged'      => $pwddm_page,
         );
-        $result = new WP_User_Query( $args );
+        $result = new WP_User_Query($args);
         return $result;
     }
-    
+
     /**
      * All Drivers
      *
      * @since 1.0.0
      * @return array
      */
-    public function pwddm_drivers( $manager_id )
-    {
-        global  $pwddm_manager_drivers ;
+    public function pwddm_drivers( $manager_id ) {
+        global $pwddm_manager_drivers;
         $user_query = $this->pwddm_get_drivers( $manager_id );
         $drivers = $user_query->get_results();
         $html = '
 	<div class="container">
 	<div class="row">
 	<div class="col-12">';
-        
-        if ( !empty($drivers) ) {
+        if ( !empty( $drivers ) ) {
             $html .= ' <div class="table-responsive"><table class="table table-striped table-hover">
 		<thead class="table-dark">
 			<tr>
@@ -91,34 +87,27 @@ class PWDDM_Driver
             $counter = 1;
             foreach ( $drivers as $user ) {
                 $driver_manager_id = get_user_meta( $user->ID, 'pwddm_manager', true );
-                
                 if ( ('0' === $pwddm_manager_drivers || '' === strval( $pwddm_manager_drivers )) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id )) ) {
                     $driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
                     $driver_availability = get_user_meta( $user->ID, 'lddfw_driver_availability', true );
                     $driver_claim = get_user_meta( $user->ID, 'lddfw_driver_claim', true );
                     $manager_name = get_user_meta( $driver_manager_id, 'billing_first_name', true ) . ' ' . get_user_meta( $driver_manager_id, 'billing_last_name', true );
                     // Status icons.
-                    
                     if ( '1' === $driver_availability ) {
                         $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     } else {
                         $driver_availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     }
-                    
-                    
                     if ( '1' === $driver_account ) {
                         $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     } else {
                         $driver_account_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     }
-                    
-                    
                     if ( '1' === $driver_claim ) {
                         $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     } else {
                         $driver_claim_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class=" text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
                     }
-                    
                     $icon_class = ( strval( $driver_manager_id ) === strval( $manager_id ) ? 'pwddm_user_icon' : 'pwddm_user_icon_disable' );
                     $html .= '
 			<tr>
@@ -133,16 +122,13 @@ class PWDDM_Driver
 			</tr>';
                     $counter++;
                 }
-            
             }
             $html .= '</tbody>
 		</table></div>';
         } else {
             $html .= '<div class="alert alert-info">' . esc_html( __( 'Drivers not found.', 'pwddm' ) ) . '</div>';
         }
-        
-        
-        if ( !empty($pagination) ) {
+        if ( !empty( $pagination ) ) {
             $html .= '<div class="pagination text-sm-center"><nav aria-label="Page navigation" style="width:100%"><ul class="pagination justify-content-center">';
             foreach ( $pagination as $page ) {
                 $html .= '<li class="page-item ';
@@ -153,21 +139,19 @@ class PWDDM_Driver
             }
             $html .= '</nav></div>';
         }
-        
         $html .= '</div>
 		</div>
 		</div>';
         return $html;
     }
-    
+
     /**
      * Edit driver form
      *
      * @since 1.0.0
      * @return array
      */
-    public function pwddm_edit_driver_form( $user_meta )
-    {
+    public function pwddm_edit_driver_form( $user_meta ) {
         $json = json_decode( $this->pwddm_edit_driver_service() );
         $first_name = $user_meta->first_name;
         $last_name = $user_meta->last_name;
@@ -188,14 +172,12 @@ class PWDDM_Driver
         $manager = wp_get_current_user();
         $manager_id = $manager->ID;
         $driver_manager = get_user_meta( $driver_id, 'pwddm_manager', true );
-        
         if ( strval( $driver_manager ) === strval( $manager_id ) ) {
             $html .= '<form service="pwddm_edit_driver" id="pwddm_edit_driver" method="post" action="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=driver&pwddm_driverid=' . $driver_id ) ) . '" id="pwddm_driver_form">
 						<input type="hidden" name="pwddm_driverid" value="' . $driver_id . '">
 						<input type="hidden" name="pwddm_wpnonce" value="' . wp_create_nonce( 'pwddm-nonce' ) . '">
 						<div class="pwddm_alert_wrap">';
             if ( '' !== $json->{'error'} ) {
-                
                 if ( $json->{'result'} === '1' ) {
                     $html .= '<div class="alert alert-success alert-dismissible fade show" role="alert">' . $json->{'error'} . '
 								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -205,7 +187,6 @@ class PWDDM_Driver
 								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 								</div>';
                 }
-            
             }
             $html .= '</div>
 						<div class="pwddm_wrap">
@@ -217,14 +198,12 @@ class PWDDM_Driver
             /* driver photo */
             $image = '';
             $image_id = get_user_meta( $driver_id, 'lddfw_driver_image', true );
-            
             if ( intval( $image_id ) > 0 ) {
                 $image = wp_get_attachment_image_src( $image_id, 'medium' )[0];
                 if ( '' !== $image ) {
                     $html .= '<img src="' . $image . '">';
                 }
             }
-            
             if ( '' === $image ) {
                 $html .= '<img src="' . plugins_url() . '/' . PWDDM_FOLDER . '/public/images/user.png?ver=' . PWDDM_VERSION . '">';
             }
@@ -283,7 +262,7 @@ class PWDDM_Driver
 					</div>
 
 						';
-            global  $woocommerce ;
+            global $woocommerce;
             $countries_obj = new WC_Countries();
             $countries = $countries_obj->__get( 'countries' );
             $default_country = $countries_obj->get_base_country();
@@ -335,39 +314,39 @@ class PWDDM_Driver
 							</div>
 						</div>
 					';
-            $html .= '<div class="form-group row"><label class="col-sm-2 col-form-label" for="lddfw_driver_account">' . esc_html( __( 'Driver account status', 'lddfw' ) ) . '</label>
+            $html .= '<div class="form-group row"><label class="col-sm-2 col-form-label" for="lddfw_driver_account">' . esc_html( __( 'Driver account status', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
 							<select name="lddfw_driver_account"  class="form-control small-select"  id="lddfw_driver_account">
-								<option value="0">' . esc_html( __( 'Not active', 'lddfw' ) ) . '</option>';
+								<option value="0">' . esc_html( __( 'Not active', 'pwddm' ) ) . '</option>';
             $selected = ( get_user_meta( $driver_id, 'lddfw_driver_account', true ) === '1' ? 'selected' : '' );
-            $html .= '<option ' . esc_attr( $selected ) . ' value="1">' . esc_html( __( 'Active', 'lddfw' ) ) . '</option>
+            $html .= '<option ' . esc_attr( $selected ) . ' value="1">' . esc_html( __( 'Active', 'pwddm' ) ) . '</option>
 							</select>
-							<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'Only drivers with active accounts can access the drivers\' panel.', 'lddfw' ) ) . '</small>
+							<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'Only drivers with active accounts can access the drivers\' panel.', 'pwddm' ) ) . '</small>
 						</div>
 						</div>
 
 						<div class="form-group row">
-						<label class="col-sm-2 col-form-label" for="lddfw_driver_availability"> ' . esc_html( __( 'Driver availability', 'lddfw' ) ) . '</label>
+						<label class="col-sm-2 col-form-label" for="lddfw_driver_availability"> ' . esc_html( __( 'Driver availability', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
 							<select class="form-control small-select" name="lddfw_driver_availability" id="lddfw_driver_availability">
-								<option value="0"> ' . esc_html( __( 'Unavailable', 'lddfw' ) ) . '</option>';
+								<option value="0"> ' . esc_html( __( 'Unavailable', 'pwddm' ) ) . '</option>';
             $selected = ( get_user_meta( $driver_id, 'lddfw_driver_availability', true ) === '1' ? 'selected' : '' );
-            $html .= '<option  ' . esc_attr( $selected ) . ' value="1"> ' . esc_html( __( 'Available', 'lddfw' ) ) . ' </option>
+            $html .= '<option  ' . esc_attr( $selected ) . ' value="1"> ' . esc_html( __( 'Available', 'pwddm' ) ) . ' </option>
 							</select>
-							<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'The delivery driver availability for work today.', 'lddfw' ) ) . ' </small>
+							<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'The delivery driver availability for work today.', 'pwddm' ) ) . ' </small>
 						</div>
 						</div>
 
 						<div class="form-group row">
-							<label for="lddfw_driver_claim" class="col-sm-2 col-form-label" > ' . esc_html( __( 'Driver can claim orders', 'lddfw' ) ) . ' </label> ';
+							<label for="lddfw_driver_claim" class="col-sm-2 col-form-label" > ' . esc_html( __( 'Driver can claim orders', 'pwddm' ) ) . ' </label> ';
             $selected = ( get_user_meta( $driver_id, 'lddfw_driver_claim', true ) === '1' ? 'selected' : '' );
             $html .= '
 							<div class="col-sm-10">
 								<select name="lddfw_driver_claim"  class="form-control small-select"  id="lddfw_driver_claim">
-								<option value="0">' . esc_html( __( 'No', 'lddfw' ) ) . '</option>
-								<option ' . esc_attr( $selected ) . ' value = "1" >' . esc_html( __( 'Yes', 'lddfw' ) ) . '</option>
+								<option value="0">' . esc_html( __( 'No', 'pwddm' ) ) . '</option>
+								<option ' . esc_attr( $selected ) . ' value = "1" >' . esc_html( __( 'Yes', 'pwddm' ) ) . '</option>
 								</select>
-								<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'Give the driver permission to claim orders.', 'lddfw' ) ) . '</small>
+								<small id="emailHelp" class="form-text text-muted">' . esc_html( __( 'Give the driver permission to claim orders.', 'pwddm' ) ) . '</small>
 							</div>
 						</div>';
             // buttons.
@@ -386,22 +365,20 @@ class PWDDM_Driver
             $html .= '<div class="alert alert-danger" role="alert">' . esc_html( __( 'The driver does not belong to you.', 'pwddm' ) ) . '
 							</div>';
         }
-        
         $html .= '</div>
 						</div>
 			</div>
 		</div>';
         return $html;
     }
-    
+
     /**
      * New driver form
      *
      * @since 1.0.0
      * @return array
      */
-    public function pwddm_new_driver_form()
-    {
+    public function pwddm_new_driver_form() {
         $html = '<div class="container">
 			<div class="row">
 				<div class="col-12">
@@ -429,7 +406,7 @@ class PWDDM_Driver
 							<label for="pwddm_password" class="form-label">' . esc_html( __( 'Password', 'pwddm' ) ) . '</label>
 							<input type="password" name="pwddm_password"   class="form-control" id="exampleInputPassword1" placeholder="' . esc_html( __( 'Password', 'pwddm' ) ) . '">
 						</div>';
-        global  $woocommerce ;
+        global $woocommerce;
         $countries_obj = new WC_Countries();
         $countries = $countries_obj->__get( 'countries' );
         $html .= ' <div class="mb-3">
@@ -459,28 +436,24 @@ class PWDDM_Driver
 		</div>';
         return $html;
     }
-    
+
     /**
      * Create New driver
      *
      * @since 1.0.0
      * @return array
      */
-    public function pwddm_edit_driver_service()
-    {
+    public function pwddm_edit_driver_service() {
         $error = '';
         $result = '0';
         // Security check.
-        
         if ( isset( $_POST['pwddm_wpnonce'] ) ) {
             $nonce = sanitize_text_field( wp_unslash( $_POST['pwddm_wpnonce'] ) );
-            
             if ( !wp_verify_nonce( $nonce, 'pwddm-nonce' ) ) {
                 $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a manager on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'pwddm' );
             } else {
                 // Check manager.
                 $manager = wp_get_current_user();
-                
                 if ( !in_array( pwddm_manager_role(), (array) $manager->roles, true ) ) {
                     // No manager.
                     $error = __( 'You are not a manager.', 'pwddm' );
@@ -503,18 +476,15 @@ class PWDDM_Driver
                     $driver_claim = ( isset( $_POST['lddfw_driver_claim'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_claim'] ) ) : '' );
                     $state = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
                     $image = ( isset( $_POST['pwddm_image_input'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_image_input'] ) ) : '' );
-                    
                     if ( '' === $driver_id ) {
                         // No driver.
                         $error = __( 'Driver number is empty.', 'pwddm' );
                     } else {
                         // Check for empty fields.
-                        
                         if ( '' === $email ) {
                             // No email.
                             $error = __( 'The email field is empty.', 'pwddm' );
                         } else {
-                            
                             if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
                                 // Invalid Email.
                                 $error = __( 'The email is invalid.', 'pwddm' );
@@ -522,122 +492,98 @@ class PWDDM_Driver
                                 // Email exist for another user.
                                 $user = get_user_by( 'email', $email );
                                 $user_id = $user->data->ID;
-                                
-                                if ( $user && $user_id !== $driver_id ) {
+                                if ( $user && (string) $user_id !== (string) $driver_id ) {
                                     $error = __( 'Email exist for another user.', 'pwddm' );
                                 } else {
-                                    
-                                    if ( '' === $first_name ) {
-                                        $error = __( 'First name is empty.', 'pwddm' );
+                                    if ( !user_can( $driver_id, 'driver' ) ) {
+                                        $error = __( 'The user is not a driver.', 'pwddm' );
                                     } else {
-                                        
-                                        if ( '' === $last_name ) {
-                                            $error = __( 'Last name is empty.', 'pwddm' );
+                                        if ( '' === $first_name ) {
+                                            $error = __( 'First name is empty.', 'pwddm' );
                                         } else {
-                                            
-                                            if ( '' === $phone ) {
-                                                $error = __( 'Phone is empty.', 'pwddm' );
+                                            if ( '' === $last_name ) {
+                                                $error = __( 'Last name is empty.', 'pwddm' );
                                             } else {
-                                                
-                                                if ( '' === $address_1 ) {
-                                                    $error = __( 'Address 1 is empty.', 'pwddm' );
+                                                if ( '' === $phone ) {
+                                                    $error = __( 'Phone is empty.', 'pwddm' );
                                                 } else {
-                                                    
-                                                    if ( '' === $city ) {
-                                                        $error = __( 'City is empty.', 'pwddm' );
+                                                    if ( '' === $address_1 ) {
+                                                        $error = __( 'Address 1 is empty.', 'pwddm' );
                                                     } else {
-                                                        
-                                                        if ( '' === $country ) {
-                                                            $error = __( 'Country is empty.', 'pwddm' );
+                                                        if ( '' === $city ) {
+                                                            $error = __( 'City is empty.', 'pwddm' );
                                                         } else {
-                                                            // Check manager driver.
-                                                            $driver_manager = get_user_meta( $driver_id, 'pwddm_manager', true );
-                                                            
-                                                            if ( strval( $driver_manager ) !== strval( $manager_id ) ) {
-                                                                $error = __( 'The driver does not belong to you.', 'pwddm' );
+                                                            if ( '' === $country ) {
+                                                                $error = __( 'Country is empty.', 'pwddm' );
                                                             } else {
-                                                                wp_update_user( array(
-                                                                    'ID'         => $driver_id,
-                                                                    'first_name' => $first_name,
-                                                                    'last_name'  => $last_name,
-                                                                    'user_email' => $email,
-                                                                    'nickname'   => $first_name . ' ' . $last_name,
-                                                                ) );
-                                                                update_user_meta( $driver_id, 'billing_first_name', $first_name );
-                                                                update_user_meta( $driver_id, 'billing_last_name', $last_name );
-                                                                update_user_meta( $driver_id, 'billing_company', $company );
-                                                                update_user_meta( $driver_id, 'billing_address_1', $address_1 );
-                                                                update_user_meta( $driver_id, 'billing_address_2', $address_2 );
-                                                                update_user_meta( $driver_id, 'billing_postcode', $postcode );
-                                                                update_user_meta( $driver_id, 'billing_city', $city );
-                                                                update_user_meta( $driver_id, 'billing_state', $state );
-                                                                update_user_meta( $driver_id, 'billing_phone', $phone );
-                                                                update_user_meta( $driver_id, 'billing_country', $country );
-                                                                update_user_meta( $driver_id, 'lddfw_driver_account', $driver_account );
-                                                                update_user_meta( $driver_id, 'lddfw_driver_availability', $driver_availability );
-                                                                update_user_meta( $driver_id, 'lddfw_driver_claim', $driver_claim );
-                                                                if ( '' !== $password ) {
-                                                                    wp_set_password( $password, $driver_id );
+                                                                // Check manager driver.
+                                                                $driver_manager = get_user_meta( $driver_id, 'pwddm_manager', true );
+                                                                if ( strval( $driver_manager ) !== strval( $manager_id ) ) {
+                                                                    $error = __( 'The driver does not belong to you.', 'pwddm' );
+                                                                } else {
+                                                                    wp_update_user( array(
+                                                                        'ID'         => $driver_id,
+                                                                        'first_name' => $first_name,
+                                                                        'last_name'  => $last_name,
+                                                                        'user_email' => $email,
+                                                                        'nickname'   => $first_name . ' ' . $last_name,
+                                                                    ) );
+                                                                    update_user_meta( $driver_id, 'billing_first_name', $first_name );
+                                                                    update_user_meta( $driver_id, 'billing_last_name', $last_name );
+                                                                    update_user_meta( $driver_id, 'billing_company', $company );
+                                                                    update_user_meta( $driver_id, 'billing_address_1', $address_1 );
+                                                                    update_user_meta( $driver_id, 'billing_address_2', $address_2 );
+                                                                    update_user_meta( $driver_id, 'billing_postcode', $postcode );
+                                                                    update_user_meta( $driver_id, 'billing_city', $city );
+                                                                    update_user_meta( $driver_id, 'billing_state', $state );
+                                                                    update_user_meta( $driver_id, 'billing_phone', $phone );
+                                                                    update_user_meta( $driver_id, 'billing_country', $country );
+                                                                    update_user_meta( $driver_id, 'lddfw_driver_account', $driver_account );
+                                                                    update_user_meta( $driver_id, 'lddfw_driver_availability', $driver_availability );
+                                                                    update_user_meta( $driver_id, 'lddfw_driver_claim', $driver_claim );
+                                                                    if ( '' !== $password ) {
+                                                                        wp_set_password( $password, $driver_id );
+                                                                    }
+                                                                    if ( '' !== $image ) {
+                                                                        $image_id = pwddm_add_image_to_media( $image, 'v_driver' );
+                                                                        update_user_meta( $driver_id, 'lddfw_driver_image', $image_id );
+                                                                    }
+                                                                    $result = 1;
+                                                                    $error = __( 'The driver successfully updated.', 'pwddm' );
                                                                 }
-                                                                
-                                                                if ( '' !== $image ) {
-                                                                    $image_id = pwddm_add_image_to_media( $image, 'v_driver' );
-                                                                    update_user_meta( $driver_id, 'lddfw_driver_image', $image_id );
-                                                                }
-                                                                
-                                                                $result = 1;
-                                                                $error = __( 'The driver successfully updated.', 'pwddm' );
                                                             }
-                                                        
                                                         }
-                                                    
                                                     }
-                                                
                                                 }
-                                            
                                             }
-                                        
                                         }
-                                    
                                     }
-                                
                                 }
-                            
                             }
-                        
                         }
-                    
                     }
-                
                 }
-            
             }
-        
         }
-        
         return "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
     }
-    
+
     /**
      * Create New driver
      *
      * @since 1.0.0
      * @return array
      */
-    public function pwddm_create_new_driver_service()
-    {
+    public function pwddm_create_new_driver_service() {
         $error = '';
         $result = '0';
         // Security check.
-        
         if ( isset( $_POST['pwddm_wpnonce'] ) ) {
             $nonce = sanitize_text_field( wp_unslash( $_POST['pwddm_wpnonce'] ) );
-            
             if ( !wp_verify_nonce( $nonce, 'pwddm-nonce' ) ) {
                 $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a manager on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'pwddm' );
             } else {
                 $manager = wp_get_current_user();
-                
                 if ( !in_array( pwddm_manager_role(), (array) $manager->roles, true ) ) {
                     // No manager.
                     $error = __( 'You are not a manager.', 'pwddm' );
@@ -662,17 +608,14 @@ class PWDDM_Driver
                         $country = sanitize_text_field( wp_unslash( $_POST['pwddm_country'] ) );
                     }
                     // Check for empty fields.
-                    
-                    if ( empty($email) ) {
+                    if ( empty( $email ) ) {
                         // No email.
                         $error = __( 'The email field is empty.', 'pwddm' );
                     } else {
-                        
-                        if ( empty($password) ) {
+                        if ( empty( $password ) ) {
                             // No password.
                             $error = __( 'The password field is empty.', 'pwddm' );
                         } else {
-                            
                             if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
                                 // Invalid Email.
                                 $error = __( 'The email is invalid.', 'pwddm' );
@@ -680,32 +623,25 @@ class PWDDM_Driver
                                 // Check if user exists in WordPress database.
                                 $user = get_user_by( 'email', $email );
                                 // Bad email.
-                                
                                 if ( $user ) {
                                     $error = __( 'User is already exist in the system.', 'pwddm' );
                                 } else {
-                                    
-                                    if ( empty($first_name) ) {
+                                    if ( empty( $first_name ) ) {
                                         $error = __( 'First name is empty.', 'pwddm' );
                                     } else {
-                                        
-                                        if ( empty($last_name) ) {
+                                        if ( empty( $last_name ) ) {
                                             $error = __( 'Last name is empty.', 'pwddm' );
                                         } else {
-                                            
-                                            if ( empty($phone) ) {
+                                            if ( empty( $phone ) ) {
                                                 $error = __( 'Phone is empty.', 'pwddm' );
                                             } else {
-                                                
-                                                if ( empty($country) ) {
+                                                if ( empty( $country ) ) {
                                                     $error = __( 'Country is empty.', 'pwddm' );
                                                 } else {
                                                     $username = $email;
                                                     $user_id = username_exists( $username );
-                                                    
                                                     if ( !$user_id && email_exists( $email ) === false ) {
                                                         $user_id = wp_create_user( $username, $password, $email );
-                                                        
                                                         if ( !is_wp_error( $user_id ) ) {
                                                             $user = get_user_by( 'id', $user_id );
                                                             $user->set_role( 'driver' );
@@ -726,44 +662,30 @@ class PWDDM_Driver
                                                         } else {
                                                             $error = __( 'An error occurred creating new driver.', 'pwddm' );
                                                         }
-                                                    
                                                     } else {
                                                         $error = __( 'User is already exist in the system.', 'pwddm' );
                                                     }
-                                                
                                                 }
-                                            
                                             }
-                                        
                                         }
-                                    
                                     }
-                                
                                 }
-                            
                             }
-                        
                         }
-                    
                     }
-                
                 }
-            
             }
-        
         }
-        
         return "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
     }
-    
+
     /**
      *  Get driver address
      *
      * @param int $driver_id The driver ID.
      * @return array
      */
-    public function get_driver_address( $driver_id )
-    {
+    public function get_driver_address( $driver_id ) {
         $user_meta = get_userdata( $driver_id );
         $country = $user_meta->billing_country;
         $city = $user_meta->billing_city;
@@ -782,7 +704,7 @@ class PWDDM_Driver
             'country'  => $country,
             'state'    => $state,
         );
-        return array( lddfw_format_address( 'map_address', $array ), lddfw_format_address( 'address_line', $array ) );
+        return array(lddfw_format_address( 'map_address', $array ), lddfw_format_address( 'address_line', $array ));
     }
 
 }

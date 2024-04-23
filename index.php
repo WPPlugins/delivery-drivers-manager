@@ -38,7 +38,6 @@ if ( 'logout' === $pwddm_screen ) {
 /**
  * Check if user is logged in.
 */
-
 if ( !is_user_logged_in() ) {
     $pwddm_content = $pwddm_screens->pwddm_home();
 } else {
@@ -47,7 +46,6 @@ if ( !is_user_logged_in() ) {
     $pwddm_manager_id = $pwddm_user->ID;
     $pwddm_manager_account = get_user_meta( $pwddm_manager_id, 'pwddm_manager_account', true );
     $pwddm_manager_drivers = get_user_meta( $pwddm_manager_id, 'pwddm_manager_drivers', true );
-    
     if ( !in_array( pwddm_manager_role(), (array) $pwddm_user->roles, true ) || '1' !== $pwddm_manager_account ) {
         // PWDDM_Login::pwddm_logout();
         // User is not a manager.
@@ -73,10 +71,9 @@ if ( !is_user_logged_in() ) {
         $pwddm_manager_assigned_status_name = esc_html( __( 'Driver assigned', 'pwddm' ) );
         $pwddm_out_for_delivery_status_name = esc_html( __( 'Out for delivery', 'pwddm' ) );
         $pwddm_failed_attempt_status_name = esc_html( __( 'Failed delivery', 'pwddm' ) );
-        
         if ( function_exists( 'wc_get_order_statuses' ) ) {
             $result = wc_get_order_statuses();
-            if ( !empty($result) ) {
+            if ( !empty( $result ) ) {
                 foreach ( $result as $key => $status ) {
                     switch ( $key ) {
                         case get_option( 'lddfw_out_for_delivery_status' ):
@@ -98,7 +95,6 @@ if ( !is_user_logged_in() ) {
                 }
             }
         }
-        
         foreach ( $pwddm_array as $row ) {
             switch ( $row->post_status ) {
                 case get_option( 'lddfw_out_for_delivery_status' ):
@@ -140,9 +136,7 @@ if ( !is_user_logged_in() ) {
             $pwddm_content = $pwddm_screens->pwddm_settings_screen( $pwddm_manager_id );
         }
     }
-
 }
-
 /**
  * Register scripts and css files
  */
@@ -150,11 +144,11 @@ wp_register_script(
     'pwddm-jquery-validate',
     plugin_dir_url( __FILE__ ) . 'public/js/jquery.validate.min.js',
     array(
-    'jquery',
-    'jquery-ui-core',
-    'jquery-ui-datepicker',
-    'jquery-ui-sortable'
-),
+        'jquery',
+        'jquery-ui-core',
+        'jquery-ui-datepicker',
+        'jquery-ui-sortable'
+    ),
     PWDDM_VERSION,
     true
 );
@@ -175,7 +169,7 @@ wp_register_script(
 wp_register_script(
     'wc-country-select',
     plugins_url() . '/woocommerce/assets/js/frontend/country-select.min.js',
-    array( 'jquery' ),
+    array('jquery'),
     false
 );
 wp_register_style(
@@ -211,13 +205,13 @@ wp_register_style(
 <html>
 <head>
 <?php 
-echo  '<title>' . esc_js( __( 'manager', 'pwddm' ) ) . '</title>' ;
+echo '<title>' . esc_js( __( 'manager', 'pwddm' ) ) . '</title>';
 ?>
 <meta name="robots" content="noindex" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="icon" href="<?php 
-echo  get_site_icon_url( 32, esc_url( plugin_dir_url( __FILE__ ) . 'public/images/favicon-32x32.png?ver=' . PWDDM_VERSION ) ) ;
+echo get_site_icon_url( 32, esc_url( plugin_dir_url( __FILE__ ) . 'public/images/favicon-32x32.png?ver=' . PWDDM_VERSION ) );
 ?>" >
 <?php 
 wp_print_styles( array(
@@ -226,7 +220,6 @@ wp_print_styles( array(
     'pwddm-public',
     'pwddm-jquery-ui'
 ) );
-
 if ( is_rtl() === true ) {
     wp_register_style(
         'pwddm-public-rtl',
@@ -235,11 +228,10 @@ if ( is_rtl() === true ) {
         PWDDM_VERSION,
         'all'
     );
-    wp_print_styles( array( 'pwddm-public-rtl' ) );
+    wp_print_styles( array('pwddm-public-rtl') );
 }
-
-wp_print_scripts( array( 'pwddm-jquery-validate' ) );
-echo  '<script>
+wp_print_scripts( array('pwddm-jquery-validate') );
+echo '<script>
 	var pwddm_manager_id = "' . esc_js( $pwddm_manager_id ) . '";
 	var pwddm_ajax_url = "' . esc_url( admin_url( 'admin-ajax.php' ) ) . '";
 	var pwddm_confirm_text = "' . esc_js( __( 'Are you sure?', 'pwddm' ) ) . '";
@@ -248,23 +240,21 @@ echo  '<script>
 	var pwddm_hours_text = "' . esc_js( __( 'hours', 'pwddm' ) ) . '";
 	var pwddm_mins_text = "' . esc_js( __( 'mins', 'pwddm' ) ) . '";
 	var pwddm_dates = "' . esc_js( $pwddm_dates ) . '";
-</script>' ;
+</script>';
 ?>
 
 
 </head>
 <body>
 	<div id="pwddm_page" class="<?php 
-echo  $pwddm_screen ;
+echo $pwddm_screen;
 ?>" >
 	<?php 
-
 if ( 'routes' === $pwddm_screen && 1 === $pwddm_user_is_manager ) {
-    echo  $pwddm_screens->pwddm_routes_screen( $pwddm_manager_id ) ;
+    echo $pwddm_screens->pwddm_routes_screen( $pwddm_manager_id );
 } else {
-    echo  $pwddm_content ;
+    echo $pwddm_content;
 }
-
 ?>
 	</div>
 <?php 
