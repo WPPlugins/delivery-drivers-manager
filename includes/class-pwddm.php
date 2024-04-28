@@ -96,6 +96,11 @@ if ( !class_exists( 'PWDDM' ) ) {
          */
         private function load_dependencies() {
             /**
+             * The functions file.
+             * core plugin.
+             */
+            include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/functions.php';
+            /**
              * The class responsible for orchestrating the actions and filters of the
              * core plugin.
              */

@@ -16,7 +16,7 @@
  * Plugin Name:       Delivery Drivers Manager
  * Plugin URI:        https://powerfulwp.com/delivery-drivers-manager/
  * Description:       Let your stuff manage delivery drivers<span>, assign drivers to orders, routes, reports, commission, and more!
- * Version:           1.2.0
+ * Version:           1.2.1
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -89,7 +89,7 @@ if ( !function_exists( 'pwddm_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'PWDDM_VERSION', '1.2.0' );
+    define( 'PWDDM_VERSION', '1.2.1' );
     /**
      * Define delivery driver page id.
      */
@@ -385,11 +385,6 @@ if ( !function_exists( 'pwddm_activate' ) ) {
     }
 
 }
-/**
- * The functions file.
- * core plugin.
- */
-require_once plugin_dir_path( __FILE__ ) . 'includes/functions.php';
 // Include the internationalization class to handle text domain loading.
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-pwddm-i18n.php';
 /**
