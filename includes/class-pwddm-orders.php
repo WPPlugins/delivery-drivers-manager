@@ -262,137 +262,6 @@ class PWDDM_Orders {
     }
 
     /**
-     * Assign to driver count query.
-     *
-     * @since 1.0.0
-     * @param int    $manager_id manager user id.
-     * @param int    $status order status.
-     * @param string $screen current screen.
-     * @return object
-     */
-    public function pwddm_orders_query( $manager_id, $status, $screen = null ) {
-        $posts_per_page = 20;
-        $paged = 1;
-        $sort_array = array(
-            'sort_meta_not_exist'      => 'ASC',
-            'sort_city_meta_not_exist' => 'ASC',
-        );
-        $relation_array = array(
-            'relation' => 'or',
-            array(
-                'sort_city_meta_not_exist' => array(
-                    'key'     => '_shipping_city',
-                    'compare' => 'NOT EXISTS',
-                ),
-            ),
-            array(
-                'sort_city_meta_exist' => array(
-                    'key'     => '_shipping_city',
-                    'compare' => 'EXISTS',
-                ),
-            ),
-            array(
-                'sort_meta_exist' => array(
-                    'key'     => 'lddfw_order_sort',
-                    'compare' => 'EXISTS',
-                    'type'    => 'NUMERIC',
-                ),
-            ),
-            array(
-                'sort_meta_not_exist' => array(
-                    'key'     => 'lddfw_order_sort',
-                    'compare' => 'NOT EXISTS',
-                    'type'    => 'NUMERIC',
-                ),
-            ),
-        );
-        if ( 'claim_orders' === $screen ) {
-            $sort_array = array();
-            $relation_array = array();
-            $array = array(array(
-                'relation' => 'or',
-                array(
-                    'key'     => 'pwddm_managerid',
-                    'value'   => '-1',
-                    'compare' => '=',
-                ),
-                array(
-                    'key'     => 'pwddm_managerid',
-                    'value'   => '',
-                    'compare' => '=',
-                ),
-                array(
-                    'key'     => 'pwddm_managerid',
-                    'compare' => 'NOT EXISTS',
-                ),
-            ));
-        } elseif ( 'delivered' === $screen ) {
-            global $pwddm_dates, $pwddm_page;
-            $posts_per_page = 20;
-            $paged = $pwddm_page;
-            if ( '' === $pwddm_dates ) {
-                $from_date = date_i18n( 'Y-m-d' );
-                $to_date = date_i18n( 'Y-m-d' );
-            } else {
-                $pwddm_dates_array = explode( ',', $pwddm_dates );
-                if ( 1 < count( $pwddm_dates_array ) ) {
-                    if ( $pwddm_dates_array[0] === $pwddm_dates_array[1] ) {
-                        $from_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[0] ) );
-                        $to_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[0] ) );
-                    } else {
-                        $from_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[0] ) );
-                        $to_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[1] ) );
-                    }
-                } else {
-                    $from_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[0] ) );
-                    $to_date = date_i18n( 'Y-m-d', strtotime( $pwddm_dates_array[0] ) );
-                }
-            }
-            $array = array(
-                'relation' => 'and',
-                array(
-                    'key'     => 'pwddm_managerid',
-                    'value'   => $manager_id,
-                    'compare' => '=',
-                ),
-                array(
-                    'key'     => 'pwddm_delivered_date',
-                    'value'   => $from_date,
-                    'compare' => '>=',
-                    'type'    => 'DATE',
-                ),
-                array(
-                    'key'     => 'pwddm_delivered_date',
-                    'value'   => $to_date,
-                    'compare' => '<=',
-                    'type'    => 'DATE',
-                ),
-            );
-        } else {
-            $array = array(
-                'key'     => pwddm_manager_role(),
-                'value'   => $manager_id,
-                'compare' => '=',
-            );
-        }
-        $params = array(
-            'limit'      => $posts_per_page,
-            'page'       => $paged,
-            'status'     => $status,
-            'type'       => 'shop_order',
-            'return'     => 'ids',
-            'meta_query' => array(
-                'relation' => 'AND',
-                $relation_array,
-                $array,
-            ),
-            'orderby'    => $sort_array,
-        );
-        $result = wc_get_orders( $params );
-        return $result;
-    }
-
-    /**
      * Orders_form_post
      *
      * @since 1.0.0
@@ -690,10 +559,17 @@ class PWDDM_Orders {
             $filter_array,
             $no_driver_array,
         );
-        $orders = wc_get_orders( $params );
+        if ( pwddm_is_hpos_enabled() ) {
+            $orders = wc_get_orders( $params );
+            $orders_array = $orders->orders;
+        } else {
+            $orders = new WP_Query($params);
+            $orders_array = array_map( function ( $order ) {
+                return $order->ID;
+            }, $orders->posts );
+        }
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
-        $orders_array = $orders->orders;
         $html .= '
 			</div>
 
@@ -828,7 +704,6 @@ class PWDDM_Orders {
                     $counter++;
                 }
             }
-            // end while
             $html .= '</table></div></form>';
             if ( !empty( $pagination ) ) {
                 $html .= '<div class="pagination text-sm-center"><nav aria-label="Page navigation" style="width:100%"><ul class="pagination justify-content-center">';
