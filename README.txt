@@ -5,7 +5,7 @@ Tags: delivery, delivery manager, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.6
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,10 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 = 1.2.2
 * Fix: orders queries.
 * Fix: Removed the pwddm_orders_query function.
+
+= 1.2.3
+* Tweak: Freemius SDK 
+* Fix: security fix.
 
 == Upgrade Notice ==
 

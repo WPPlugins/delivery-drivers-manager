@@ -125,17 +125,14 @@ class pwddm_Admin {
         /**
          * Security check.
          */
-        if ( isset( $_POST['pwddm_wpnonce'] ) ) {
-            $nonce = sanitize_text_field( wp_unslash( $_POST['pwddm_wpnonce'] ) );
-            if ( !wp_verify_nonce( $nonce, 'pwddm-nonce' ) ) {
-                $error = esc_js( __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'pwddm' ) );
-                if ( 'json' === $pwddm_data_type ) {
-                    echo "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
-                } else {
-                    echo '<div class=\'alert alert-danger alert-dismissible fade show\'>' . $error . '<button type=\'button\' class=\'close\' data-dismiss=\'alert\' aria-label=\'Close\'><span aria-hidden=\'true\'>&times;</span></button></div>';
-                }
-                exit;
+        if ( !isset( $_POST['pwddm_wpnonce'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pwddm_wpnonce'] ) ), 'pwddm-nonce' ) ) {
+            $error = esc_js( __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'pwddm' ) );
+            if ( 'json' === $pwddm_data_type ) {
+                echo "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
+            } else {
+                echo '<div class=\'alert alert-danger alert-dismissible fade show\'>' . $error . '<button type=\'button\' class=\'close\' data-dismiss=\'alert\' aria-label=\'Close\'><span aria-hidden=\'true\'>&times;</span></button></div>';
             }
+            exit;
         }
         /* Update order */
         if ( 'pwddm_update_order' === $pwddm_service ) {
@@ -502,11 +499,12 @@ class pwddm_Admin {
             return false;
         }
         $nonce_key = 'pwddm_nonce_user';
-        if ( isset( $_REQUEST[$nonce_key] ) ) {
-            $retrieved_nonce = sanitize_text_field( wp_unslash( $_REQUEST[$nonce_key] ) );
-            if ( !wp_verify_nonce( $retrieved_nonce, basename( __FILE__ ) ) ) {
-                die( 'Failed security check' );
-            }
+        if ( !isset( $_REQUEST[$nonce_key] ) ) {
+            die( 'Failed security check' );
+        }
+        $retrieved_nonce = sanitize_text_field( wp_unslash( $_REQUEST[$nonce_key] ) );
+        if ( !wp_verify_nonce( $retrieved_nonce, basename( __FILE__ ) ) ) {
+            die( 'Failed security check' );
         }
         $user_meta = get_userdata( $user_id );
         $user_roles = $user_meta->roles;
