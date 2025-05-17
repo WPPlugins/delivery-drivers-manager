@@ -694,7 +694,7 @@ class PWDDM_Orders {
 						<label class="custom-control-label" for="pwddm_order_id_' . $counter . '"></label>
 					</div>
 				</th>
-				<td><a href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order->get_order_number() ) . '</a></td>
+				<td><a target="_blank" href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order->get_order_number() ) . '</a></td>
 				<td>' . esc_html( $order_date ) . '</td>
 				<td>' . $billing_first_name . ' ' . $billing_last_name . '</td>
 				<td>' . $shipping_address . '</td>

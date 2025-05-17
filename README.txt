@@ -4,8 +4,8 @@ Donate link: https://powerfulwp.com
 Tags: delivery, delivery manager, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 6.6
-Stable tag: 1.2.3
+Tested up to: 6.8
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,13 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 = 1.2.3
 * Tweak: Freemius SDK 
 * Fix: security fix.
+
+=1.2.4
+* Tweak: Freemius SDK. 
+* Fix: Page template priority
+* Fix: Proof of delivery images preview.
+* Add: Shipping full name to the route screen.
+
 
 == Upgrade Notice ==
 

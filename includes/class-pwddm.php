@@ -263,7 +263,13 @@ if ( !class_exists( 'PWDDM' ) ) {
         private function define_public_hooks() {
             $plugin_public = new PWDDM_Public($this->get_plugin_name(), $this->get_version());
             // manager page.
-            $this->loader->add_filter( 'page_template', $plugin_public, 'pwddm_page_template' );
+            $this->loader->add_action(
+                'template_redirect',
+                $plugin_public,
+                'pwddm_page_template_redirect',
+                1
+            );
+            //$this->loader->add_filter( 'page_template', $plugin_public, 'pwddm_page_template' );
             // Scripts.
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );

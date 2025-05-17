@@ -45,7 +45,6 @@ if ( !is_user_logged_in() ) {
     $pwddm_user = wp_get_current_user();
     $pwddm_manager_id = $pwddm_user->ID;
     $pwddm_manager_account = get_user_meta( $pwddm_manager_id, 'pwddm_manager_account', true );
-    $pwddm_manager_drivers = get_user_meta( $pwddm_manager_id, 'pwddm_manager_drivers', true );
     if ( !in_array( pwddm_manager_role(), (array) $pwddm_user->roles, true ) || '1' !== $pwddm_manager_account ) {
         // PWDDM_Login::pwddm_logout();
         // User is not a manager.
@@ -56,61 +55,6 @@ if ( !is_user_logged_in() ) {
          */
         // Set global variables.
         $pwddm_user_is_manager = 1;
-        $pwddm_manager_name = $pwddm_user->display_name;
-        // Get the number of orders in each status.
-        $pwddm_orders = new PWDDM_Orders();
-        $pwddm_array = $pwddm_orders->pwddm_orders_count_query( $pwddm_manager_id );
-        $pwddm_out_for_delivery_counter = 0;
-        $pwddm_failed_attempt_counter = 0;
-        $pwddm_delivered_counter = 0;
-        $pwddm_assign_to_driver_counter = 0;
-        $pwddm_claim_orders_counter = 0;
-        /**
-         * Set current status names
-         */
-        $pwddm_manager_assigned_status_name = esc_html( __( 'Driver assigned', 'pwddm' ) );
-        $pwddm_out_for_delivery_status_name = esc_html( __( 'Out for delivery', 'pwddm' ) );
-        $pwddm_failed_attempt_status_name = esc_html( __( 'Failed delivery', 'pwddm' ) );
-        if ( function_exists( 'wc_get_order_statuses' ) ) {
-            $result = wc_get_order_statuses();
-            if ( !empty( $result ) ) {
-                foreach ( $result as $key => $status ) {
-                    switch ( $key ) {
-                        case get_option( 'lddfw_out_for_delivery_status' ):
-                            if ( $status !== $pwddm_out_for_delivery_status_name ) {
-                                $pwddm_out_for_delivery_status_name = $status;
-                            }
-                            break;
-                        case get_option( 'lddfw_failed_attempt_status' ):
-                            if ( $status !== esc_html( __( 'Failed Delivery Attempt', 'pwddm' ) ) ) {
-                                $pwddm_failed_attempt_status_name = $status;
-                            }
-                            break;
-                        case get_option( 'lddfw_driver_assigned_status' ):
-                            if ( $status !== $pwddm_manager_assigned_status_name ) {
-                                $pwddm_manager_assigned_status_name = $status;
-                            }
-                            break;
-                    }
-                }
-            }
-        }
-        foreach ( $pwddm_array as $row ) {
-            switch ( $row->post_status ) {
-                case get_option( 'lddfw_out_for_delivery_status' ):
-                    $pwddm_out_for_delivery_counter = $row->orders;
-                    break;
-                case get_option( 'lddfw_failed_attempt_status' ):
-                    $pwddm_failed_attempt_counter = $row->orders;
-                    break;
-                case get_option( 'lddfw_delivered_status' ):
-                    $pwddm_delivered_counter = $row->orders;
-                    break;
-                case get_option( 'lddfw_driver_assigned_status' ):
-                    $pwddm_assign_to_driver_counter = $row->orders;
-                    break;
-            }
-        }
         /**
          * Manager screens.
          */
