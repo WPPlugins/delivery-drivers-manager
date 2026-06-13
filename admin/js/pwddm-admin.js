@@ -218,6 +218,69 @@ jQuery(document).ready(
             }
         );
 
+        var pwddmZoneIndex = $("#pwddm_manager_zones_rows .pwddm-manager-zone-row").length;
+        $("#pwddm_add_manager_zone").click(
+            function() {
+                var template = $("#pwddm_manager_zone_row_template").html();
+                if (!template) {
+                    return false;
+                }
+                template = template.replace(/__INDEX__/g, pwddmZoneIndex);
+                $("#pwddm_manager_zones_rows").append(template);
+                pwddmZoneIndex++;
+                return false;
+            }
+        );
+
+        $(document).on(
+            "click",
+            ".pwddm-remove-zone-row",
+            function() {
+                var rows = $("#pwddm_manager_zones_rows .pwddm-manager-zone-row");
+                if (rows.length <= 1) {
+                    rows.find("input").val("");
+                    return false;
+                }
+                $(this).closest(".pwddm-manager-zone-row").remove();
+                return false;
+            }
+        );
+
+        function pwddmToggleBulkManagerSelect($selector) {
+            var objId = $selector.attr("id") === "bulk-action-selector-bottom" ? "pwddm_action2" : "pwddm_action";
+            var $managerSelect = $("#pwddm_managerid_" + objId);
+
+            if ($selector.val() === "pwddm_assign_manager") {
+                if ($managerSelect.length) {
+                    $managerSelect.show();
+                } else {
+                    $.post(
+                        pwddm_ajax.ajaxurl,
+                        {
+                            action: "pwddm_ajax",
+                            pwddm_service: "pwddm_get_managers_list",
+                            pwddm_obj_id: objId,
+                            pwddm_wpnonce: pwddm_nonce.nonce
+                        },
+                        function(data) {
+                            $(data).insertAfter($selector);
+                            $("#pwddm_managerid_" + objId).show();
+                        }
+                    );
+                }
+            } else {
+                $managerSelect.hide();
+            }
+        }
+
+        $(document).on(
+            "change",
+            "#bulk-action-selector-top, #bulk-action-selector-bottom",
+            function() {
+                pwddmToggleBulkManagerSelect($(this));
+            }
+        );
+
     }
 );
 

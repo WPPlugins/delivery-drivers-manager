@@ -147,6 +147,10 @@ if ( !class_exists( 'PWDDM' ) ) {
              */
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-driver.php';
             /**
+             * Auto-assign orders to managers.
+             */
+            include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-auto-assign.php';
+            /**
              * The file responsible for the drivers
              */
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-pwddm-reports.php';
@@ -176,6 +180,8 @@ if ( !class_exists( 'PWDDM' ) ) {
          */
         private function define_admin_hooks() {
             $plugin_admin = new PWDDM_Admin($this->get_plugin_name(), $this->get_version());
+            $pwddm_metabox = new PWDDM_MetaBoxes();
+            $auto_assign = new PWDDM_Auto_Assign();
             /**
              * Scripts.
              */
@@ -250,6 +256,78 @@ if ( !class_exists( 'PWDDM' ) ) {
                 $plugin_admin,
                 'pwddm_admin_menu',
                 99
+            );
+            /**
+             * Order manager assignment meta box.
+             */
+            $this->loader->add_action( 'add_meta_boxes', $pwddm_metabox, 'add_metaboxes' );
+            $this->loader->add_action(
+                'woocommerce_process_shop_order_meta',
+                $pwddm_metabox,
+                'save_manager_metabox',
+                100,
+                1
+            );
+            /**
+             * Bulk assign orders to managers.
+             */
+            $this->loader->add_filter( 'bulk_actions-edit-shop_order', $plugin_admin, 'pwddm_register_bulk_actions' );
+            $this->loader->add_filter( 'bulk_actions-woocommerce_page_wc-orders', $plugin_admin, 'pwddm_register_bulk_actions' );
+            $this->loader->add_filter(
+                'handle_bulk_actions-edit-shop_order',
+                $plugin_admin,
+                'pwddm_handle_bulk_assign_manager',
+                10,
+                3
+            );
+            $this->loader->add_filter(
+                'handle_bulk_actions-woocommerce_page_wc-orders',
+                $plugin_admin,
+                'pwddm_handle_bulk_assign_manager',
+                10,
+                3
+            );
+            /**
+             * Orders list delivery manager column.
+             */
+            if ( pwddm_is_hpos_enabled() ) {
+                $this->loader->add_action(
+                    'woocommerce_shop_order_list_table_custom_column',
+                    $plugin_admin,
+                    'pwddm_orders_list_column',
+                    20,
+                    2
+                );
+                $this->loader->add_filter(
+                    'woocommerce_shop_order_list_table_columns',
+                    $plugin_admin,
+                    'pwddm_orders_list_columns_order',
+                    20
+                );
+            } else {
+                $this->loader->add_action(
+                    'manage_shop_order_posts_custom_column',
+                    $plugin_admin,
+                    'pwddm_orders_list_column',
+                    20,
+                    2
+                );
+                $this->loader->add_filter(
+                    'manage_edit-shop_order_columns',
+                    $plugin_admin,
+                    'pwddm_orders_list_columns_order',
+                    20
+                );
+            }
+            /**
+             * Auto-assign manager on order status change.
+             */
+            $this->loader->add_action(
+                'woocommerce_order_status_changed',
+                $auto_assign,
+                'maybe_assign_manager',
+                20,
+                4
             );
         }
 

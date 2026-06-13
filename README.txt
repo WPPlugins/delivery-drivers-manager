@@ -5,7 +5,7 @@ Tags: delivery, delivery manager, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.8
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,12 +162,20 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 * Tweak: Freemius SDK 
 * Fix: security fix.
 
-=1.2.4
-* Tweak: Freemius SDK. 
-* Fix: Page template priority
+= 1.2.4 =
+* Tweak: Freemius SDK.
+* Fix: Page template priority.
 * Fix: Proof of delivery images preview.
 * Add: Shipping full name to the route screen.
 
+= 1.2.5 =
+* Add: Assign delivery managers to orders from the WooCommerce order edit screen.
+* Add: Bulk assign and unassign delivery managers from the orders list with a manager dropdown (same workflow as driver assignment).
+* Add: Delivery Manager column on the WooCommerce orders list.
+* Add: Order Assignment settings tab with manager visibility mode and auto-assignment rules (zone, round-robin, workload).
+* Add: Delivery zone fields on manager user profiles for zone-based auto-assignment.
+* Add: Auto-assign orders to managers when an order reaches a configured status.
+* Tweak: Manager panel order visibility supports assigned-only or assigned-and-driver-based modes.
 
 == Upgrade Notice ==
 

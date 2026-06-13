@@ -65,9 +65,12 @@ class PWDDM_Order {
             if ( !wp_verify_nonce( $nonce, 'pwddm-nonce' ) ) {
                 $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'pwddm' );
             } else {
+                $order = wc_get_order( $order_id );
+                if ( !$order || !pwddm_manager_can_view_order( $order, $manager_id ) ) {
+                    wp_die( esc_html__( 'You don\'t have access to this order.', 'pwddm' ) );
+                }
                 $pwddm_action = ( isset( $_POST['pwddm_action'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_action'] ) ) : '' );
                 if ( '' != $pwddm_action ) {
-                    $order = wc_get_order( $order_id );
                     // Update order Status.
                     if ( 'mark_driver_assigned' === $pwddm_action ) {
                         $order->update_status( get_option( 'lddfw_driver_assigned_status' ), __( 'Order status has been changed by manager.', 'pwddm' ) );
@@ -209,12 +212,8 @@ class PWDDM_Order {
         $user = get_userdata( $pwddm_driverid );
         $pwddm_driver_name = ( !empty( $user ) ? $user->display_name : '' );
         $pwddm_driver_note = $order->get_meta( 'lddfw_driver_note' );
-        $driver_manager_id = '';
-        if ( '' != $pwddm_driverid && '-1' != $pwddm_driverid ) {
-            $driver_manager_id = get_user_meta( $pwddm_driverid, 'pwddm_manager', true );
-        }
         $pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
-        if ( '' === $pwddm_driverid || '-1' === $pwddm_driverid || (('0' === $pwddm_manager_drivers || '' === $pwddm_manager_drivers) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id ))) ) {
+        if ( pwddm_manager_can_view_order( $order, $manager_id, $pwddm_manager_drivers ) ) {
             $html .= '
 	<div class="container" id="pwddm_order">
 		<div class="row">

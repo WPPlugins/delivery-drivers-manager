@@ -541,6 +541,14 @@ class PWDDM_Orders {
                 ),
             );
         }
+        $manager_array = array();
+        if ( 'assigned_only' === pwddm_get_order_visibility_mode() ) {
+            $manager_array = array(
+                'key'     => 'pwddm_managerid',
+                'value'   => strval( $manager_id ),
+                'compare' => '=',
+            );
+        }
         $params = array(
             'posts_per_page' => $orders_per_page,
             'post_status'    => $status_array,
@@ -558,6 +566,7 @@ class PWDDM_Orders {
             $driver_array,
             $filter_array,
             $no_driver_array,
+            $manager_array,
         );
         if ( pwddm_is_hpos_enabled() ) {
             $orders = wc_get_orders( $params );
@@ -681,12 +690,10 @@ class PWDDM_Orders {
                 $order_driverid = $order->get_meta( 'lddfw_driverid' );
                 $driver = get_userdata( $order_driverid );
                 $driver_name = ( !empty( $driver ) ? $driver->display_name : '' );
-                $driver_manager_id = '';
-                if ( '' !== $order_driverid && '-1' !== $order_driverid ) {
-                    $driver_manager_id = get_user_meta( $order_driverid, 'pwddm_manager', true );
+                if ( !pwddm_manager_can_view_order( $order, $manager_id, $pwddm_manager_drivers ) ) {
+                    continue;
                 }
-                if ( '' === $order_driverid || '-1' === $order_driverid || (('0' === $pwddm_manager_drivers || '' === $pwddm_manager_drivers) && '' === strval( $driver_manager_id ) || '2' === $pwddm_manager_drivers && strval( $driver_manager_id ) === strval( $manager_id ) || '1' === $pwddm_manager_drivers && (strval( $driver_manager_id ) === strval( $manager_id ) || '' === strval( $driver_manager_id ))) ) {
-                    $html .= '
+                $html .= '
 				<tr>
 				<th scope="row">
 					<div class="custom-control custom-checkbox">
@@ -701,8 +708,7 @@ class PWDDM_Orders {
 				<td>' . esc_html( $order_status_name ) . '</td>
 				<td>' . $driver_name . '</td>
 			  </tr>';
-                    $counter++;
-                }
+                $counter++;
             }
             $html .= '</table></div></form>';
             if ( !empty( $pagination ) ) {

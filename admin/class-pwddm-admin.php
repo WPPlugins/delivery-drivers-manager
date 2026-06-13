@@ -134,6 +134,13 @@ class pwddm_Admin {
             }
             exit;
         }
+        if ( 'pwddm_get_managers_list' === $pwddm_service ) {
+            if ( !current_user_can( 'manage_woocommerce' ) ) {
+                exit;
+            }
+            echo pwddm_manager_bulk_selectbox( '', $pwddm_obj_id );
+            exit;
+        }
         /* Update order */
         if ( 'pwddm_update_order' === $pwddm_service ) {
             $pwddm_orders_status = ( isset( $_POST['pwddm_orders_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_orders_status'] ) ) : '' );
@@ -300,6 +307,11 @@ class pwddm_Admin {
         $tab = ( isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : '' );
         register_setting( 'pwddm', 'pwddm_manager_page' );
         register_setting( 'pwddm-branding', 'pwddm_branding_logo' );
+        register_setting( 'pwddm-order-assignment', 'pwddm_order_visibility_mode' );
+        register_setting( 'pwddm-order-assignment', 'pwddm_auto_assign_enabled' );
+        register_setting( 'pwddm-order-assignment', 'pwddm_auto_assign_method' );
+        register_setting( 'pwddm-order-assignment', 'pwddm_auto_assign_trigger_status' );
+        register_setting( 'pwddm-order-assignment', 'pwddm_auto_assign_fallback' );
         // Admin notices.
         add_action( 'admin_notices', array($this, 'pwddm_admin_notices') );
         if ( '' === $tab ) {
@@ -382,6 +394,55 @@ class pwddm_Admin {
                 array($this, 'pwddm_branding_button_background'),
                 'pwddm-branding',
                 'pwddm_branding'
+            );
+        }
+        if ( 'pwddm-order-assignment' === $tab ) {
+            add_settings_section(
+                'pwddm_order_visibility_section',
+                __( 'Order visibility', 'pwddm' ),
+                '',
+                'pwddm-order-assignment'
+            );
+            add_settings_field(
+                'pwddm_order_visibility_mode',
+                __( 'Manager order visibility', 'pwddm' ),
+                array($this, 'pwddm_order_visibility_mode_field'),
+                'pwddm-order-assignment',
+                'pwddm_order_visibility_section'
+            );
+            add_settings_section(
+                'pwddm_auto_assign_section',
+                __( 'Auto-assignment', 'pwddm' ),
+                '',
+                'pwddm-order-assignment'
+            );
+            add_settings_field(
+                'pwddm_auto_assign_enabled',
+                __( 'Enable auto-assignment', 'pwddm' ),
+                array($this, 'pwddm_auto_assign_enabled_field'),
+                'pwddm-order-assignment',
+                'pwddm_auto_assign_section'
+            );
+            add_settings_field(
+                'pwddm_auto_assign_method',
+                __( 'Auto-assignment method', 'pwddm' ),
+                array($this, 'pwddm_auto_assign_method_field'),
+                'pwddm-order-assignment',
+                'pwddm_auto_assign_section'
+            );
+            add_settings_field(
+                'pwddm_auto_assign_trigger_status',
+                __( 'Trigger status', 'pwddm' ),
+                array($this, 'pwddm_auto_assign_trigger_status_field'),
+                'pwddm-order-assignment',
+                'pwddm_auto_assign_section'
+            );
+            add_settings_field(
+                'pwddm_auto_assign_fallback',
+                __( 'Fallback method', 'pwddm' ),
+                array($this, 'pwddm_auto_assign_fallback_field'),
+                'pwddm-order-assignment',
+                'pwddm_auto_assign_section'
             );
         }
     }
@@ -514,6 +575,26 @@ class pwddm_Admin {
             update_user_meta( $user_id, 'pwddm_manager_account', $pwddm_manager_account );
             $pwddm_manager_drivers = ( isset( $_POST['pwddm_manager_drivers'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_manager_drivers'] ) ) : '' );
             update_user_meta( $user_id, 'pwddm_manager_drivers', $pwddm_manager_drivers );
+            $zones = array();
+            if ( isset( $_POST['pwddm_manager_zones'] ) && is_array( $_POST['pwddm_manager_zones'] ) ) {
+                foreach ( wp_unslash( $_POST['pwddm_manager_zones'] ) as $zone ) {
+                    if ( !is_array( $zone ) ) {
+                        continue;
+                    }
+                    $city = ( isset( $zone['city'] ) ? sanitize_text_field( $zone['city'] ) : '' );
+                    $state = ( isset( $zone['state'] ) ? sanitize_text_field( $zone['state'] ) : '' );
+                    $zip_prefix = ( isset( $zone['zip_prefix'] ) ? sanitize_text_field( $zone['zip_prefix'] ) : '' );
+                    if ( '' === $city && '' === $state && '' === $zip_prefix ) {
+                        continue;
+                    }
+                    $zones[] = array(
+                        'city'       => $city,
+                        'state'      => $state,
+                        'zip_prefix' => $zip_prefix,
+                    );
+                }
+            }
+            update_user_meta( $user_id, 'pwddm_manager_zones', wp_json_encode( $zones ) );
         }
         // Update driver manager.
         if ( in_array( 'driver', (array) $user_roles, true ) ) {
@@ -567,6 +648,14 @@ class pwddm_Admin {
 		<?php 
         if ( in_array( pwddm_manager_role(), (array) $user->roles, true ) ) {
             $pwddm_manager_drivers = get_user_meta( $user->ID, 'pwddm_manager_drivers', true );
+            $manager_zones = pwddm_get_manager_zones( $user->ID );
+            if ( empty( $manager_zones ) ) {
+                $manager_zones = array(array(
+                    'city'       => '',
+                    'state'      => '',
+                    'zip_prefix' => '',
+                ));
+            }
             ?>
 		<h3><?php 
             echo esc_html( __( 'Delivery Drivers Manager', 'pwddm' ) );
@@ -610,6 +699,73 @@ class pwddm_Admin {
 						<p class="pwddm_description"><?php 
             echo esc_html( __( 'Allow delivery manager to work with drivers.', 'pwddm' ) );
             ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th><label><?php 
+            echo esc_html( __( 'Delivery zones', 'pwddm' ) );
+            ?></label></th>
+					<td>
+						<table class="widefat pwddm-manager-zones-table" id="pwddm_manager_zones_table">
+							<thead>
+								<tr>
+									<th><?php 
+            echo esc_html( __( 'City', 'pwddm' ) );
+            ?></th>
+									<th><?php 
+            echo esc_html( __( 'State/Province', 'pwddm' ) );
+            ?></th>
+									<th><?php 
+            echo esc_html( __( 'Zip prefix', 'pwddm' ) );
+            ?></th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody id="pwddm_manager_zones_rows">
+								<?php 
+            foreach ( $manager_zones as $index => $zone ) {
+                ?>
+									<tr class="pwddm-manager-zone-row">
+										<td><input type="text" class="regular-text" name="pwddm_manager_zones[<?php 
+                echo esc_attr( $index );
+                ?>][city]" value="<?php 
+                echo esc_attr( ( isset( $zone['city'] ) ? $zone['city'] : '' ) );
+                ?>" /></td>
+										<td><input type="text" class="regular-text" name="pwddm_manager_zones[<?php 
+                echo esc_attr( $index );
+                ?>][state]" value="<?php 
+                echo esc_attr( ( isset( $zone['state'] ) ? $zone['state'] : '' ) );
+                ?>" /></td>
+										<td><input type="text" class="regular-text" name="pwddm_manager_zones[<?php 
+                echo esc_attr( $index );
+                ?>][zip_prefix]" value="<?php 
+                echo esc_attr( ( isset( $zone['zip_prefix'] ) ? $zone['zip_prefix'] : '' ) );
+                ?>" /></td>
+										<td><button type="button" class="button pwddm-remove-zone-row"><?php 
+                echo esc_html( __( 'Remove', 'pwddm' ) );
+                ?></button></td>
+									</tr>
+								<?php 
+            }
+            ?>
+							</tbody>
+						</table>
+						<p><button type="button" class="button" id="pwddm_add_manager_zone"><?php 
+            echo esc_html( __( 'Add zone', 'pwddm' ) );
+            ?></button></p>
+						<p class="pwddm_description"><?php 
+            echo esc_html( __( 'Define geographic areas for zone-based auto-assignment. Leave fields empty to match any value in that column.', 'pwddm' ) );
+            ?></p>
+						<script type="text/template" id="pwddm_manager_zone_row_template">
+							<tr class="pwddm-manager-zone-row">
+								<td><input type="text" class="regular-text" name="pwddm_manager_zones[__INDEX__][city]" value="" /></td>
+								<td><input type="text" class="regular-text" name="pwddm_manager_zones[__INDEX__][state]" value="" /></td>
+								<td><input type="text" class="regular-text" name="pwddm_manager_zones[__INDEX__][zip_prefix]" value="" /></td>
+								<td><button type="button" class="button pwddm-remove-zone-row"><?php 
+            echo esc_html( __( 'Remove', 'pwddm' ) );
+            ?></button></td>
+							</tr>
+						</script>
 					</td>
 				</tr>
 			</table>
@@ -684,6 +840,27 @@ class pwddm_Admin {
           			<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'pwddm' ) ) . '</p>
 		 		  </div>';
         }
+        if ( isset( $_GET['pwddm_bulk_assigned'] ) && current_user_can( 'manage_woocommerce' ) ) {
+            $assigned = absint( wp_unslash( $_GET['pwddm_bulk_assigned'] ) );
+            $message = ( isset( $_GET['pwddm_bulk_unassigned'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['pwddm_bulk_unassigned'] ) ) ? sprintf( _n(
+                'Manager unassigned from %d order.',
+                'Manager unassigned from %d orders.',
+                $assigned,
+                'pwddm'
+            ), $assigned ) : sprintf( _n(
+                '%d order assigned to manager.',
+                '%d orders assigned to manager.',
+                $assigned,
+                'pwddm'
+            ), $assigned ) );
+            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
+        }
+        if ( isset( $_GET['pwddm_bulk_assign_error'] ) && 'no_manager' === sanitize_text_field( wp_unslash( $_GET['pwddm_bulk_assign_error'] ) ) && current_user_can( 'manage_woocommerce' ) ) {
+            echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( __( 'Select a manager or choose Unassign manager before applying the bulk action.', 'pwddm' ) ) . '</p></div>';
+        }
+        if ( isset( $_GET['pwddm_bulk_assign_error'] ) && 'no_managers' === sanitize_text_field( wp_unslash( $_GET['pwddm_bulk_assign_error'] ) ) && current_user_can( 'manage_woocommerce' ) ) {
+            echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( __( 'No active delivery managers found. Activate a manager account under Users before assigning orders.', 'pwddm' ) ) . '</p></div>';
+        }
     }
 
     /**
@@ -739,6 +916,11 @@ class pwddm_Admin {
             'label' => esc_html( __( 'Branding', 'pwddm' ) ),
             'title' => esc_html( __( 'Branding', 'pwddm' ) ),
             'url'   => '?page=pwddm-settings&tab=pwddm-branding',
+        ), array(
+            'slug'  => 'pwddm-order-assignment',
+            'label' => esc_html( __( 'Order Assignment', 'pwddm' ) ),
+            'title' => esc_html( __( 'Order Assignment', 'pwddm' ) ),
+            'url'   => '?page=pwddm-settings&tab=pwddm-order-assignment',
         ));
         return $tabs;
     }
@@ -867,6 +1049,248 @@ class pwddm_Admin {
         echo pwddm_admin_premium_feature( '' ) . esc_html( __( 'Enable Drivers Manager to bulk update orders.', 'pwddm' ) ) . '<br><br>';
         echo pwddm_admin_premium_feature( '' ) . esc_html( __( 'Enable full dashboard for Admin and Drivers Manager.', 'pwddm' ) ) . '<br><br>';
         echo pwddm_admin_premium_feature( '' ) . esc_html( __( 'Enable full reports for Drivers Manager.', 'pwddm' ) ) . '<br><br>';
+    }
+
+    /**
+     * Order visibility mode field.
+     *
+     * @return void
+     */
+    public function pwddm_order_visibility_mode_field() {
+        $value = get_option( 'pwddm_order_visibility_mode', 'assigned_and_drivers' );
+        ?>
+		<fieldset class="pwddm-visibility-mode-options">
+			<label>
+				<input type="radio" name="pwddm_order_visibility_mode" value="assigned_only" <?php 
+        checked( $value, 'assigned_only' );
+        ?> />
+				<strong><?php 
+        echo esc_html( __( 'Assigned orders only', 'pwddm' ) );
+        ?></strong>
+			</label>
+			<p class="description"><?php 
+        echo esc_html( __( 'Managers only see orders that were explicitly assigned to them (manually on the order, via bulk action, or by auto-assignment). Orders without a manager assignment are hidden from all managers.', 'pwddm' ) );
+        ?></p>
+
+			<label style="margin-top:12px;display:block;">
+				<input type="radio" name="pwddm_order_visibility_mode" value="assigned_and_drivers" <?php 
+        checked( $value, 'assigned_and_drivers' );
+        ?> />
+				<strong><?php 
+        echo esc_html( __( 'Assigned orders and driver-based orders', 'pwddm' ) );
+        ?></strong>
+			</label>
+			<p class="description"><?php 
+        echo esc_html( __( 'Managers see orders assigned to them, plus orders they could already access through driver rules (for example, orders with no driver yet, or orders assigned to their drivers). Use this to keep existing behavior while you roll out manager assignment.', 'pwddm' ) );
+        ?></p>
+		</fieldset>
+		<?php 
+    }
+
+    /**
+     * Auto-assign enabled field.
+     *
+     * @return void
+     */
+    public function pwddm_auto_assign_enabled_field() {
+        $value = get_option( 'pwddm_auto_assign_enabled', '0' );
+        ?>
+		<input type="hidden" name="pwddm_auto_assign_enabled" value="0" />
+		<label>
+			<input type="checkbox" name="pwddm_auto_assign_enabled" value="1" <?php 
+        checked( $value, '1' );
+        ?> />
+			<?php 
+        echo esc_html( __( 'Automatically assign new orders to managers', 'pwddm' ) );
+        ?>
+		</label>
+		<?php 
+    }
+
+    /**
+     * Auto-assign method field.
+     *
+     * @return void
+     */
+    public function pwddm_auto_assign_method_field() {
+        $value = get_option( 'pwddm_auto_assign_method', 'round_robin' );
+        ?>
+		<select name="pwddm_auto_assign_method" id="pwddm_auto_assign_method">
+			<option value="zone" <?php 
+        selected( $value, 'zone' );
+        ?>><?php 
+        echo esc_html( __( 'Zone (city/state/zip)', 'pwddm' ) );
+        ?></option>
+			<option value="round_robin" <?php 
+        selected( $value, 'round_robin' );
+        ?>><?php 
+        echo esc_html( __( 'Round robin', 'pwddm' ) );
+        ?></option>
+			<option value="workload" <?php 
+        selected( $value, 'workload' );
+        ?>><?php 
+        echo esc_html( __( 'Least active orders', 'pwddm' ) );
+        ?></option>
+		</select>
+		<?php 
+    }
+
+    /**
+     * Auto-assign trigger status field.
+     *
+     * @return void
+     */
+    public function pwddm_auto_assign_trigger_status_field() {
+        $value = get_option( 'pwddm_auto_assign_trigger_status', 'wc-processing' );
+        $statuses = ( function_exists( 'wc_get_order_statuses' ) ? wc_get_order_statuses() : array() );
+        ?>
+		<select name="pwddm_auto_assign_trigger_status" id="pwddm_auto_assign_trigger_status">
+			<?php 
+        foreach ( $statuses as $status_key => $status_label ) {
+            ?>
+				<option value="<?php 
+            echo esc_attr( $status_key );
+            ?>" <?php 
+            selected( $value, $status_key );
+            ?>><?php 
+            echo esc_html( $status_label );
+            ?></option>
+			<?php 
+        }
+        ?>
+		</select>
+		<?php 
+    }
+
+    /**
+     * Auto-assign fallback field.
+     *
+     * @return void
+     */
+    public function pwddm_auto_assign_fallback_field() {
+        $value = get_option( 'pwddm_auto_assign_fallback', 'workload' );
+        ?>
+		<select name="pwddm_auto_assign_fallback" id="pwddm_auto_assign_fallback">
+			<option value="round_robin" <?php 
+        selected( $value, 'round_robin' );
+        ?>><?php 
+        echo esc_html( __( 'Round robin', 'pwddm' ) );
+        ?></option>
+			<option value="workload" <?php 
+        selected( $value, 'workload' );
+        ?>><?php 
+        echo esc_html( __( 'Least active orders', 'pwddm' ) );
+        ?></option>
+		</select>
+		<p class="description"><?php 
+        echo esc_html( __( 'Used when zone-based assignment finds no matching manager.', 'pwddm' ) );
+        ?></p>
+		<?php 
+    }
+
+    /**
+     * Register bulk actions for manager assignment.
+     *
+     * @param array $actions Bulk actions.
+     * @return array
+     */
+    public function pwddm_register_bulk_actions( $actions ) {
+        if ( !current_user_can( 'manage_woocommerce' ) ) {
+            return $actions;
+        }
+        $actions['pwddm_assign_manager'] = __( 'Assign a manager to orders', 'pwddm' );
+        return $actions;
+    }
+
+    /**
+     * Handle bulk assign manager action.
+     *
+     * @param string $redirect_to Redirect URL.
+     * @param string $action Bulk action name.
+     * @param array  $order_ids Order IDs.
+     * @return string
+     */
+    public function pwddm_handle_bulk_assign_manager( $redirect_to, $action, $order_ids ) {
+        if ( 'pwddm_assign_manager' !== $action ) {
+            return $redirect_to;
+        }
+        if ( !current_user_can( 'manage_woocommerce' ) ) {
+            return $redirect_to;
+        }
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only GET params for admin bulk-action routing.
+        $pwddm_managerid_action = ( isset( $_GET['pwddm_managerid_pwddm_action'] ) ? sanitize_text_field( wp_unslash( $_GET['pwddm_managerid_pwddm_action'] ) ) : '' );
+        $pwddm_managerid_action2 = ( isset( $_GET['pwddm_managerid_pwddm_action2'] ) ? sanitize_text_field( wp_unslash( $_GET['pwddm_managerid_pwddm_action2'] ) ) : '' );
+        $action_get = ( isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : '' );
+        $action2_get = ( isset( $_GET['action2'] ) ? sanitize_text_field( wp_unslash( $_GET['action2'] ) ) : '' );
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+        $manager_id = '';
+        if ( $action === $action_get && '' !== $pwddm_managerid_action ) {
+            $manager_id = $pwddm_managerid_action;
+        } elseif ( $action === $action2_get && '' !== $pwddm_managerid_action2 ) {
+            $manager_id = $pwddm_managerid_action2;
+        }
+        if ( '' === $manager_id ) {
+            return add_query_arg( 'pwddm_bulk_assign_error', 'no_manager', $redirect_to );
+        }
+        $order_ids = array_filter( array_map( 'absint', (array) $order_ids ) );
+        if ( empty( $order_ids ) ) {
+            return $redirect_to;
+        }
+        $assigned = 0;
+        foreach ( $order_ids as $order_id ) {
+            if ( pwddm_set_order_manager( $order_id, absint( $manager_id ) ) ) {
+                $assigned++;
+            }
+        }
+        return add_query_arg( array(
+            'pwddm_bulk_assigned'   => $assigned,
+            'pwddm_bulk_unassigned' => ( '0' === strval( $manager_id ) ? '1' : '0' ),
+        ), $redirect_to );
+    }
+
+    /**
+     * Print delivery manager name in orders list column.
+     *
+     * @param string $column Column name.
+     * @param int    $order_id Order ID.
+     * @return void
+     */
+    public function pwddm_orders_list_column( $column, $order_id ) {
+        if ( 'pwddm_delivery_manager' !== $column ) {
+            return;
+        }
+        $order = wc_get_order( $order_id );
+        if ( !$order ) {
+            echo '-';
+            return;
+        }
+        $manager_id = $order->get_meta( 'pwddm_managerid' );
+        if ( '' === strval( $manager_id ) ) {
+            echo '-';
+            return;
+        }
+        $user = get_user_by( 'id', $manager_id );
+        echo ( !empty( $user ) ? esc_html( $user->display_name ) : '-' );
+    }
+
+    /**
+     * Add delivery manager column to orders list.
+     *
+     * @param array $columns Existing columns.
+     * @return array
+     */
+    public function pwddm_orders_list_columns_order( $columns ) {
+        $reordered_columns = array();
+        foreach ( $columns as $key => $column ) {
+            $reordered_columns[$key] = $column;
+            if ( 'order_status' === $key ) {
+                $reordered_columns['pwddm_delivery_manager'] = __( 'Delivery Manager', 'pwddm' );
+            }
+        }
+        if ( !isset( $reordered_columns['pwddm_delivery_manager'] ) ) {
+            $reordered_columns['pwddm_delivery_manager'] = __( 'Delivery Manager', 'pwddm' );
+        }
+        return $reordered_columns;
     }
 
     /**
