@@ -5,7 +5,7 @@ Tags: delivery, delivery manager, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.8
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,12 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 * Add: Delivery zone fields on manager user profiles for zone-based auto-assignment.
 * Add: Auto-assign orders to managers when an order reaches a configured status.
 * Tweak: Manager panel order visibility supports assigned-only or assigned-and-driver-based modes.
+
+= 1.2.6 =
+* Fix: Security fix, the route, orders and geocode services are available for active managers only.
+* Fix: Managers can plan and save routes only for the drivers they are allowed to work with.
+* Fix: Managers can update only the orders they can view and assign only the drivers they are allowed to work with.
+* Fix: Managers can update the status of their own drivers only.
 
 == Upgrade Notice ==
 

@@ -83,6 +83,77 @@ if ( ! function_exists( 'pwddm_get_active_managers' ) ) {
 	}
 }
 
+if ( ! function_exists( 'pwddm_current_manager_id' ) ) {
+	/**
+	 * The logged in manager id.
+	 *
+	 * @return string manager user id, or an empty string if the user is not an active manager.
+	 */
+	function pwddm_current_manager_id() {
+		if ( ! is_user_logged_in() ) {
+			return '';
+		}
+		$user = wp_get_current_user();
+		if ( ! in_array( pwddm_manager_role(), (array) $user->roles, true )
+			|| '1' !== get_user_meta( $user->ID, 'pwddm_manager_account', true ) ) {
+			return '';
+		}
+		return strval( $user->ID );
+	}
+}
+
+if ( ! function_exists( 'pwddm_manager_owns_driver' ) ) {
+	/**
+	 * Check if the driver belongs to the manager.
+	 *
+	 * @param int $manager_id Manager user ID.
+	 * @param int $driver_id Driver user ID.
+	 * @return bool
+	 */
+	function pwddm_manager_owns_driver( $manager_id, $driver_id ) {
+		if ( 0 >= intval( $manager_id ) || 0 >= intval( $driver_id ) ) {
+			return false;
+		}
+		$driver = get_userdata( intval( $driver_id ) );
+		if ( ! $driver || ! in_array( 'driver', (array) $driver->roles, true ) ) {
+			return false;
+		}
+		return strval( get_user_meta( $driver->ID, 'pwddm_manager', true ) ) === strval( $manager_id );
+	}
+}
+
+if ( ! function_exists( 'pwddm_manager_can_use_driver' ) ) {
+	/**
+	 * Check if the manager is allowed to work with the driver, based on the manager drivers setting.
+	 *
+	 * @param int $manager_id Manager user ID.
+	 * @param int $driver_id Driver user ID.
+	 * @return bool
+	 */
+	function pwddm_manager_can_use_driver( $manager_id, $driver_id ) {
+		if ( 0 >= intval( $manager_id ) || 0 >= intval( $driver_id ) ) {
+			return false;
+		}
+		$driver = get_userdata( intval( $driver_id ) );
+		if ( ! $driver || ! in_array( 'driver', (array) $driver->roles, true ) ) {
+			return false;
+		}
+		$driver_manager_id     = strval( get_user_meta( $driver->ID, 'pwddm_manager', true ) );
+		$pwddm_manager_drivers = get_user_meta( $manager_id, 'pwddm_manager_drivers', true );
+
+		if ( '2' === $pwddm_manager_drivers ) {
+			// Manager drivers only.
+			return $driver_manager_id === strval( $manager_id );
+		}
+		if ( '1' === $pwddm_manager_drivers ) {
+			// Manager & Admin drivers.
+			return '' === $driver_manager_id || $driver_manager_id === strval( $manager_id );
+		}
+		// Admin drivers only.
+		return '' === $driver_manager_id;
+	}
+}
+
 if ( ! function_exists( 'pwddm_manager_driver_access' ) ) {
 	/**
 	 * Check if a manager can access an order via driver ownership rules.

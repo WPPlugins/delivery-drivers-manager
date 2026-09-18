@@ -35,20 +35,32 @@ class PWDDM_Order {
     ) {
         $result = 0;
         $order = wc_get_order( $pwddm_orderid );
-        $store = new LDDFW_Store();
+        // Managers can update only the orders that they can view.
+        if ( !$order || '' === strval( $pwddm_manager_id ) || !pwddm_manager_can_view_order( $order, $pwddm_manager_id ) ) {
+            $error = __( 'You don\'t have access to this order.', 'pwddm' );
+            echo '{"result":"' . esc_attr( $result ) . '","error":"' . esc_attr( $error ) . '"}';
+            return;
+        }
+        // Managers can set delivery statuses only.
+        $allowed_statuses = array_filter( array(
+            get_option( 'lddfw_processing_status', '' ),
+            get_option( 'lddfw_driver_assigned_status', '' ),
+            get_option( 'lddfw_out_for_delivery_status', '' ),
+            get_option( 'lddfw_failed_attempt_status', '' ),
+            get_option( 'lddfw_delivered_status', '' )
+        ) );
         // Update order status.
-        if ( '' !== $pwddm_orders_status ) {
+        if ( '' !== $pwddm_orders_status && in_array( $pwddm_orders_status, $allowed_statuses, true ) ) {
             $order->update_status( $pwddm_orders_status, __( 'Order status has been changed by the manager.', 'pwddm' ) );
         }
         // Assign driver to order.
-        $driver_manager = get_user_meta( $pwddm_driver_id, 'pwddm_manager', true );
-        if ( strval( $driver_manager ) === strval( $pwddm_manager_id ) ) {
+        if ( pwddm_manager_can_use_driver( $pwddm_manager_id, $pwddm_driver_id ) ) {
             $driver = new LDDFW_Driver();
             $driver->assign_delivery_driver( $pwddm_orderid, $pwddm_driver_id, 'store' );
         }
         $result = '1';
         $error = __( 'Order successfully updated.', 'pwddm' );
-        echo "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
+        echo '{"result":"' . esc_attr( $result ) . '","error":"' . esc_attr( $error ) . '"}';
     }
 
     /**
@@ -92,7 +104,7 @@ class PWDDM_Order {
                     $order->delete_meta_data( 'lddfw_driverid' );
                     lddfw_update_sync_order( $order_id, 'lddfw_driverid', '0' );
                     $order->save();
-                } elseif ( '' !== $pwddm_assign_drivers ) {
+                } elseif ( pwddm_manager_can_use_driver( $manager_id, $pwddm_assign_drivers ) ) {
                     // Assign a driver to order.
                     $driver->assign_delivery_driver( $order_id, $pwddm_assign_drivers, 'store' );
                 }

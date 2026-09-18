@@ -110,6 +110,29 @@ class pwddm_Admin {
     }
 
     /**
+     * Update a driver status meta for the manager's own driver.
+     * Administrators can act for the posted manager, managers always act for themselves.
+     *
+     * @param string $posted_manager_id posted manager user id.
+     * @param string $driver_id driver user id.
+     * @param string $meta_key driver meta key.
+     * @return int
+     */
+    private function pwddm_update_driver_status( $posted_manager_id, $driver_id, $meta_key ) {
+        $manager_id = pwddm_current_manager_id();
+        if ( current_user_can( 'manage_options' ) && 0 < intval( $posted_manager_id ) ) {
+            $user = get_userdata( intval( $posted_manager_id ) );
+            $manager_id = ( $user && in_array( pwddm_manager_role(), (array) $user->roles, true ) ? strval( $user->ID ) : '' );
+        }
+        if ( '' === $manager_id || !pwddm_manager_owns_driver( $manager_id, $driver_id ) ) {
+            return 0;
+        }
+        $status = ( isset( $_POST['pwddm_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_status'] ) ) : '' );
+        update_user_meta( intval( $driver_id ), $meta_key, ( '1' === $status ? '1' : '0' ) );
+        return 1;
+    }
+
+    /**
      * The function that handles ajax requests.
      *
      * @since 1.0.0
@@ -146,9 +169,10 @@ class pwddm_Admin {
             $pwddm_orders_status = ( isset( $_POST['pwddm_orders_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_orders_status'] ) ) : '' );
             $pwddm_assign_drivers = ( isset( $_POST['pwddm_assign_drivers'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_assign_drivers'] ) ) : '' );
             $order = new pwddm_Order();
+            // The manager is always the logged in user, never the posted manager id.
             echo $order->pwddm_order_update(
                 $pwddm_obj_id,
-                $pwddm_manager_id,
+                pwddm_current_manager_id(),
                 $pwddm_orders_status,
                 $pwddm_assign_drivers
             );
@@ -216,63 +240,24 @@ class pwddm_Admin {
         Set driver account status.
         */
         if ( 'pwddm_driver_account_status' === $pwddm_service ) {
-            $user = wp_get_current_user();
-            // Switch to manager user if administrator is logged in.
-            if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $pwddm_manager_id ) {
-                $user = get_user_by( 'id', $pwddm_manager_id );
-            }
-            // Check if user has a manager role.
-            if ( in_array( pwddm_manager_role(), (array) $user->roles, true ) ) {
-                // Check if driver has a driver role.
-                $user = get_user_by( 'id', $pwddm_driver_id );
-                if ( in_array( 'driver', (array) $user->roles, true ) ) {
-                    $status = ( isset( $_POST['pwddm_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_status'] ) ) : '' );
-                    update_user_meta( $pwddm_driver_id, 'lddfw_driver_account', $status );
-                    $result = 1;
-                }
-            }
+            // Managers can update their own drivers only.
+            $result = $this->pwddm_update_driver_status( $pwddm_manager_id, $pwddm_driver_id, 'lddfw_driver_account' );
             echo esc_html( $result );
         }
         /*
         Set driver claim permission.
         */
         if ( 'pwddm_claim_permission' === $pwddm_service ) {
-            $user = wp_get_current_user();
-            // Switch to manager user if administrator is logged in.
-            if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $pwddm_manager_id ) {
-                $user = get_user_by( 'id', $pwddm_manager_id );
-            }
-            // Check if user has a manager role.
-            if ( in_array( pwddm_manager_role(), (array) $user->roles, true ) ) {
-                // Check if driver has a driver role.
-                $user = get_user_by( 'id', $pwddm_driver_id );
-                if ( in_array( 'driver', (array) $user->roles, true ) ) {
-                    $status = ( isset( $_POST['pwddm_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_status'] ) ) : '' );
-                    update_user_meta( $pwddm_driver_id, 'lddfw_driver_claim', $status );
-                    $result = 1;
-                }
-            }
+            // Managers can update their own drivers only.
+            $result = $this->pwddm_update_driver_status( $pwddm_manager_id, $pwddm_driver_id, 'lddfw_driver_claim' );
             echo esc_html( $result );
         }
         /*
         Set driver availability.
         */
         if ( 'pwddm_availability' === $pwddm_service ) {
-            $user = wp_get_current_user();
-            // Switch to manager user if administrator is logged in.
-            if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $pwddm_manager_id ) {
-                $user = get_user_by( 'id', $pwddm_manager_id );
-            }
-            // Check if user has a manager role.
-            if ( in_array( pwddm_manager_role(), (array) $user->roles, true ) ) {
-                // Check if driver has a driver role.
-                $user = get_user_by( 'id', $pwddm_driver_id );
-                if ( in_array( 'driver', (array) $user->roles, true ) ) {
-                    $status = ( isset( $_POST['pwddm_status'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_status'] ) ) : '' );
-                    update_user_meta( $pwddm_driver_id, 'lddfw_driver_availability', $status );
-                    $result = 1;
-                }
-            }
+            // Managers can update their own drivers only.
+            $result = $this->pwddm_update_driver_status( $pwddm_manager_id, $pwddm_driver_id, 'lddfw_driver_availability' );
             echo esc_html( $result );
         }
         // Set logo service.

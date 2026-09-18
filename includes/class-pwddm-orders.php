@@ -277,9 +277,13 @@ class PWDDM_Orders {
                 $pwddm_action = ( isset( $_POST['pwddm_action'] ) ? sanitize_text_field( wp_unslash( $_POST['pwddm_action'] ) ) : '' );
                 if ( '' !== $pwddm_action && isset( $_POST['pwddm_order_id'] ) ) {
                     $driver = new LDDFW_Driver();
-                    foreach ( $_POST['pwddm_order_id'] as $order_id ) {
+                    foreach ( (array) $_POST['pwddm_order_id'] as $order_id ) {
                         $order_id = sanitize_text_field( wp_unslash( $order_id ) );
                         $order = wc_get_order( $order_id );
+                        // Managers can update only the orders that they can view.
+                        if ( !$order || !pwddm_manager_can_view_order( $order, $manager_id ) ) {
+                            continue;
+                        }
                         // Update order Status.
                         if ( 'mark_driver_assigned' === $pwddm_action ) {
                             $order->update_status( get_option( 'lddfw_driver_assigned_status' ), __( 'Order status has been changed by manager.', 'pwddm' ) );
@@ -298,7 +302,7 @@ class PWDDM_Orders {
                                 $order->delete_meta_data( 'lddfw_driverid' );
                                 lddfw_update_sync_order( $order_id, 'lddfw_driverid', '0' );
                                 $order->save();
-                            } else {
+                            } elseif ( pwddm_manager_can_use_driver( $manager_id, $pwddm_action ) ) {
                                 // Assign a driver to order.
                                 $driver->assign_delivery_driver( $order_id, $pwddm_action, 'store' );
                             }
