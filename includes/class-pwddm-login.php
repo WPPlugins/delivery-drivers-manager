@@ -137,12 +137,21 @@ class PWDDM_Login {
 											$creds['user_password'] = $password;
 											$creds['remember']      = true;
 											$user                   = wp_signon( $creds, false );
-											$user_id                = $user->ID;
-											wp_set_current_user( $user_id, $user_login );
-											wp_set_auth_cookie( $user_id, true, false );
-											do_action( 'wp_login', $user_login, $user );
-											$error  = '';
-											$result = '1';
+											// wp_signon() runs the authenticate filters, where CAPTCHA,
+											// two-factor, login-limit and security plugins can refuse the
+											// sign-in even though the password was already checked. Passing
+											// that WP_Error on to wp_login made WooCommerce call user_can()
+											// on it and crash the page.
+											if ( is_wp_error( $user ) ) {
+												$error = __( 'Your login was blocked by another plugin on this site, such as a CAPTCHA or security plugin. Please contact your administrator.', 'pwddm' );
+											} else {
+												$user_id = $user->ID;
+												wp_set_current_user( $user_id, $user_login );
+												wp_set_auth_cookie( $user_id, true, false );
+												do_action( 'wp_login', $user_login, $user );
+												$error  = '';
+												$result = '1';
+											}
 										}
 									}
 								}

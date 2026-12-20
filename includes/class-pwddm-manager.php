@@ -90,7 +90,7 @@ class PWDDM_Manger {
 									<div id="pwddm_driver_commission_value_wrap" style="display: none;">
 										<span id="pwddm_driver_commission_symbol_currency" style="display:none">' . lddfw_currency_symbol() . '</span>
 										<span id="pwddm_driver_commission_symbol_percentage" style="display:none">%</span>
-										<input class="form-control" type="text" size="5" name="pwddm_driver_commission_value" id="pwddm_driver_commission_value" value="' . $pwddm_driver_commission_value . '">
+										<input class="form-control" type="text" size="5" name="pwddm_driver_commission_value" id="pwddm_driver_commission_value" value="' . esc_attr( $pwddm_driver_commission_value ) . '">
 									</div>
 								</div>
 							</div>

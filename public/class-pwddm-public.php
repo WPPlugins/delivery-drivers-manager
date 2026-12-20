@@ -160,14 +160,14 @@ class PWDDM_Public {
 		global $pwddm_out_for_delivery_counter;
 
 
-		$pwddm_screen      = ( '' !== get_query_var( 'pwddm_screen' ) ) ? get_query_var( 'pwddm_screen' ) : 'dashboard';
-		$pwddm_order_id    = get_query_var( 'pwddm_orderid' );
-		$pwddm_reset_key   = get_query_var( 'pwddm_reset_key' );
-		$pwddm_page        = ( '' !== get_query_var( 'pwddm_page' ) ) ? get_query_var( 'pwddm_page' ) : '1';
-		$pwddm_reset_login = get_query_var( 'pwddm_reset_login' );
-		$pwddm_dates       = get_query_var( 'pwddm_dates' );
-		$pwddm_driverid    = get_query_var( 'pwddm_driverid' );
-		$pwddm_status      = get_query_var( 'pwddm_status' );
+		$pwddm_screen      = pwddm_panel_query_var( 'pwddm_screen' );
+		$pwddm_order_id    = pwddm_panel_query_var( 'pwddm_orderid' );
+		$pwddm_reset_key   = pwddm_panel_query_var( 'pwddm_reset_key' );
+		$pwddm_page        = ( '' !== pwddm_panel_query_var( 'pwddm_page' ) ) ? pwddm_panel_query_var( 'pwddm_page' ) : '1';
+		$pwddm_reset_login = pwddm_panel_query_var( 'pwddm_reset_login' );
+		$pwddm_dates       = pwddm_panel_query_var( 'pwddm_dates' );
+		$pwddm_driverid    = pwddm_panel_query_var( 'pwddm_driverid' );
+		$pwddm_status      = pwddm_panel_query_var( 'pwddm_status' );
 
 		$pwddm_user            = wp_get_current_user();
 	    $pwddm_manager_id      = $pwddm_user->ID;

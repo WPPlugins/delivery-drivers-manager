@@ -118,7 +118,7 @@ class PWDDM_Driver {
 				<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . '" service="pwddm_driver_account_status" driver_id="' . esc_attr( $user->ID ) . '">' . $driver_account_icon . '</a>' ) . '</td>
 				<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . '" service="pwddm_claim_permission" driver_id="' . esc_attr( $user->ID ) . '">' . $driver_claim_icon . '</a>' ) . '</td>
 				<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . '" service="pwddm_availability" driver_id="' . esc_attr( $user->ID ) . '">' . $driver_availability_icon . '</a>' ) . '</td>
-				<td class="text-center">' . $manager_name . '</td>
+				<td class="text-center">' . esc_html( $manager_name ) . '</td>
 			</tr>';
                     $counter++;
                 }
@@ -174,7 +174,7 @@ class PWDDM_Driver {
         $driver_manager = get_user_meta( $driver_id, 'pwddm_manager', true );
         if ( strval( $driver_manager ) === strval( $manager_id ) ) {
             $html .= '<form service="pwddm_edit_driver" id="pwddm_edit_driver" method="post" action="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=driver&pwddm_driverid=' . $driver_id ) ) . '" id="pwddm_driver_form">
-						<input type="hidden" name="pwddm_driverid" value="' . $driver_id . '">
+						<input type="hidden" name="pwddm_driverid" value="' . esc_attr( $driver_id ) . '">
 						<input type="hidden" name="pwddm_wpnonce" value="' . wp_create_nonce( 'pwddm-nonce' ) . '">
 						<div class="pwddm_alert_wrap">';
             if ( '' !== $json->{'error'} ) {
@@ -201,7 +201,7 @@ class PWDDM_Driver {
             if ( intval( $image_id ) > 0 ) {
                 $image = wp_get_attachment_image_src( $image_id, 'medium' )[0];
                 if ( '' !== $image ) {
-                    $html .= '<img src="' . $image . '">';
+                    $html .= '<img src="' . esc_url( $image ) . '">';
                 }
             }
             if ( '' === $image ) {
@@ -221,43 +221,43 @@ class PWDDM_Driver {
             $html .= '<div class="form-group row">
 							<label  class="col-sm-2 col-form-label" for="pwddm_first_name">' . esc_html( __( 'First name', 'pwddm' ) ) . '</label>
 							<div class="col-sm-10">
-							<input type="text" name="pwddm_first_name" value="' . $first_name . '" class="form-control" id="pwddm_first_name" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'First name', 'pwddm' ) ) . '">
+							<input type="text" name="pwddm_first_name" value="' . esc_attr( $first_name ) . '" class="form-control" id="pwddm_first_name" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'First name', 'pwddm' ) ) . '">
 							</div>
 						</div>
 						<div class="form-group row">
 							<label  class="col-sm-2 col-form-label" for="pwddm_last_name">' . esc_html( __( 'Last name', 'pwddm' ) ) . '</label>
 							<div class="col-sm-10">
-							<input type="text" name="pwddm_last_name" value="' . $last_name . '" class="form-control" id="pwddm_last_name" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Last name', 'pwddm' ) ) . '">
+							<input type="text" name="pwddm_last_name" value="' . esc_attr( $last_name ) . '" class="form-control" id="pwddm_last_name" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Last name', 'pwddm' ) ) . '">
 							</div>
 						</div>
 						<div class="form-group row">
 							<label  class="col-sm-2 col-form-label" for="pwddm_company">' . esc_html( __( 'Company', 'pwddm' ) ) . '</label>
 							<div class="col-sm-10">
-							<input type="text" name="pwddm_company" value="' . $company . '" class="form-control" id="pwddm_company" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Company', 'pwddm' ) ) . '">
+							<input type="text" name="pwddm_company" value="' . esc_attr( $company ) . '" class="form-control" id="pwddm_company" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Company', 'pwddm' ) ) . '">
 							</div>
 						</div>
 						<div class="form-group row">
 							<label  class="col-sm-2 col-form-label" for="pwddm_address_1">' . esc_html( __( 'Address line 1', 'pwddm' ) ) . '</label>
 							<div class="col-sm-10">
-							<input type="text" name="pwddm_address_1" value="' . $address_1 . '" class="form-control" id="pwddm_address_1" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Address line 1', 'pwddm' ) ) . '">
+							<input type="text" name="pwddm_address_1" value="' . esc_attr( $address_1 ) . '" class="form-control" id="pwddm_address_1" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Address line 1', 'pwddm' ) ) . '">
 							</div>
 						</div>
 						<div class="form-group row">
 							<label  class="col-sm-2 col-form-label" for="pwddm_address_2">' . esc_html( __( 'Address line 2', 'pwddm' ) ) . '</label>
 							<div class="col-sm-10">
-							<input type="text" name="pwddm_address_2" value="' . $address_2 . '" class="form-control" id="pwddm_address_2" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Address line 2', 'pwddm' ) ) . '">
+							<input type="text" name="pwddm_address_2" value="' . esc_attr( $address_2 ) . '" class="form-control" id="pwddm_address_2" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Address line 2', 'pwddm' ) ) . '">
 							</div>
 						</div>
 						<div class="form-group row">
 						<label  class="col-sm-2 col-form-label" for="pwddm_city">' . esc_html( __( 'City', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
-						<input type="text" name="pwddm_city" value="' . $city . '" class="form-control" id="pwddm_city" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'City', 'pwddm' ) ) . '">
+						<input type="text" name="pwddm_city" value="' . esc_attr( $city ) . '" class="form-control" id="pwddm_city" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'City', 'pwddm' ) ) . '">
 						</div>
 					</div>
 					<div class="form-group row">
 						<label  class="col-sm-2 col-form-label" for="pwddm_postcode">' . esc_html( __( 'Postcode / ZIP', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
-						<input type="text" name="pwddm_postcode" value="' . $postcode . '" class="form-control" id="pwddm_postcode" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Postcode / ZIP', 'pwddm' ) ) . '">
+						<input type="text" name="pwddm_postcode" value="' . esc_attr( $postcode ) . '" class="form-control" id="pwddm_postcode" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Postcode / ZIP', 'pwddm' ) ) . '">
 						</div>
 					</div>
 
@@ -289,13 +289,13 @@ class PWDDM_Driver {
             $html .= '<div class="form-group row">
 						<label  class="col-sm-2 col-form-label" for="pwddm_phone">' . esc_html( __( 'Phone number', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
-						<input type="text" name="pwddm_phone" value="' . $phone . '" class="form-control" id="pwddm_phone" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Phone number', 'pwddm' ) ) . '">
+						<input type="text" name="pwddm_phone" value="' . esc_attr( $phone ) . '" class="form-control" id="pwddm_phone" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Phone number', 'pwddm' ) ) . '">
 						</div>
 					</div>
 					<div class="form-group row">
 						<label class="col-sm-2 col-form-label"  for="pwddm_email">' . esc_html( __( 'Email address', 'pwddm' ) ) . '</label>
 						<div class="col-sm-10">
-						<input type="email" name="pwddm_email"  value="' . $email . '"  class="form-control" id="pwddm_email" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Enter email', 'pwddm' ) ) . '">
+						<input type="email" name="pwddm_email"  value="' . esc_attr( $email ) . '"  class="form-control" id="pwddm_email" aria-describedby="emailHelp" placeholder="' . esc_html( __( 'Enter email', 'pwddm' ) ) . '">
 						</div>
 					</div>
 					

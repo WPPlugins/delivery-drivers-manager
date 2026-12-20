@@ -5,7 +5,7 @@ Tags: delivery, delivery manager, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.8
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,6 +182,10 @@ The delivery drivers manager can see the drivers' commissions report, and he can
 * Fix: Managers can plan and save routes only for the drivers they are allowed to work with.
 * Fix: Managers can update only the orders they can view and assign only the drivers they are allowed to work with.
 * Fix: Managers can update the status of their own drivers only.
+
+= 1.2.7 =
+* Fix: Security fix, values from the page address and customer, order and driver details are escaped on the manager panel and reports.
+* Fix: The manager panel login no longer fails with a critical error when another plugin refuses the sign-in.
 
 == Upgrade Notice ==
 

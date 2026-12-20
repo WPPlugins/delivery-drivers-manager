@@ -400,10 +400,10 @@ class PWDDM_Orders {
 		<div class="col-12 col-md" style="margin-bottom:10px">
 			<select class="form-select" id="pwddm_orders_status" name="pwddm_orders_status">
 				<option value="">' . esc_attr( __( 'All Statuses', 'pwddm' ) ) . '</option>
-				<option ' . selected( get_option( 'lddfw_processing_status', '' ), $pwddm_orders_status, false ) . ' value="' . get_option( 'lddfw_processing_status', '' ) . '">' . $pwddm_processing_status_name . '</option>
-				<option ' . selected( get_option( 'lddfw_driver_assigned_status', '' ), $pwddm_orders_status, false ) . ' value="' . get_option( 'lddfw_driver_assigned_status', '' ) . '">' . $pwddm_driver_assigned_status_name . '</option>
-				<option ' . selected( get_option( 'lddfw_out_for_delivery_status', '' ), $pwddm_orders_status, false ) . ' value="' . get_option( 'lddfw_out_for_delivery_status', '' ) . '"> ' . $pwddm_out_for_delivery_status_name . ' </option>
-				<option ' . selected( get_option( 'lddfw_failed_attempt_status', '' ), $pwddm_orders_status, false ) . ' value="' . get_option( 'lddfw_failed_attempt_status', '' ) . '">' . $pwddm_failed_attempt_status_name . '</option>
+				<option ' . selected( get_option( 'lddfw_processing_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_processing_status', '' ) ) . '">' . esc_html( $pwddm_processing_status_name ) . '</option>
+				<option ' . selected( get_option( 'lddfw_driver_assigned_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_driver_assigned_status', '' ) ) . '">' . esc_html( $pwddm_driver_assigned_status_name ) . '</option>
+				<option ' . selected( get_option( 'lddfw_out_for_delivery_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_out_for_delivery_status', '' ) ) . '"> ' . esc_html( $pwddm_out_for_delivery_status_name ) . ' </option>
+				<option ' . selected( get_option( 'lddfw_failed_attempt_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_failed_attempt_status', '' ) ) . '">' . esc_html( $pwddm_failed_attempt_status_name ) . '</option>
 				<option ' . selected( get_option( 'lddfw_delivered_status', '' ), $pwddm_orders_status, false ) . ' value="' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '">' . esc_html( __( 'Delivered', 'pwddm' ) ) . '</option>
 			</select>
 		</div>';
@@ -701,16 +701,16 @@ class PWDDM_Orders {
 				<tr>
 				<th scope="row">
 					<div class="custom-control custom-checkbox">
-						<input name="pwddm_order_id[]" value="' . $order_id . '" id="pwddm_order_id_' . $counter . '" type="checkbox" class="order_checkbox form-check-input" order_number="' . $order_number . '" >
+						<input name="pwddm_order_id[]" value="' . esc_attr( $order_id ) . '" id="pwddm_order_id_' . $counter . '" type="checkbox" class="order_checkbox form-check-input" order_number="' . esc_attr( $order_number ) . '" >
 						<label class="custom-control-label" for="pwddm_order_id_' . $counter . '"></label>
 					</div>
 				</th>
 				<td><a target="_blank" href="' . esc_attr( pwddm_manager_page_url( 'pwddm_screen=order&pwddm_orderid=' . $order_id ) ) . '" >' . esc_html( $order->get_order_number() ) . '</a></td>
 				<td>' . esc_html( $order_date ) . '</td>
-				<td>' . $billing_first_name . ' ' . $billing_last_name . '</td>
-				<td>' . $shipping_address . '</td>
+				<td>' . esc_html( $billing_first_name . ' ' . $billing_last_name ) . '</td>
+				<td>' . esc_html( $shipping_address ) . '</td>
 				<td>' . esc_html( $order_status_name ) . '</td>
-				<td>' . $driver_name . '</td>
+				<td>' . esc_html( $driver_name ) . '</td>
 			  </tr>';
                 $counter++;
             }

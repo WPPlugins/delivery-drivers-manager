@@ -161,9 +161,9 @@ class PWDDM_Reports {
                         $html .= '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >
-						' . $driver->display_name . '
+						' . esc_html( $driver->display_name ) . '
 					</td>
-				 	<td class="text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td>
+				 	<td class="text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . esc_attr( $phone ) . '">' . esc_html( $phone ) . '</a></td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Driver assigned', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_driver_assigned_status' ) ) ) . '">' . $driver_assigned_orders . '</a>' ) . '</td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Out for delivery', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_out_for_delivery_status' ) ) ) . '">' . $out_for_delivery_orders . '</a>' ) . '</td>
 					<td class="text-center" data-colname="' . esc_html( __( 'Delivered today', 'pwddm' ) ) . '">' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&pwddm_dates_range=' . date_i18n( 'Y-m-d' ) . ',' . date_i18n( 'Y-m-d' ) ) . '">' . $delivered_orders . '</a>' ) . '</td>
@@ -488,8 +488,8 @@ class PWDDM_Reports {
 
 	<div class="col-auto" id="pwddm_dates_custom_range" style="display:none">
 	<div   class="input-group ">
-	<label>' . esc_html( __( 'From', 'pwddm' ) ) . '</label>&nbsp; <input type = "text" value="' . $pwddm_dates_range_from . '" class="pwddm-datepicker form-control " name="pwddm_dates_range_from" id = "pwddm_dates_range_from" >
-	&nbsp;<label>' . esc_html( __( 'To', 'pwddm' ) ) . '</label>&nbsp; <input type = "text" value="' . $pwddm_dates_range_to . '" class="pwddm-datepicker form-control "  name="pwddm_dates_range_to" id = "pwddm_dates_range_to" >
+	<label>' . esc_html( __( 'From', 'pwddm' ) ) . '</label>&nbsp; <input type = "text" value="' . esc_attr( $pwddm_dates_range_from ) . '" class="pwddm-datepicker form-control " name="pwddm_dates_range_from" id = "pwddm_dates_range_from" >
+	&nbsp;<label>' . esc_html( __( 'To', 'pwddm' ) ) . '</label>&nbsp; <input type = "text" value="' . esc_attr( $pwddm_dates_range_to ) . '" class="pwddm-datepicker form-control "  name="pwddm_dates_range_to" id = "pwddm_dates_range_to" >
 	</div>
 	</div>
 
@@ -538,11 +538,11 @@ class PWDDM_Reports {
                     $last_driver = $driver_id;
                     $html .= '
 				<tr>
-					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >' . $driver_name . '</td>
-					<td class="text-center" data-colname="' . esc_html( __( 'Orders', 'pwddm' ) ) . '" >' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . $orders_counter . '</a>' ) . '</td>
-					<td class="text-center" data-colname="' . esc_html( __( 'Orders Price', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $orders_price ) . '</a>' ) . '</td>
-					<td class="text-center" data-colname="' . esc_html( __( 'Shipping Price', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $shipping_price ) . '</a>' ) . '</td>
-					<td class="text-center" data-colname="' . esc_html( __( 'Commission', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $commission ) . '</a>' ) . '</td>
+					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >' . esc_html( $driver_name ) . '</td>
+					<td class="text-center" data-colname="' . esc_html( __( 'Orders', 'pwddm' ) ) . '" >' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . $orders_counter . '</a>' ) . '</td>
+					<td class="text-center" data-colname="' . esc_html( __( 'Orders Price', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $orders_price ) . '</a>' ) . '</td>
+					<td class="text-center" data-colname="' . esc_html( __( 'Shipping Price', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $shipping_price ) . '</a>' ) . '</td>
+					<td class="text-center" data-colname="' . esc_html( __( 'Commission', 'pwddm' ) ) . '" > ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '&pwddm_orders_filter=' . esc_attr( $driver_id ) . '&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '">' . wc_price( $commission ) . '</a>' ) . '</td>
 				</tr>';
                 }
             }
@@ -550,10 +550,10 @@ class PWDDM_Reports {
         $html .= '</tbody>
 		<tfoot class="table-secondary">
 			<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'pwddm' ) ) . '" >' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'pwddm' ) ) . '</td>
-			<td class="text-center" data-colname="' . esc_html( __( 'Orders', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '">' . $orders_counter_total . '</a>' ) . '</td>
-			<td class="text-center" data-colname="' . esc_html( __( 'Orders Price', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '">' . wc_price( $orders_total ) . '</a>' ) . '</td>
-			<td class="text-center" data-colname="' . esc_html( __( 'Shipping Price', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '">' . wc_price( $shipping_total ) . '</a>' ) . '</td>
-			<td class="text-center" data-colname="' . esc_html( __( 'Commission', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . $pwddm_dates_range_from . ',' . $pwddm_dates_range_to . '">' . wc_price( $commission_total ) . '</a>' ) . '</td>
+			<td class="text-center" data-colname="' . esc_html( __( 'Orders', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '">' . $orders_counter_total . '</a>' ) . '</td>
+			<td class="text-center" data-colname="' . esc_html( __( 'Orders Price', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '">' . wc_price( $orders_total ) . '</a>' ) . '</td>
+			<td class="text-center" data-colname="' . esc_html( __( 'Shipping Price', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '">' . wc_price( $shipping_total ) . '</a>' ) . '</td>
+			<td class="text-center" data-colname="' . esc_html( __( 'Commission', 'pwddm' ) ) . '"> ' . pwddm_premium_feature( '<a href="' . pwddm_manager_page_url( 'pwddm_screen=orders&pwddm_orders_filter=-1&pwddm_orders_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) ) . '&pwddm_dates_range=' . esc_attr( $pwddm_dates_range_from ) . ',' . esc_attr( $pwddm_dates_range_to ) . '">' . wc_price( $commission_total ) . '</a>' ) . '</td>
 		</tfoot>
 	</table></div>';
         return $html;
@@ -678,10 +678,10 @@ class PWDDM_Reports {
 					</td>
 					<td data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . esc_attr( $phone ) . '">' . esc_html( $phone ) . '</a></td>
 					<td data-colname="' . esc_html( __( 'Email', 'pwddm' ) ) . '" ><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a></td>
-					<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . $billing_address . '</td>
+					<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . esc_html( $billing_address ) . '</td>
 					<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . ' pwddm_availability" service="pwddm_availability" driver_id="' . esc_attr( $driver_id ) . '">' . $availability_icon . '</a>' ) . '</td>
 					<td class="text-center">' . pwddm_premium_feature( '<a href="#" class="' . $icon_class . ' pwddm_claim_permission" service="pwddm_claim_permission" driver_id="' . esc_attr( $driver_id ) . '">' . $driver_claim_icon . '</a>' ) . '</td>
-					<td class="text-center">' . $manager_name . '</td>
+					<td class="text-center">' . esc_html( $manager_name ) . '</td>
 				</tr>';
                 }
             }
@@ -860,9 +860,9 @@ class PWDDM_Reports {
                     echo '
 					<tr>
 						<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Manager', 'pwddm' ) ) . '" >
-							' . $manager_name . '
+							' . esc_html( $manager_name ) . '
 						</td>
-						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . $phone . '">' . $phone . '</a></td>
+						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . esc_attr( $phone ) . '">' . esc_html( $phone ) . '</a></td>
 						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Driver assigned', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $driver_assigned_orders ) . '</td>
 						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Out for delivery', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $out_for_delivery_orders ) . '</td>
 						<td class="pwddm-text-center" data-colname="' . esc_html( __( 'Delivered today', 'pwddm' ) ) . '">' . pwddm_admin_premium_feature( $delivered_orders ) . '</td>
@@ -967,7 +967,7 @@ class PWDDM_Reports {
 							</td>
 							<td data-colname="' . esc_html( __( 'Phone', 'pwddm' ) ) . '"><a href="tel:' . esc_attr( $phone ) . '">' . esc_html( $phone ) . '</a></td>
 							<td data-colname="' . esc_html( __( 'Email', 'pwddm' ) ) . '" ><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a></td>
-							<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . $billing_address . '</td>
+							<td data-colname="' . esc_html( __( 'Address', 'pwddm' ) ) . '">' . esc_html( $billing_address ) . '</td>
 							<td data-colname="' . esc_html( __( 'Drivers', 'pwddm' ) ) . '" class="pwddm-text-center">' . $pwddm_manager_drivers_label . '</td>
 						</tr>';
                 }

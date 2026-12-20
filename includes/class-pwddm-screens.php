@@ -46,7 +46,7 @@ class PWDDM_Screens {
 		<div class="col-12">
 
 		<nav class="navbar navbar-expand-lg navbar-light bg-light">
-		<a class="navbar-brand" href="' . pwddm_manager_page_url( 'pwddm_screen=dashboard' ) . '">' . get_bloginfo( 'name' ) . '</a>
+		<a class="navbar-brand" href="' . pwddm_manager_page_url( 'pwddm_screen=dashboard' ) . '">' . esc_html( get_bloginfo( 'name' ) ) . '</a>
 		
 		
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,7 @@ class PWDDM_Screens {
             $html .= '<div class="container">
 		<div class="row">
 			<div class="col-12">
-				<h1>' . $title . '</h1>
+				<h1>' . wp_kses_post( $title ) . '</h1>
 			</div>
 		</div>
 	 </div>';
@@ -304,7 +304,7 @@ class PWDDM_Screens {
         global $pwddm_order_id;
         $order_class = new PWDDM_Order();
         $order = wc_get_order( $pwddm_order_id );
-        $title = __( 'Order #', 'pwddm' ) . ' ' . $order->get_order_number();
+        $title = __( 'Order #', 'pwddm' ) . ' ' . esc_html( $order->get_order_number() );
         $html = $this->pwddm_header( $title, '' );
         $html .= $order_class->pwddm_order_page( $order, $manager_id );
         $html .= $this->pwddm_footer();

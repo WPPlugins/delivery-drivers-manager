@@ -162,43 +162,43 @@ class PWDDM_Order {
         $customer_note = $order->get_customer_note();
         $payment_method = $order->get_payment_method();
         // Format billing address.
-        $billing_full_name = $billing_first_name . ' ' . $billing_last_name . '<br>';
+        $billing_full_name = esc_html( $billing_first_name . ' ' . $billing_last_name ) . '<br>';
         if ( '' !== $billing_company ) {
-            $billing_full_name .= $billing_company . '<br>';
+            $billing_full_name .= esc_html( $billing_company ) . '<br>';
         }
-        $billing_address = $billing_address_1 . ' ';
+        $billing_address = esc_html( $billing_address_1 ) . ' ';
         if ( '' !== $billing_address_2 ) {
-            $billing_address .= ', ' . $billing_address_2 . ' ';
+            $billing_address .= ', ' . esc_html( $billing_address_2 ) . ' ';
         }
-        $billing_address .= '<br>' . $billing_city . ' ';
+        $billing_address .= '<br>' . esc_html( $billing_city ) . ' ';
         if ( '' !== $billing_state ) {
-            $billing_address .= $billing_state . ' ';
+            $billing_address .= esc_html( $billing_state ) . ' ';
         }
         if ( '' !== $billing_postcode ) {
-            $billing_address .= $billing_postcode . ' ';
+            $billing_address .= esc_html( $billing_postcode ) . ' ';
         }
         if ( '' !== $billing_country ) {
-            $billing_address .= '<br>' . $billing_country;
+            $billing_address .= '<br>' . esc_html( $billing_country );
         }
         if ( isset( $shipping_address_1 ) && '' !== $shipping_address_1 ) {
             // Format shipping address.
-            $shipping_full_name = $shipping_first_name . ' ' . $shipping_last_name . ' <br>';
+            $shipping_full_name = esc_html( $shipping_first_name . ' ' . $shipping_last_name ) . ' <br>';
             if ( '' !== $shipping_company ) {
-                $shipping_full_name .= $shipping_company . ' <br>';
+                $shipping_full_name .= esc_html( $shipping_company ) . ' <br>';
             }
-            $shipping_address = $shipping_address_1 . ' ';
+            $shipping_address = esc_html( $shipping_address_1 ) . ' ';
             if ( '' !== $shipping_address_2 ) {
-                $shipping_address .= ',' . $shipping_address_2 . ' ';
+                $shipping_address .= ',' . esc_html( $shipping_address_2 ) . ' ';
             }
-            $shipping_address .= '<br>' . $shipping_city . ' ';
+            $shipping_address .= '<br>' . esc_html( $shipping_city ) . ' ';
             if ( '' !== $shipping_state ) {
-                $shipping_address .= $shipping_state . ' ';
+                $shipping_address .= esc_html( $shipping_state ) . ' ';
             }
             if ( '' !== $shipping_postcode ) {
-                $shipping_address .= $shipping_postcode . ' ';
+                $shipping_address .= esc_html( $shipping_postcode ) . ' ';
             }
             if ( '' !== $shipping_country ) {
-                $shipping_address .= '<br>' . $shipping_country;
+                $shipping_address .= '<br>' . esc_html( $shipping_country );
             }
         } else {
             $shipping_full_name = $billing_full_name;
@@ -206,6 +206,8 @@ class PWDDM_Order {
         }
         // Waze buttons.
         $shipping_direction_address = str_replace( '<br>', '', $shipping_address );
+        // The address pieces above are HTML-escaped: decode them so entities do not end up in the URL.
+        $shipping_direction_address = html_entity_decode( $shipping_direction_address, ENT_QUOTES, 'UTF-8' );
         $shipping_direction_address = str_replace( ',', '', $shipping_direction_address );
         $navigation_address = rawurlencode( $shipping_direction_address );
         $shipping_direction_address = str_replace( '  ', ' ', $shipping_direction_address );
@@ -240,7 +242,7 @@ class PWDDM_Order {
 						<p id="pwddm_order_date">' . esc_html( __( 'Date', 'pwddm' ) ) . ': ' . $date_created . '</p>
 					</div> 
 					<div class="col-12">
-						<p id="pwddm_order_status">' . esc_html( __( 'Status', 'pwddm' ) ) . ': ' . $order_status_name . '</p>
+						<p id="pwddm_order_status">' . esc_html( __( 'Status', 'pwddm' ) ) . ': ' . esc_html( $order_status_name ) . '</p>
 					</div>';
             if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
                 $html .= '<div class=\'col-12\'>
@@ -254,7 +256,7 @@ class PWDDM_Order {
             }
             if ( '' !== $payment_method ) {
                 $html .= '<div class="col-12">
-						<p id="pwddm_order_payment_method">' . esc_html( __( 'Payment method', 'pwddm' ) ) . ': ' . $payment_method . '</p>
+						<p id="pwddm_order_payment_method">' . esc_html( __( 'Payment method', 'pwddm' ) ) . ': ' . esc_html( $payment_method ) . '</p>
 					</div>';
             }
             $html .= '<div class="col-12">
@@ -275,11 +277,11 @@ class PWDDM_Order {
 						<div class="row" id="pwddm_customer">
 							<div class="col-12">
 								<h3 class="pwddm_title">
-								<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg> ' . esc_html( __( 'Customer', 'pwddm' ) ) . '</h3>' . $billing_first_name . ' ' . $billing_last_name . '
+								<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg> ' . esc_html( __( 'Customer', 'pwddm' ) ) . '</h3>' . esc_html( $billing_first_name . ' ' . $billing_last_name ) . '
 							</div>';
                 if ( '' !== $billing_phone ) {
                     $html .= '	<div class="col-12 mt-1">
-								<span class="pwddm_label">' . esc_html( __( 'Phone', 'pwddm' ) ) . ': ' . $billing_phone . '</span>
+								<span class="pwddm_label">' . esc_html( __( 'Phone', 'pwddm' ) ) . ': ' . esc_html( $billing_phone ) . '</span>
 							</div>';
                 }
                 $html .= '</div>
@@ -288,7 +290,7 @@ class PWDDM_Order {
             // Note.
             if ( '' !== $customer_note ) {
                 $html .= '<div class="alert alert-info"><span>
-			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg> Note</span><p>' . $customer_note . '</p></div>';
+			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg> Note</span><p>' . wp_kses_post( $customer_note ) . '</p></div>';
             }
             // Items.
             $product_html = $this->pwddm_order_items( $order );
@@ -345,9 +347,9 @@ class PWDDM_Order {
 				<select name="pwddm_action" class="form-select">
 				<option value="">' . esc_html( __( 'Choose action', 'pwddm' ) ) . '</option>
 				<option value="mark_processing">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( __( 'Processing', 'pwddm' ) ) . '</option>
-				<option value="mark_driver_assigned">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . $pwddm_driver_assigned_status_name . '</option>
-				<option value="mark_out_for_delivery">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . $pwddm_out_for_delivery_status_name . ' </option>
-				<option value="mark_failed">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . $pwddm_failed_attempt_status_name . '</option>
+				<option value="mark_driver_assigned">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( $pwddm_driver_assigned_status_name ) . '</option>
+				<option value="mark_out_for_delivery">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( $pwddm_out_for_delivery_status_name ) . ' </option>
+				<option value="mark_failed">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( $pwddm_failed_attempt_status_name ) . '</option>
 				<option value="mark_delivered">' . esc_html( __( 'Change status to', 'pwddm' ) ) . ' ' . esc_html( __( 'Delivered', 'pwddm' ) ) . '</option>
 			 ';
             $html .= '
@@ -483,7 +485,7 @@ class PWDDM_Order {
                         $product_image = $product->get_image();
                     }
                 }
-                $item_name = $item_data['name'];
+                $item_name = wp_kses_post( $item_data['name'] );
                 $item_quantity = wc_get_order_item_meta( $item_id, '_qty', true );
                 $item_total = wc_get_order_item_meta( $item_id, '_line_total', true );
                 $item_subtotal = wc_get_order_item_meta( $item_id, '_line_subtotal', true );
@@ -520,12 +522,12 @@ class PWDDM_Order {
             foreach ( $order->get_items( 'shipping' ) as $item_id => $line_item ) {
                 // Get the data in an unprotected array.
                 $shipping_data = $line_item->get_data();
-                $shipping_name = $shipping_data['name'];
+                $shipping_name = wp_kses_post( $shipping_data['name'] );
                 $shipping_meta = $shipping_data['meta_data'];
                 $shipping_total = $shipping_data['total'];
                 $shipping_meta_html = '';
                 foreach ( $shipping_meta as $meta_id => $line_item ) {
-                    $shipping_meta_html .= '<br>' . $line_item->key . ': ' . $line_item->value;
+                    $shipping_meta_html .= '<br>' . esc_html( $line_item->key ) . ': ' . (( is_scalar( $line_item->value ) ? wp_kses_post( $line_item->value ) : '' ));
                 }
                 $product_html .= '<tr class=\'pwddm_items\'>
 		<th colspan=\'2\'>' . esc_html( __( 'Shipping', 'pwddm' ) ) . '<br><i>' . esc_html( __( 'via', 'pwddm' ) ) . ' ' . $shipping_name . $shipping_meta_html . '</i></th>
@@ -538,10 +540,10 @@ class PWDDM_Order {
                 $fee_data = $line_item->get_data();
                 $fee_meta = $fee_data['meta_data'];
                 $fee_total = $fee_data['total'];
-                $fee_name = $fee_data['name'];
+                $fee_name = wp_kses_post( $fee_data['name'] );
                 $feemeta_html = '';
                 foreach ( $fee_meta as $meta_id => $meta_lineitem ) {
-                    $feemeta_html .= '<br>' . $meta_lineitem->key . ': ' . $meta_lineitem->value;
+                    $feemeta_html .= '<br>' . esc_html( $meta_lineitem->key ) . ': ' . (( is_scalar( $meta_lineitem->value ) ? wp_kses_post( $meta_lineitem->value ) : '' ));
                 }
                 $product_html .= '<tr class="pwddm_items">
 		<th colspan="2">' . $fee_name . $feemeta_html . '</th>

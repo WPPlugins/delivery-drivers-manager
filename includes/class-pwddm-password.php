@@ -278,8 +278,8 @@ class PWDDM_Password {
 					<div class="pwddm_alert_wrap"></div>
 					<input type="text" autocapitalize=off class="form-control form-control-lg" placeholder="' . __( 'New password', 'pwddm' ) . '" name="pwddm_new_password"  id="pwddm_new_password" value="">
 					<input type="text" autocapitalize=off class="form-control form-control-lg" placeholder="' . __( 'Confirm password', 'pwddm' ) . '" name="pwddm_confirm_password" id="pwddm_confirm_password" value="">
-					<input type="hidden" id="pwddm_reset_key" name="pwddm_reset_key" value="' . $pwddm_reset_key . '">
-					<input type="hidden" id="pwddm_reset_login" name="pwddm_reset_login" value="' . $pwddm_reset_login . '">
+					<input type="hidden" id="pwddm_reset_key" name="pwddm_reset_key" value="' . esc_attr( $pwddm_reset_key ) . '">
+					<input type="hidden" id="pwddm_reset_login" name="pwddm_reset_login" value="' . esc_attr( $pwddm_reset_login ) . '">
 					<div class="d-grid gap-2 col-12 col-md-6 mx-auto">
 					<button class="pwddm_submit_btn btn btn-lg btn-primary btn-block" type="submit">
 					' . esc_html( __( 'Send', 'pwddm' ) ) . '

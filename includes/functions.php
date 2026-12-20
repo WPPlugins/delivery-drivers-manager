@@ -292,3 +292,31 @@ if ( ! function_exists( 'pwddm_get_manager_zones' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'pwddm_panel_query_var' ) ) {
+	/**
+	 * Get a manager panel value from the request, cleaned for its type.
+	 *
+	 * The manager panel is open to visitors, so these values can hold anything.
+	 *
+	 * @param string $name query var name.
+	 * @return string|int
+	 */
+	function pwddm_panel_query_var( $name ) {
+		$value = get_query_var( $name );
+		$value = is_scalar( $value ) ? sanitize_text_field( wp_unslash( (string) $value ) ) : '';
+
+		switch ( $name ) {
+			case 'pwddm_screen':
+				$value = sanitize_key( $value );
+				return '' !== $value ? $value : 'dashboard';
+			case 'pwddm_orderid':
+			case 'pwddm_page':
+			case 'pwddm_driverid':
+				return '' !== $value ? absint( $value ) : '';
+			case 'pwddm_dates':
+				return preg_replace( '/[^0-9,\-]/', '', $value );
+		}
+		return $value;
+	}
+}
